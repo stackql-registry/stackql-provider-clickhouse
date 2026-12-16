@@ -104,7 +104,7 @@ function makeRunSql(registry) {
         stdout = stdout.trim();
         stderr = stderr.trim();
         if (verbose) console.log(`    sql: ${sql}\n    out: ${stdout.slice(0, 400)}${stderr ? `\n    err: ${stderr.slice(0, 400)}` : ''}`);
-        const errish = /http response status code: [45]|error|panic|FindRoute|no matching operation|cannot find matching operation|disallowed|cannot find any viable servers/i;
+        const errish = /http response status code: [45]|error|panic|FindRoute|no matching operation|cannot find matching operation|disallowed|cannot find any viable servers|requires an input/i;
         if (errish.test(stderr)) return resolve({ rows: null, err: stderr });
         if (!stdout) return resolve({ rows: [], err: null });
         try {
@@ -163,8 +163,15 @@ try {
   check('WHERE organization_id beats CLICKHOUSE_ORG_ID (routed to other org, 0 rows)',
     r.rows && r.rows.length === 0 && calls(mark, 'GET', `/v1/organizations/${OTHER_ORG_ID}/services`).length === 1,
     r.err || `rows=${r.rows?.length} paths=${JSON.stringify(log.slice(mark).map((e) => e.path))}`);
+  // stackql >= 1.0 (omnisdk) rejects the unresolved server variable before
+  // dispatch ('server variable "organization_id" requires an input or its
+  // declared environment configuration'); any-sdk reported 'cannot find any
+  // viable servers'. Either way no request may leave for a guessed org.
+  mark = log.length;
   r = await runSql(`SELECT id FROM clickhouse.services.services`, { CLICKHOUSE_ORG_ID: undefined });
-  check('unset CLICKHOUSE_ORG_ID and no WHERE -> cannot find any viable servers', r.err && /viable servers|organization_id/i.test(r.err), r.err || 'no error');
+  check('unset CLICKHOUSE_ORG_ID and no WHERE -> rejected (organization_id required), no request sent',
+    r.err && /viable servers|organization_id/i.test(r.err) && log.length === mark,
+    r.err ? `${r.err} paths=${JSON.stringify(log.slice(mark).map((e) => e.path))}` : 'no error');
   r = await runSql(`SELECT id FROM clickhouse.services.services WHERE organization_id = '${ORG_ID}'`, { CLICKHOUSE_ORG_ID: undefined });
   check('unset env + WHERE organization_id works', r.rows && r.rows.length === 2, r.err || `got ${r.rows?.length}`);
 
