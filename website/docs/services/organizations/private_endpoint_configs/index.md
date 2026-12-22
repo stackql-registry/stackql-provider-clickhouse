@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the private_endpoint_configs resource in the clickhouse organizations service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-cloud_provider"><code>cloud_provider</code></a>, <a href="#parameter-region_id"><code>region_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>Deprecated. Please follow &#91;documentation&#93;(https:​//clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.</td>
+    <td>DEPRECATED. Please follow &#91;documentation&#93;(https:​//clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Deprecated. Please follow [documentation](https://clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.
+DEPRECATED. Please follow [documentation](https://clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.
 
 ```sql
 SELECT

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage clickhouse clickpipes resources using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ clickpipes service documentation.
 
 :::info[Service Summary]
 
-total resources: __5__  
+total resources: __6__  
 
 :::
 
@@ -31,6 +31,7 @@ total resources: __5__
 </div>
 <div class="providerDocColumn">
 <a href="/services/clickpipes/scalings/">scalings</a><br />
+<a href="/services/clickpipes/service_contexts/">service_contexts</a><br />
 <a href="/services/clickpipes/settings/">settings</a>
 </div>
 </div>

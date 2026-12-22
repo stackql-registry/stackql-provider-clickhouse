@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the roles resource in the clickhouse clickstack service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -333,6 +333,7 @@ status
       value:
         - action: "{{ action }}"
           subject: "{{ subject }}"
+          fields: "{{ fields }}"
           inverted: {{ inverted }}
           integration: "{{ integration }}"
           conditions: "{{ conditions }}"

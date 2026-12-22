@@ -14,11 +14,16 @@
 //    It has to be applied here because the normalize step strips path-level
 //    servers from provider-dev/source.
 //
-// 2. UDF cursor pagination. The udfs service lists (functions, versions,
-//    attachments) page with `cursor` (query) / `$.result.pagination.nextCursor`
-//    (body), the only paginated surface in the API. A document-level
-//    x-stackQL-config pagination block on udfs.yaml lets stackql follow the
-//    cursor; the non-list operations in the service ignore it.
+// 2. Cursor pagination. Since the 2026-12 refresh every cursor-paginated
+//    list (organizations, roles, keys, regions, warehouses, notifications,
+//    clickpipes, snapshots, Postgres backups, query API endpoints, saved
+//    queries, the query and schema advisors, the UDF lists) pages with
+//    `cursor` (query) / top-level `$.nextCursor` (body). Every service with
+//    at least one list taking a `cursor` query parameter gets a
+//    document-level x-stackQL-config pagination block (the k8s precedent);
+//    operations whose response carries no nextCursor (single reads, writes,
+//    the limit/offset windows) stop after one page. The udfs service must
+//    have cursor lists, as before.
 //
 // 3. snake_case surface. `request.nativeCasing: camel` on every method of
 //    every service, paired with `snake_case_aliases: true` on the provider
@@ -64,28 +69,31 @@ for (const f of fs.readdirSync(servicesDir).filter((x) => x.endsWith('.yaml'))) 
   const srv = d.servers?.[0];
   if (!srv?.variables?.organization_id?.['x-stackQL-envVar']) errors.push(`${f}: top-level server lacks the organization_id x-stackQL-envVar variable`);
 }
-// udfs: cursor pagination config
-const udfsSpecPath = path.join(servicesDir, 'udfs.yaml');
-let udfsDoc = null;
-if (fs.existsSync(udfsSpecPath)) {
-  udfsDoc = yaml.load(fs.readFileSync(udfsSpecPath, 'utf8'));
-  const listOps = Object.entries(udfsDoc.paths || {}).filter(([, item]) => (item.get?.parameters || []).some((p) => p.name === 'cursor'));
-  if (listOps.length === 0) errors.push('udfs.yaml: expected cursor-paginated list operations, found none');
-  udfsDoc['x-stackQL-config'] = {
-    ...(udfsDoc['x-stackQL-config'] || {}),
-    pagination: {
-      requestToken: { key: 'cursor', location: 'query' },
-      responseToken: { key: '$.result.pagination.nextCursor', location: 'body' }
-    }
-  };
-} else {
-  errors.push('udfs.yaml not found - the udfs service is expected from the refreshed spec');
+// cursor pagination config on every service with a cursor-paginated list
+const PAGINATION = {
+  requestToken: { key: 'cursor', location: 'query' },
+  responseToken: { key: '$.nextCursor', location: 'body' }
+};
+const loaded = new Map([['organizations.yaml', doc]]);
+const loadDoc = (f) => {
+  if (!loaded.has(f)) loaded.set(f, yaml.load(fs.readFileSync(path.join(servicesDir, f), 'utf8')));
+  return loaded.get(f);
+};
+const paginated = [];
+for (const f of fs.readdirSync(servicesDir).filter((x) => x.endsWith('.yaml')).sort()) {
+  const d = loadDoc(f);
+  const cursorLists = Object.values(d.paths || {}).filter((item) => (item.get?.parameters || []).some((p) => p.name === 'cursor' && p.in === 'query'));
+  if (cursorLists.length === 0) continue;
+  d['x-stackQL-config'] = { ...(d['x-stackQL-config'] || {}), pagination: PAGINATION };
+  paginated.push(`${f.replace(/\.yaml$/, '')} (${cursorLists.length})`);
 }
+if (!fs.existsSync(path.join(servicesDir, 'udfs.yaml'))) errors.push('udfs.yaml not found - the udfs service is expected from the refreshed spec');
+else if (!paginated.some((x) => x.startsWith('udfs '))) errors.push('udfs.yaml: expected cursor-paginated list operations, found none');
 // nativeCasing: camel on every method of every service
 const docsByFile = new Map();
 let casedMethods = 0;
 for (const f of fs.readdirSync(servicesDir).filter((x) => x.endsWith('.yaml'))) {
-  const d = f === 'organizations.yaml' ? doc : f === 'udfs.yaml' ? udfsDoc : yaml.load(fs.readFileSync(path.join(servicesDir, f), 'utf8'));
+  const d = loadDoc(f);
   const resources = d.components?.['x-stackQL-resources'] || {};
   if (Object.keys(resources).length === 0) errors.push(`${f}: no x-stackQL-resources`);
   for (const res of Object.values(resources)) {
@@ -103,4 +111,4 @@ if (errors.length > 0) {
 }
 for (const [f, d] of docsByFile) fs.writeFileSync(path.join(servicesDir, f), yaml.dump(d, { lineWidth: -1, noRefs: true }));
 console.log(`post_process: request.nativeCasing: camel on ${casedMethods} methods across ${docsByFile.size} services`);
-console.log(`post_process: pinned ${applied} organization-root path item(s) to ${API_BASE_URL} in organizations.yaml; cursor pagination config on udfs.yaml`);
+console.log(`post_process: pinned ${applied} organization-root path item(s) to ${API_BASE_URL} in organizations.yaml; cursor pagination config on ${paginated.length} services: ${paginated.join(', ')}`);

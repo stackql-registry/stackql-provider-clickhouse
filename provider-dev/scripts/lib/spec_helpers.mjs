@@ -143,8 +143,11 @@ export function paginationParams(op, pathItem, resolve) {
 // ---------------------------------------------------------------------------
 
 // PATCH/PUT on these trailing static segments is a state/credential command
-// on the parent resource (EXEC), not an entity update
-export const ACTION_SEGMENTS = new Set(['state', 'password']);
+// on the parent resource (EXEC), not an entity update. `status` covers the
+// query advisor and schema advisor workflow transitions (PATCH .../status
+// with a target status body), which would otherwise become update-only,
+// non-selectable `*_statuses` resources.
+export const ACTION_SEGMENTS = new Set(['state', 'password', 'status']);
 // POST on these trailing static segments is an action on the parent
 // resource (EXEC), not a create
 export const POST_EXEC_SEGMENTS = new Set(['restoredService', 'readReplica', 'schemaDiscovery', 'validate']);
@@ -221,10 +224,12 @@ export function skipReason(pathKey, op, resolve) {
 // server variable (snake_case, like the rest of the user surface) resolved
 // from CLICKHOUSE_ORG_ID via x-stackQL-envVar (stackql/stackql#707).
 export const ORG_PREFIX = '/v1/organizations/{organizationId}';
-// The organization list/get/update paths cannot live under the org-scoped
+// The organization list/get/update paths and the caller identity read
+// (/v1/whoami, not organization-scoped) cannot live under the org-scoped
 // server; they keep their full path and a path-level servers override back
-// to the bare API base (injected after generation by post_process.mjs).
-export const ORG_ROOT_PATHS = ['/v1/organizations', '/v1/organizations/{organizationId}'];
+// to the bare API base (injected after generation by post_process.mjs). All
+// of them are routed to the organizations service by service_names.json.
+export const ORG_ROOT_PATHS = ['/v1/organizations', '/v1/organizations/{organizationId}', '/v1/whoami'];
 export const API_BASE_URL = 'https://api.clickhouse.cloud';
 
 // Rewrites a split service document in place: sets the org-scoped servers,

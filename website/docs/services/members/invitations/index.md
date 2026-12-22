@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the invitations resource in the clickhouse members service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -63,17 +63,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Invitation creation timestamp. ISO-8601. (wire: createdAt)</td>
+    <td>Invitation creation timestamp. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="email" /></td>
     <td><code>string (email)</code></td>
-    <td>Email of the invited user. Only a user with this email can join using the invitation. The email is stored in a lowercase form.</td>
+    <td>Email of the invited user. Only a user with this email can join using the invitation. The email is stored in a lowercase form. (example: jane.doe@example.com)</td>
 </tr>
 <tr>
     <td><CopyableCode code="expire_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the invitation expires. ISO-8601. (wire: expireAt)</td>
+    <td>Timestamp the invitation expires. ISO-8601. (example: 2026-04-02T20:51:16Z) (wire: expireAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="role" /></td>
@@ -107,17 +107,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Invitation creation timestamp. ISO-8601. (wire: createdAt)</td>
+    <td>Invitation creation timestamp. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="email" /></td>
     <td><code>string (email)</code></td>
-    <td>Email of the invited user. Only a user with this email can join using the invitation. The email is stored in a lowercase form.</td>
+    <td>Email of the invited user. Only a user with this email can join using the invitation. The email is stored in a lowercase form. (example: jane.doe@example.com)</td>
 </tr>
 <tr>
     <td><CopyableCode code="expire_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the invitation expires. ISO-8601. (wire: expireAt)</td>
+    <td>Timestamp the invitation expires. ISO-8601. (example: 2026-04-02T20:51:16Z) (wire: expireAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="role" /></td>
@@ -161,7 +161,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-email"><code>email</code></a></td>
     <td></td>
     <td>Creates organization invitation.</td>
 </tr>
@@ -269,7 +269,7 @@ assigned_role_ids,
 organization_id
 )
 SELECT 
-'{{ email }}',
+'{{ email }}' /* required */,
 '{{ role }}',
 '{{ assigned_role_ids }}',
 '{{ organization_id }}'

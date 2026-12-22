@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the attachments resource in the clickhouse udfs service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -55,7 +55,7 @@ Successful response.
 <tr>
     <td><CopyableCode code="service_id" /></td>
     <td><code>string (uuid)</code></td>
-    <td>ID of the attached service. (pattern: &lt;code&gt;^(&#91;0-9a-fA-F&#93;&#123;8&#125;-&#91;0-9a-fA-F&#93;&#123;4&#125;-&#91;1-8&#93;&#91;0-9a-fA-F&#93;&#123;3&#125;-&#91;89abAB&#93;&#91;0-9a-fA-F&#93;&#123;3&#125;-&#91;0-9a-fA-F&#93;&#123;12&#125;|00000000-0000-0000-0000-000000000000)$&lt;/code&gt;) (wire: serviceId)</td>
+    <td>ID of the attached service. (wire: serviceId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="function_name" /></td>
@@ -91,7 +91,7 @@ Successful response.
 <tr>
     <td><CopyableCode code="service_id" /></td>
     <td><code>string (uuid)</code></td>
-    <td>ID of the attached service. (pattern: &lt;code&gt;^(&#91;0-9a-fA-F&#93;&#123;8&#125;-&#91;0-9a-fA-F&#93;&#123;4&#125;-&#91;1-8&#93;&#91;0-9a-fA-F&#93;&#123;3&#125;-&#91;89abAB&#93;&#91;0-9a-fA-F&#93;&#123;3&#125;-&#91;0-9a-fA-F&#93;&#123;12&#125;|00000000-0000-0000-0000-000000000000)$&lt;/code&gt;) (wire: serviceId)</td>
+    <td>ID of the attached service. (wire: serviceId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="function_name" /></td>
@@ -133,28 +133,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the current attachment of a UDF to one service.</td>
+    <td>Returns the current attachment of a UDF to one service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-limit"><code>limit</code></a></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the current service attachments for a UDF, with at most one attachment per service.</td>
+    <td>Returns the current service attachments for a UDF, with at most one attachment per service.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Attaches one UDF version to a service, replacing the current version when necessary. When version is omitted, the latest ready version is attached.</td>
+    <td>Attaches one UDF version to a service, replacing the current version when necessary. When version is omitted, the latest ready version is attached.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Detaches a UDF from a service.</td>
+    <td>Detaches a UDF from a service.</td>
 </tr>
 </tbody>
 </table>
@@ -190,7 +190,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-cursor">
     <td><CopyableCode code="cursor" /></td>
     <td><code>string</code></td>
-    <td>Cursor returned in `pagination.nextCursor` from the previous page.</td>
+    <td>Cursor returned as `nextCursor` on the previous page.</td>
 </tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
@@ -211,7 +211,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the current attachment of a UDF to one service.
+Returns the current attachment of a UDF to one service.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the current service attachments for a UDF, with at most one attachment per service.
+Returns the current service attachments for a UDF, with at most one attachment per service.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND limit = '{{ limit }}'
 >
 <TabItem value="update">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Attaches one UDF version to a service, replacing the current version when necessary. When version is omitted, the latest ready version is attached.
+Attaches one UDF version to a service, replacing the current version when necessary. When version is omitted, the latest ready version is attached.
 
 ```sql
 UPDATE clickhouse.udfs.attachments
@@ -286,7 +286,7 @@ status;
 >
 <TabItem value="delete">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Detaches a UDF from a service.
+Detaches a UDF from a service.
 
 ```sql
 DELETE FROM clickhouse.udfs.attachments

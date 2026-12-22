@@ -319,6 +319,15 @@ export function startMockServer(port = 0) {
     if (rest === '/roles' && m === 'GET') return ok(res, [{ id: 'ffffffff-ffff-4fff-8fff-ffffffffffff', tenantId: `organization/${orgId}`, ownerId: `organization/${orgId}`, name: 'Admin', actors: [`apiKey/${KEY_ID}`], policies: [] }]);
     if (rest === '/activities' && m === 'GET') return ok(res, [activityObj('6a7247421a1886ac652866b7', 'create_organization'), activityObj('6a7247866faa2fa54f734081', 'service_create')]);
     if (rest === '/usageCost' && m === 'GET') return ok(res, usageCostBody());
+    // cursor pagination (2026-12 refresh): two pages linked by the top-level
+    // nextCursor; the last page carries nextCursor null
+    if (rest === '/regions' && m === 'GET') {
+      const region = (id, name) => ({ id, provider: 'aws', name, canCreateService: true });
+      if (url.searchParams.get('cursor') === 'regions-page-2') {
+        return send(res, 200, { result: [region('eu-west-1', 'Ireland')], limit: 1, nextCursor: null, requestId: REQUEST_ID, status: 200 });
+      }
+      return send(res, 200, { result: [region('us-east-1', 'N. Virginia')], limit: 1, nextCursor: 'regions-page-2', requestId: REQUEST_ID, status: 200 });
+    }
     if (rest === '/postgres' && m === 'GET') return ok(res, []);
     if (rest === '/prometheus' && m === 'GET') {
       res.writeHead(200, { 'Content-Type': 'text/plain', ...RATE_HEADERS });

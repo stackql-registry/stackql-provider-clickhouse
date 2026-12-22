@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the members resource in the clickhouse members service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -68,12 +68,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="email" /></td>
     <td><code>string (email)</code></td>
-    <td>Email of the member as set in personal user profile.</td>
+    <td>Email of the member as set in personal user profile. (example: jane.doe@example.com)</td>
 </tr>
 <tr>
     <td><CopyableCode code="joined_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the member joined the organization. ISO-8601. (wire: joinedAt)</td>
+    <td>Timestamp the member joined the organization. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: joinedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="role" /></td>
@@ -112,12 +112,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="email" /></td>
     <td><code>string (email)</code></td>
-    <td>Email of the member as set in personal user profile.</td>
+    <td>Email of the member as set in personal user profile. (example: jane.doe@example.com)</td>
 </tr>
 <tr>
     <td><CopyableCode code="joined_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the member joined the organization. ISO-8601. (wire: joinedAt)</td>
+    <td>Timestamp the member joined the organization. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: joinedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="role" /></td>

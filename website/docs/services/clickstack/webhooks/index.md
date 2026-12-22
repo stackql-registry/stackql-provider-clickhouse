@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the webhooks resource in the clickhouse clickstack service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -80,6 +80,11 @@ The following fields are returned by `SELECT` queries:
     <td>Webhook service type (slack) (example: slack)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="title_emoji" /></td>
+    <td><code>boolean</code></td>
+    <td>Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. (wire: titleEmoji)</td>
+</tr>
+<tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (date-time)</code></td>
     <td>Last update timestamp (example: 2025-06-15T10:30:00.000Z) (wire: updatedAt)</td>
@@ -128,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_stack_webhook_id"><code>click_stack_webhook_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-service"><code>service</code></a>, <a href="#parameter-url"><code>url</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`&#123;&#125;`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `titleEmoji`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`&#123;&#125;`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -136,6 +141,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_stack_webhook_id"><code>click_stack_webhook_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
     <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Deletes a webhook. Blocked with a 409 while any alert still references it — reassign or remove those alerts first — so deletion never leaves an alert pointing at a missing webhook (which would silently drop notifications). Mirrors the internal webhook delete guard.</td>
+</tr>
+<tr>
+    <td><a href="#validate"><CopyableCode code="validate" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-service"><code>service</code></a>, <a href="#parameter-url"><code>url</code></a></td>
+    <td></td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Validates a webhook body against the same schema, URL rules, and body template check used by POST /api/v2/webhooks. The webhook is **never persisted**. Use this endpoint at plan time (e.g. from a Terraform provider) to check that a webhook configuration is valid before applying it. Name uniqueness is not checked.</td>
 </tr>
 </tbody>
 </table>
@@ -162,6 +174,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="organization_id" /></td>
     <td><code>string</code></td>
     <td>ClickHouse Cloud organization ID. Resolved from the CLICKHOUSE_ORG_ID environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE organization_id = &lt;uuid&gt;. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: CLICKHOUSE_ORG_ID)</td>
+</tr>
+<tr id="parameter-serviceId">
+    <td><CopyableCode code="serviceId" /></td>
+    <td><code>string (uuid)</code></td>
+    <td>ID of the ClickStack service.</td>
 </tr>
 <tr id="parameter-service_id">
     <td><CopyableCode code="service_id" /></td>
@@ -201,6 +218,7 @@ body,
 created_at,
 description,
 service,
+title_emoji,
 updated_at,
 url
 FROM clickhouse.clickstack.webhooks
@@ -233,6 +251,7 @@ name,
 service,
 url,
 description,
+title_emoji,
 body,
 headers,
 query_params,
@@ -244,6 +263,7 @@ SELECT
 '{{ service }}' /* required */,
 '{{ url }}' /* required */,
 '{{ description }}',
+{{ title_emoji }},
 '{{ body }}',
 '{{ headers }}',
 '{{ query_params }}',
@@ -284,10 +304,14 @@ status
       value: "{{ description }}"
       description: |
         Webhook description, shown in the UI.
+    - name: title_emoji
+      value: {{ title_emoji }}
+      description: |
+        Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.
     - name: body
       value: "{{ body }}"
       description: |
-        Optional request body template. Only for generic/incidentio; rejected for slack.
+        Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than \`eq\` and the Handlebars built-ins.
     - name: headers
       value: "{{ headers }}"
     - name: query_params
@@ -308,7 +332,7 @@ status
 >
 <TabItem value="update">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`&#123;&#125;`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `titleEmoji`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`&#123;&#125;`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.
 
 ```sql
 UPDATE clickhouse.clickstack.webhooks
@@ -317,6 +341,7 @@ name = '{{ name }}',
 service = '{{ service }}',
 url = '{{ url }}',
 description = '{{ description }}',
+title_emoji = {{ title_emoji }},
 body = '{{ body }}',
 headers = '{{ headers }}',
 query_params = '{{ query_params }}'
@@ -353,6 +378,41 @@ DELETE FROM clickhouse.clickstack.webhooks
 WHERE service_id = '{{ service_id }}' --required
 AND click_stack_webhook_id = '{{ click_stack_webhook_id }}' --required
 AND organization_id = '{{ organization_id }}' --required unless CLICKHOUSE_ORG_ID is set
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="validate"
+    values={[
+        { label: 'validate', value: 'validate' }
+    ]}
+>
+<TabItem value="validate">
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Validates a webhook body against the same schema, URL rules, and body template check used by POST /api/v2/webhooks. The webhook is **never persisted**. Use this endpoint at plan time (e.g. from a Terraform provider) to check that a webhook configuration is valid before applying it. Name uniqueness is not checked.
+
+```sql
+EXEC clickhouse.clickstack.webhooks.validate 
+@serviceId='{{ serviceId }}' --required, 
+@organization_id='{{ organization_id }}' --required unless CLICKHOUSE_ORG_ID is set 
+@@json=
+'{
+"name": "{{ name }}", 
+"service": "{{ service }}", 
+"url": "{{ url }}", 
+"description": "{{ description }}", 
+"titleEmoji": {{ titleEmoji }}, 
+"body": "{{ body }}", 
+"headers": "{{ headers }}", 
+"queryParams": "{{ queryParams }}"
+}'
 ;
 ```
 </TabItem>

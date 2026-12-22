@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the backup_buckets resource in the clickhouse backups service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -58,6 +58,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="access_key_id" /></td>
     <td><code>string</code></td>
     <td>Access Key ID (HMAC key) (wire: accessKeyId)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="iam_role_external_id" /></td>
+    <td><code>string</code></td>
+    <td>External ID the IAM role trust policy requires when the data plane assumes the role (wire: iamRoleExternalId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="container_name" /></td>
@@ -177,6 +182,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 SELECT
 id,
 access_key_id,
+iam_role_external_id,
 container_name,
 iam_role_session_name,
 bucket_path,
@@ -210,6 +216,7 @@ bucket_provider,
 bucket_path,
 iam_role_arn,
 iam_role_session_name,
+iam_role_external_id,
 access_key_id,
 secret_access_key,
 container_name,
@@ -222,6 +229,7 @@ SELECT
 '{{ bucket_path }}',
 '{{ iam_role_arn }}',
 '{{ iam_role_session_name }}',
+'{{ iam_role_external_id }}',
 '{{ access_key_id }}',
 '{{ secret_access_key }}',
 '{{ container_name }}',
@@ -263,6 +271,10 @@ status
       value: "{{ iam_role_session_name }}"
       description: |
         AWS Role session name
+    - name: iam_role_external_id
+      value: "{{ iam_role_external_id }}"
+      description: |
+        External ID the IAM role trust policy requires when the data plane assumes the role
     - name: access_key_id
       value: "{{ access_key_id }}"
       description: |
@@ -304,6 +316,7 @@ bucket_provider = '{{ bucket_provider }}',
 bucket_path = '{{ bucket_path }}',
 iam_role_arn = '{{ iam_role_arn }}',
 iam_role_session_name = '{{ iam_role_session_name }}',
+iam_role_external_id = '{{ iam_role_external_id }}',
 access_key_id = '{{ access_key_id }}',
 secret_access_key = '{{ secret_access_key }}',
 container_name = '{{ container_name }}',

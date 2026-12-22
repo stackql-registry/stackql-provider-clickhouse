@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the scalings resource in the clickhouse clickpipes service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -107,7 +107,6 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
 UPDATE clickhouse.clickpipes.scalings
 SET 
 replicas = {{ replicas }},
-concurrency = {{ concurrency }},
 replica_cpu_millicores = {{ replica_cpu_millicores }},
 replica_memory_gb = {{ replica_memory_gb }}
 WHERE 

@@ -72,12 +72,12 @@ npm run build-inventory
 
 Builds `provider-dev/config/endpoint_inventory.csv` from the pinned spec: one row per operation with the response envelope check, request body and array-operation (add/remove) PATCH fields, the vendor's beta tier, pagination-style query parameters, the proposed service from the path rules in `provider-dev/config/service_names.json`, a draft resource and StackQL verb, and a skip reason where applicable. The script fails without writing if any path lacks a service rule or a mapped operation deviates from the `$.result` envelope.
 
-Inventory results for the pinned spec (145 operations, spec refreshed 2026-08-17; the previous pin of 2026-07-12 carried 110):
+Inventory results for the pinned spec (235 operations, spec refreshed 2026-12-22; the 2026-08-17 pin carried 145, the 2026-07-12 pin 110):
 
-- **Disposition**: 139 mapped; 6 skipped with reason codes (4 `prometheus_text_metrics` - the Prometheus scrape endpoints return `text/plain`; 1 `non_json_response_pem` - the Postgres CA certificate read returns `application/x-pem-file`; 1 `deprecated_superseded` - `PATCH .../scaling`, replaced by `PATCH .../replicaScaling`)
-- **Envelope**: uniform with one reason-coded exception - every mapped JSON response wraps its payload in `$.result` (20 collection reads as `result-array`, 96 single reads and writes as `result-object`); the 23 `status-only` responses are all `DELETE` operations returning `{status, requestId}`, which need no object key. The exception is `GET .../prometheus/discovery`, a bare JSON array by definition (Prometheus HTTP service discovery format), recorded in `ENVELOPE_DEVIATIONS` and wrapped by the normalize pass
-- **Pagination**: one cursor-paginated surface - the UDF lists (`/udfs`, `.../versions`, `.../attachments`) take `cursor`/`limit` and return `$.result.pagination.nextCursor`; the `udfs` service carries a document-level `x-stackQL-config` pagination block (post-process step) so StackQL follows the cursor. Every other collection is bounded and complete; `limit`/`offset` windowing parameters on `activeBalances`, the ClickStack alert/webhook/saved-search lists, Postgres `slowQueryPatterns` and `logs` are plain query parameters usable in the `WHERE` clause (no traversal to configure)
-- **Beta**: 78 operations carry the vendor's beta labelling, in two tiers mirrored in the inventory - 53 `beta-stable` ("API contract is stable": ClickStack, Postgres, backup bucket, ClickPipes schema discovery, quotas) and 25 `beta-evolving` ("contract may change": `clickhouseSettings`, `scalingSchedule`, Postgres prometheus, UDFs, Prometheus discovery, active balances)
+- **Disposition**: 229 mapped; 6 skipped with reason codes (4 `prometheus_text_metrics` - the Prometheus scrape endpoints return `text/plain`; 1 `non_json_response_pem` - the Postgres CA certificate read returns `application/x-pem-file`; 1 `deprecated_superseded` - `PATCH .../scaling`, replaced by `PATCH .../replicaScaling`)
+- **Envelope**: uniform with one reason-coded exception - every mapped JSON response wraps its payload in `$.result` (42 collection reads as `result-array`, 156 single reads and writes as `result-object`); the 30 `status-only` responses are all `DELETE` operations returning `{status, requestId}`, which need no object key. The exception is `GET .../prometheus/discovery`, a bare JSON array by definition (Prometheus HTTP service discovery format), recorded in `ENVELOPE_DEVIATIONS` and wrapped by the normalize pass
+- **Pagination**: 19 cursor-paginated lists (organizations, roles, keys, regions, warehouses, notifications, member notification settings, ClickPipes, snapshots, Postgres backups, query API endpoints, saved queries, the query and schema advisors, the three UDF lists) take `cursor`/`limit` and return a top-level `nextCursor` (null on the last page) beside `$.result`; every service with such a list carries a document-level `x-stackQL-config` pagination block (post-process step) so StackQL follows the cursor. Before the 2026-12 refresh only the UDF lists paged, with the cursor at `$.result.pagination.nextCursor`. The other collections are bounded and complete; `limit`/`offset` windowing parameters on `activeBalances`, the ClickStack alert/webhook/saved-search/app lists, Postgres `slowQueryPatterns`, `blockingQueries` and `logs` are plain query parameters usable in the `WHERE` clause (no traversal to configure)
+- **Beta**: 115 operations carry the vendor's beta labelling, in two tiers mirrored in the inventory - 74 `beta-stable` ("API contract is stable": ClickStack, Postgres, backup bucket, ClickPipes schema discovery, quotas, snapshots, JWT providers, warehouses, BYOC reads) and 41 `beta-evolving` ("contract may change": `clickhouseSettings`, `scalingSchedule`, Postgres prometheus and data API, UDFs, Prometheus discovery, active and credit balances, the query and schema advisors, `whoami`)
 - **Array-operation PATCH semantics**: the service `PATCH` takes `add`/`remove` arrays for `ipAccessList`, `privateEndpointIds` and `tags`; the organization `PATCH` takes them for `privateEndpoints` (vendor-deprecated in favour of the service-level field). The API key `PATCH` `ipAccessList` is plain replacement.
 
 ### Service Split
@@ -86,18 +86,18 @@ The split is recorded as ordered path rules in `provider-dev/config/service_name
 
 | Service | Surface | Mapped ops |
 |---|---|---|
-| `clickstack` | dashboards (incl. validate), alerts, sources, webhooks, roles, saved searches | 32 |
-| `services` | services, state, replica scaling, password, private endpoints, query endpoint, scaling schedule, upgrade window, ClickHouse settings | 24 |
-| `clickpipes` | ClickPipes, settings, scaling, state, CDC scaling, schema discovery, reverse private endpoints | 17 |
-| `postgres` | Managed Postgres services, config, metrics, slow query patterns, logs | 16 |
-| `organizations` | organizations, activities, usage cost, active balances, quotas, Prometheus scrape targets, org private endpoint config, BYOC infrastructure | 15 |
+| `services` | services, state, replica scaling, password, private endpoints, query endpoint, scaling schedule, upgrade window, ClickHouse settings, snapshots and snapshot configuration, replica-aware routing, JWT providers, BYOC connection endpoints, query API endpoints, saved queries, query advisor, schema advisor | 66 |
+| `clickstack` | dashboards (incl. validate), alerts (incl. silence), sources, webhooks (incl. validate), roles, saved searches, apps | 39 |
+| `organizations` | organizations, `whoami`, activities, usage cost (also observability and inference), active and credit balances, quotas, Prometheus scrape targets, org private endpoint config, BYOC infrastructure, regions, warehouses, service profiles, previews, notifications | 35 |
+| `postgres` | Managed Postgres services, config, metrics, slow query patterns, blocking queries, logs, backups, private endpoint, data API, JWT providers | 31 |
+| `clickpipes` | ClickPipes, settings, scaling, state, CDC scaling, schema discovery, reverse private endpoints, service context | 18 |
 | `udfs` | user-defined functions, versions, service attachments, upload URLs | 12 |
+| `members` | members, invitations, notification settings | 10 |
 | `backups` | backups, backup configuration, backup bucket | 8 |
-| `members` | members, invitations | 8 |
 | `roles` | organization RBAC roles | 5 |
 | `keys` | API keys | 5 |
 
-Decisions taken from the inventory: `roles`, `clickpipes` and (from the 2026-08-17 refresh) `udfs` are dedicated services (surfaces not in the original candidate list; roles are referenced by both keys and members, so neither absorbs them); there is no `network` service (the only org-level private endpoint resource is a single deprecated GET, folded into `organizations`); BYOC infrastructure folds into `organizations` (three write-only operations, no reads); ClickStack is a dedicated service with unprefixed resource names (`clickhouse.clickstack.dashboards`).
+Decisions taken from the inventory: `roles`, `clickpipes` and (from the 2026-08-17 refresh) `udfs` are dedicated services (surfaces not in the original candidate list; roles are referenced by both keys and members, so neither absorbs them); there is no `network` service (the only org-level private endpoint resource is a single deprecated GET, folded into `organizations`); BYOC infrastructure folds into `organizations` (write-only until the 2026-12 refresh added the reads, now `byoc_infrastructures` plus `byoc_`-prefixed sub-resources); ClickStack is a dedicated service with unprefixed resource names (`clickhouse.clickstack.dashboards`).
 
 ## 2. Split into Service Specs
 
@@ -105,7 +105,7 @@ Decisions taken from the inventory: `roles`, `clickpipes` and (from the 2026-08-
 npm run split -- --provider-name clickhouse --overwrite
 ```
 
-Splits the pinned spec into per-service OpenAPI specs in `provider-dev/source/` using the path rules in `provider-dev/config/service_names.json`. A path with no rule fails the run without writing. After the split every service is rebased onto the organization-scoped server template in `provider-dev/config/servers.json` (the single source of truth for the template, shared with the Makefile): paths lose the `/v1/organizations/{organizationId}` prefix and the `organizationId` path parameter, and the `{organization_id}` server variable (snake_case like the rest of the surface - server variables sit outside the nativeCasing reverse lookup) carries `x-stackQL-envVar: CLICKHOUSE_ORG_ID`. The two organization-root paths are the exception - they keep their full path and are pinned back to the API base in the post-process step (the normalize step strips path-level servers, so it cannot happen earlier). Pass `--services` to split a subset:
+Splits the pinned spec into per-service OpenAPI specs in `provider-dev/source/` using the path rules in `provider-dev/config/service_names.json`. A path with no rule fails the run without writing. After the split every service is rebased onto the organization-scoped server template in `provider-dev/config/servers.json` (the single source of truth for the template, shared with the Makefile): paths lose the `/v1/organizations/{organizationId}` prefix and the `organizationId` path parameter, and the `{organization_id}` server variable (snake_case like the rest of the surface - server variables sit outside the nativeCasing reverse lookup) carries `x-stackQL-envVar: CLICKHOUSE_ORG_ID`. The root paths (`/v1/organizations`, `/v1/organizations/{organizationId}` and `/v1/whoami`, routed to `organizations`) are the exception - they keep their full path and are pinned back to the API base in the post-process step (the normalize step strips path-level servers, so it cannot happen earlier). Pass `--services` to split a subset:
 
 ```bash
 npm run split -- --provider-name clickhouse --services services,keys,organizations --overwrite
@@ -129,21 +129,21 @@ Mapping conventions:
 | POST create | `INSERT` | `<resource>.create` |
 | PATCH / PUT update | `UPDATE` | `<resource>.update` - the service `PATCH` takes `add`/`remove` arrays for `ipAccessList`, `privateEndpointIds` and `tags` |
 | DELETE | `DELETE` | `<resource>.delete` |
-| PATCH `.../state`, `.../password` | `EXEC` | `services.update_state` (with `@command`), `services.update_password` |
+| PATCH `.../state`, `.../password`, `.../status` | `EXEC` | `services.update_state` (with `@command`), `services.update_password`, `update_status` on the query and schema advisor resources |
 | Prometheus text endpoints, PEM certificate read, deprecated `.../scaling` | skipped | reason-coded in the inventory |
 
-Mapping results (all ten services, 145 operations): 60 `SELECT`, 22 `INSERT`, 25 `UPDATE`, 23 `DELETE`, 9 `EXEC`, 6 skipped. 44 resources:
+Mapping results (all ten services, 235 operations): 107 `SELECT`, 34 `INSERT`, 38 `UPDATE`, 30 `DELETE`, 20 `EXEC`, 6 skipped. 80 resources:
 
-- `services`: `services`, `replica_scalings`, `scaling_schedules`, `upgrade_windows`, `clickhouse_settings`, `clickhouse_settings_schemas`, `private_endpoints`, `private_endpoint_configs`, `service_query_endpoints`
-- `organizations`: `organizations`, `activities`, `usage_costs`, `active_balances`, `quotas`, `prometheus_scrape_targets`, `private_endpoint_configs`, `byoc_infrastructures`
-- `keys`: `keys`; `roles`: `roles`; `members`: `members`, `invitations`
+- `services`: `services`, `replica_scalings`, `scaling_schedules`, `upgrade_windows`, `clickhouse_settings`, `clickhouse_settings_schemas`, `private_endpoints`, `private_endpoint_configs`, `service_query_endpoints`, `snapshots`, `snapshot_configurations`, `replica_aware_routings`, `jwt_providers`, `byoc_connection_endpoints`, `query_api_endpoints`, `saved_queries`, `query_advisor_recommendations`, `schema_advisor_plans`, `schema_advisor_benchmarks`, `schema_advisor_finalizations`, `schema_advisor_promotions`, `schema_advisor_recommendations`
+- `organizations`: `organizations`, `whoami`, `activities`, `usage_costs`, `observability_usage_costs`, `inference_usage_costs`, `active_balances`, `credit_balances`, `quotas`, `prometheus_scrape_targets`, `private_endpoint_configs`, `byoc_infrastructures`, `byoc_private_endpoint_configs`, `byoc_customer_authorized_access`, `byoc_enrollment_tokens`, `byoc_progress`, `byoc_tags`, `regions`, `warehouses`, `service_profiles`, `previews`, `notifications`, `notification_types`
+- `keys`: `keys`; `roles`: `roles`; `members`: `members`, `invitations`, `notification_settings`
 - `backups`: `backups`, `backup_configurations`, `backup_buckets`
-- `clickpipes`: `clickpipes`, `settings`, `scalings`, `cdc_scalings`, `reverse_private_endpoints`
-- `clickstack`: `dashboards`, `alerts`, `sources`, `webhooks`, `roles`, `saved_searches`
-- `postgres`: `services`, `configs`, `metrics`, `slow_query_patterns`, `logs`
+- `clickpipes`: `clickpipes`, `settings`, `scalings`, `cdc_scalings`, `reverse_private_endpoints`, `service_contexts`
+- `clickstack`: `dashboards`, `alerts`, `sources`, `webhooks`, `roles`, `saved_searches`, `apps`
+- `postgres`: `services`, `configs`, `metrics`, `slow_query_patterns`, `blocking_queries`, `logs`, `backups`, `private_endpoints`, `data_apis`, `jwt_providers`
 - `udfs`: `functions`, `versions`, `attachments`, `upload_urls`
 
-`organizations.usage_costs.list` projects `$.result.costs` (the per-entity cost rows) rather than `$.result` (a wrapper carrying `grandTotalCHC` plus the array) so FinOps queries are row-oriented; `active_balances.list` (`$.result.prepaidBalances`) and the three UDF lists (`$.result.items`) follow the same rule. `dashboards.validate` is the one `POST` action mapped as `EXEC` outside the state/password/restore family.
+`organizations.usage_costs.list` projects `$.result.costs` (the per-entity cost rows) rather than `$.result` (a wrapper carrying `grandTotalCHC` plus the array) so FinOps queries are row-oriented; `observability_usage_costs` and `inference_usage_costs` (same shape), `active_balances.list` (`$.result.prepaidBalances`) and `credit_balances.list` (`$.result.balances`) follow the same rule. `POST .../validate` (dashboards, webhooks, apps, BYOC infrastructure) and the ClickStack alert `silence` / `unsilence` pair (`POST` / `DELETE .../silenced`) are the `EXEC` actions outside the state/password/status/restore family; `schema_advisor_plans.create_from_recommendation` is the plan generated from a table recommendation.
 
 ## 4. Normalize the Service Specs
 
@@ -152,7 +152,7 @@ node provider-dev/scripts/pre_normalize.mjs
 npm run normalize -- --api-dir provider-dev/source
 ```
 
-`pre_normalize.mjs` applies the ClickHouse-specific adjustments before the generic provider-utils pass: the vendor spec is OpenAPI 3.1.2 and uses type arrays (`type: [string, "null"]` for nullable scalars, `type: [string, integer]` for dual-typed ids - 270 occurrences) and numeric `exclusiveMinimum` (25); StackQL's OpenAPI loader (any-sdk on kin-openapi v0.88, `Type string`, `ExclusiveMin bool`) cannot unmarshal either, so type arrays are lowered to their first non-null member with `nullable: true` recorded, and numeric exclusive bounds become `minimum` plus the boolean flag. The `openapi` version string is set to `3.1.1` because the docgen dereferencer (`@apidevtools/swagger-parser` v12) rejects `3.1.2` by string match. The generic pass then flattens `allOf` and renames `oneOf`/`anyOf` (112, 67 and 7 occurrences, mostly ClickPipes and ClickStack polymorphism), wraps the one bare-array response, so deeply nested objects (tile configs, scaling blocks, `ipAccessList`) land as JSON-blob columns addressed with `json_extract`.
+`pre_normalize.mjs` applies the ClickHouse-specific adjustments before the generic provider-utils pass: the vendor spec is OpenAPI 3.1.2 and uses type arrays (`type: [string, "null"]` for nullable scalars, `type: [string, integer]` for dual-typed ids - 335 occurrences at the 2026-12-22 pin) and numeric `exclusiveMinimum` (31); StackQL's OpenAPI loader (any-sdk on kin-openapi v0.88, `Type string`, `ExclusiveMin bool`) cannot unmarshal either, so type arrays are lowered to their first non-null member with `nullable: true` recorded, and numeric exclusive bounds become `minimum` plus the boolean flag. The `openapi` version string is set to `3.1.1` because the docgen dereferencer (`@apidevtools/swagger-parser` v12) rejects `3.1.2` by string match. The generic pass then flattens `allOf` and renames `oneOf`/`anyOf` (202, 75 and 48 occurrences, mostly ClickPipes, ClickStack and service polymorphism), wraps the one bare-array response, so deeply nested objects (tile configs, scaling blocks, `ipAccessList`) land as JSON-blob columns addressed with `json_extract`.
 
 ## 5. Generate the Provider
 
@@ -176,7 +176,7 @@ npm run generate-provider -- \
 node provider-dev/scripts/post_process.mjs
 ```
 
-No pagination config is passed on the command line - every list endpoint outside the UDF surface returns the complete bounded collection (confirmed by the inventory); the UDF cursor pagination is added to `udfs.yaml` by the post-process step. `--naive-req-body-translate` exposes top-level request body properties as columns, so `INSERT INTO clickhouse.keys.keys (name, assigned_role_ids, state) ...` and `EXEC clickhouse.services.services.update_state @serviceId = '...', @command = 'stop'` render the wire bodies as written (snake INSERT columns resolve to the camelCase body attributes through `request.nativeCasing: camel`). `post_process.mjs` pins the two organization-root path items in `organizations.yaml` to `https://api.clickhouse.cloud` with a path-level `servers` override (any-sdk resolves servers operation -> path item -> document), adds the UDF cursor pagination config (`cursor` query token / `$.result.pagination.nextCursor`) to `udfs.yaml`, sets `request.nativeCasing: camel` on all 139 methods, and validates that every other path is org-relative.
+No pagination config is passed on the command line - the cursor pagination (`cursor` query token / top-level `$.nextCursor`) is added by the post-process step to every service with a cursor-paginated list; the other lists return complete bounded collections (confirmed by the inventory). `--naive-req-body-translate` exposes top-level request body properties as columns, so `INSERT INTO clickhouse.keys.keys (name, assigned_role_ids, state) ...` and `EXEC clickhouse.services.services.update_state @serviceId = '...', @command = 'stop'` render the wire bodies as written (snake INSERT columns resolve to the camelCase body attributes through `request.nativeCasing: camel`). `post_process.mjs` pins the three root path items in `organizations.yaml` to `https://api.clickhouse.cloud` with a path-level `servers` override (any-sdk resolves servers operation -> path item -> document), adds the cursor pagination config (`cursor` query token / `$.nextCursor`) to the eight services with cursor-paginated lists, sets `request.nativeCasing: camel` on all 229 methods, and validates that every other path is org-relative.
 
 ### Server parameters
 
@@ -202,7 +202,7 @@ Four layers, in order. Every regeneration is followed by the first three before 
 make test-offline          # node tests/offline_validation.mjs
 ```
 
-`SHOW SERVICES` / `SHOW RESOURCES` / `SHOW METHODS` and `DESCRIBE EXTENDED` against the local file registry - asserts the ten services and 44 resources, the UDF pagination projection, the bare-array wrap on `prometheus_scrape_targets`, the verb mapping on `services.services`, that `organization_id` is required only when `CLICKHOUSE_ORG_ID` is unset, the snake_case column aliases, that `usage_costs` projects the cost rows, and that the ClickStack dashboard `PUT` requires `name` and `tiles` (full replacement).
+`SHOW SERVICES` / `SHOW RESOURCES` / `SHOW METHODS` and `DESCRIBE EXTENDED` against the local file registry - asserts the ten services and 80 resources, the UDF list projection, the `whoami` root path, the `credit_balances` projection, the `update_status` and alert `silence`/`unsilence` EXEC mappings, the bare-array wrap on `prometheus_scrape_targets`, the verb mapping on `services.services`, that `organization_id` is required only when `CLICKHOUSE_ORG_ID` is unset, the snake_case column aliases, that `usage_costs` projects the cost rows, and that the ClickStack dashboard `PUT` requires `name` and `tiles` (full replacement).
 
 ### Meta-route test suite
 
@@ -210,7 +210,7 @@ make test-offline          # node tests/offline_validation.mjs
 make test-meta             # npm run start-server / test-meta-routes -- clickhouse / stop-server
 ```
 
-Walks every service, resource and method over a local wire server: 10 services, 44 resources, 139 methods, 60 selectable, no failures.
+Walks every service, resource and method over a local wire server: 10 services, 80 resources, 229 methods, 107 selectable, no failures (5 non-selectable resources: the write-only `clickpipes.scalings`, `services.private_endpoints`, `services.replica_scalings`, `udfs.upload_urls` and `organizations.byoc_enrollment_tokens`).
 
 ### Integration tests (mock ClickHouse Cloud API - no organization required)
 
@@ -218,7 +218,7 @@ Walks every service, resource and method over a local wire server: 10 services, 
 make test-integration      # add -- --verbose for per-query output
 ```
 
-Runs the provider against an in-process mock of the ClickHouse Cloud API ([tests/integration/mock_clickhouse_server.mjs](tests/integration/mock_clickhouse_server.mjs)) serving redacted live wire shapes - the `$.result` envelope, status-only `DELETE` responses, the `{requestId, error, status}` error envelope and the rate-limit headers - and enforcing basic auth. The runner materialises a test copy of the registry with the server URLs pointed at the mock (server variables and the `x-stackQL-envVar` extension preserved) and asserts 42 row-level checks: `$.result` unwrapping for list and single reads, `$.result.costs` on `usage_costs`, the basic-auth header, `CLICKHOUSE_ORG_ID` resolution vs a `WHERE organization_id` override vs the unset failure mode, snake_case `WHERE`/`INSERT` keys resolving to the camelCase wire, the organization-root paths on their path-level server, a full API key `INSERT` / `UPDATE` / `DELETE` lifecycle, the `EXEC` state command wire body (`{"command": "stop"}`), an `ipAccessList` `add`/`remove` array-patch `UPDATE`, a ClickStack dashboard round trip, and the 404 error envelope.
+Runs the provider against an in-process mock of the ClickHouse Cloud API ([tests/integration/mock_clickhouse_server.mjs](tests/integration/mock_clickhouse_server.mjs)) serving redacted live wire shapes - the `$.result` envelope, status-only `DELETE` responses, the `{requestId, error, status}` error envelope and the rate-limit headers - and enforcing basic auth. The runner materialises a test copy of the registry with the server URLs pointed at the mock (server variables and the `x-stackQL-envVar` extension preserved) and asserts 44 row-level checks: `$.result` unwrapping for list and single reads, `$.result.costs` on `usage_costs`, cursor pagination over two pages (`$.nextCursor`, on `regions`), the basic-auth header, `CLICKHOUSE_ORG_ID` resolution vs a `WHERE organization_id` override vs the unset failure mode, snake_case `WHERE`/`INSERT` keys resolving to the camelCase wire, the organization-root paths on their path-level server, a full API key `INSERT` / `UPDATE` / `DELETE` lifecycle, the `EXEC` state command wire body (`{"command": "stop"}`), an `ipAccessList` `add`/`remove` array-patch `UPDATE`, a ClickStack dashboard round trip, and the 404 error envelope.
 
 ### Smoke tests (live)
 

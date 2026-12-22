@@ -104,7 +104,7 @@ function makeRunSql(registry) {
         stdout = stdout.trim();
         stderr = stderr.trim();
         if (verbose) console.log(`    sql: ${sql}\n    out: ${stdout.slice(0, 400)}${stderr ? `\n    err: ${stderr.slice(0, 400)}` : ''}`);
-        const errish = /http response status code: [45]|error|panic|FindRoute|no matching operation|cannot find matching operation|disallowed|cannot find any viable servers/i;
+        const errish = /http response status code: [45]|error|panic|FindRoute|no matching operation|cannot find matching operation|disallowed|cannot find any viable servers|requires an input/i;
         if (errish.test(stderr)) return resolve({ rows: null, err: stderr });
         if (!stdout) return resolve({ rows: [], err: null });
         try {
@@ -163,8 +163,15 @@ try {
   check('WHERE organization_id beats CLICKHOUSE_ORG_ID (routed to other org, 0 rows)',
     r.rows && r.rows.length === 0 && calls(mark, 'GET', `/v1/organizations/${OTHER_ORG_ID}/services`).length === 1,
     r.err || `rows=${r.rows?.length} paths=${JSON.stringify(log.slice(mark).map((e) => e.path))}`);
+  // stackql >= 1.0 (omnisdk) rejects the unresolved server variable before
+  // dispatch ('server variable "organization_id" requires an input or its
+  // declared environment configuration'); any-sdk reported 'cannot find any
+  // viable servers'. Either way no request may leave for a guessed org.
+  mark = log.length;
   r = await runSql(`SELECT id FROM clickhouse.services.services`, { CLICKHOUSE_ORG_ID: undefined });
-  check('unset CLICKHOUSE_ORG_ID and no WHERE -> cannot find any viable servers', r.err && /viable servers|organization_id/i.test(r.err), r.err || 'no error');
+  check('unset CLICKHOUSE_ORG_ID and no WHERE -> rejected (organization_id required), no request sent',
+    r.err && /viable servers|organization_id/i.test(r.err) && log.length === mark,
+    r.err ? `${r.err} paths=${JSON.stringify(log.slice(mark).map((e) => e.path))}` : 'no error');
   r = await runSql(`SELECT id FROM clickhouse.services.services WHERE organization_id = '${ORG_ID}'`, { CLICKHOUSE_ORG_ID: undefined });
   check('unset env + WHERE organization_id works', r.rows && r.rows.length === 2, r.err || `got ${r.rows?.length}`);
 
@@ -187,6 +194,14 @@ try {
   check('usage_costs list (3 rows via $.result.costs)', r.rows && r.rows.length === 3 && r.rows.some((x) => String(x.compute) === '0.675'), r.err || JSON.stringify(r.rows));
   const ucCalls = calls(mark, 'GET', orgPath('/usageCost'));
   check('from_date/to_date pushed as query params', ucCalls.length === 1 && ucCalls[0].query.from_date === '2026-08-01' && ucCalls[0].query.to_date === '2026-08-07', JSON.stringify(ucCalls.map((c) => c.query)));
+
+  // --- cursor pagination: cursor (query) / top-level $.nextCursor, followed
+  // until nextCursor is null (post_process.mjs, 2026-12 refresh)
+  mark = log.length;
+  r = await runSql(`SELECT id, name, can_create_service FROM clickhouse.organizations.regions`);
+  check('regions list follows $.nextCursor (2 pages -> 2 rows)', r.rows && r.rows.length === 2 && r.rows.some((x) => x.id === 'eu-west-1'), r.err || JSON.stringify(r.rows));
+  const rgCalls = calls(mark, 'GET', orgPath('/regions'));
+  check('second page requested with cursor=regions-page-2, then stops', rgCalls.length === 2 && !rgCalls[0].query.cursor && rgCalls[1].query.cursor === 'regions-page-2', JSON.stringify(rgCalls.map((c) => c.query)));
 
   // --- other reads
   r = await runSql(`SELECT user_id, role FROM clickhouse.members.members`);

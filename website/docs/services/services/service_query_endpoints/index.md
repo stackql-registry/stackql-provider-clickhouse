@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the service_query_endpoints resource in the clickhouse services service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -99,7 +99,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-roles"><code>roles</code></a>, <a href="#parameter-open_api_keys"><code>open_api_keys</code></a></td>
     <td></td>
     <td>Create the service query endpoint that allows executing queries via API.</td>
 </tr>
@@ -188,8 +188,8 @@ service_id,
 organization_id
 )
 SELECT 
-'{{ roles }}',
-'{{ open_api_keys }}',
+'{{ roles }}' /* required */,
+'{{ open_api_keys }}' /* required */,
 '{{ allowed_origins }}',
 '{{ service_id }}',
 '{{ organization_id }}'

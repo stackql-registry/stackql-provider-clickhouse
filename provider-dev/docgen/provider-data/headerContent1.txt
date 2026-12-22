@@ -16,6 +16,7 @@ description: Query, provision and manage ClickHouse Cloud organizations, service
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';

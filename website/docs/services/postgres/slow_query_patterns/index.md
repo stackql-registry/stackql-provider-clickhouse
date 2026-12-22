@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the slow_query_patterns resource in the clickhouse postgres service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -91,7 +91,7 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="avg_duration_us" /></td>
-    <td><code>integer</code></td>
+    <td><code>number</code></td>
     <td>Average execution time per call, in microseconds. (wire: avgDurationUs)</td>
 </tr>
 <tr>
@@ -121,17 +121,17 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="p_50_duration_us" /></td>
-    <td><code>integer</code></td>
+    <td><code>number</code></td>
     <td>50th percentile execution time, in microseconds. (wire: p50DurationUs)</td>
 </tr>
 <tr>
     <td><CopyableCode code="p_95_duration_us" /></td>
-    <td><code>integer</code></td>
+    <td><code>number</code></td>
     <td>95th percentile execution time, in microseconds. (wire: p95DurationUs)</td>
 </tr>
 <tr>
     <td><CopyableCode code="p_99_duration_us" /></td>
-    <td><code>integer</code></td>
+    <td><code>number</code></td>
     <td>99th percentile execution time, in microseconds. (wire: p99DurationUs)</td>
 </tr>
 <tr>
@@ -194,14 +194,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-query_id"><code>query_id</code></a>, <a href="#parameter-db_name"><code>db_name</code></a>, <a href="#parameter-db_user"><code>db_user</code></a>, <a href="#parameter-db_operation"><code>db_operation</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-app"><code>app</code></a>, <a href="#parameter-timestamp"><code>timestamp</code></a></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns aggregate metrics for a single slow query pattern together with its most recent individual executions.</td>
+    <td>Returns aggregate metrics for a single slow query pattern together with its most recent individual executions.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-from_date"><code>from_date</code></a>, <a href="#parameter-to_date"><code>to_date</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-db_name"><code>db_name</code></a>, <a href="#parameter-db_user"><code>db_user</code></a>, <a href="#parameter-db_operation"><code>db_operation</code></a>, <a href="#parameter-app"><code>app</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a>, <a href="#parameter-sort_order"><code>sort_order</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns aggregate metrics for the slowest query patterns observed on a Postgres service during the given time window. Use this to discover which queries dominate total execution time, CPU, I/O, or WAL generation.</td>
+    <td>Returns aggregate metrics for the slowest query patterns observed on a Postgres service during the given time window. Use this to discover which queries dominate total execution time, CPU, I/O, or WAL generation.</td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +318,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns aggregate metrics for a single slow query pattern together with its most recent individual executions.
+Returns aggregate metrics for a single slow query pattern together with its most recent individual executions.
 
 ```sql
 SELECT
@@ -338,7 +338,7 @@ AND timestamp = '{{ timestamp }}'
 </TabItem>
 <TabItem value="list">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns aggregate metrics for the slowest query patterns observed on a Postgres service during the given time window. Use this to discover which queries dominate total execution time, CPU, I/O, or WAL generation.
+Returns aggregate metrics for the slowest query patterns observed on a Postgres service during the given time window. Use this to discover which queries dominate total execution time, CPU, I/O, or WAL generation.
 
 ```sql
 SELECT

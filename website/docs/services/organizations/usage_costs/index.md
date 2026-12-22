@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the usage_costs resource in the clickhouse organizations service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -72,7 +72,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="date" /></td>
     <td><code>string (date)</code></td>
-    <td>Date of the usage. ISO-8601 date, based on the UTC timezone.</td>
+    <td>Date of the usage. ISO-8601 date, based on the UTC timezone. (example: 2024-12-19)</td>
 </tr>
 <tr>
     <td><CopyableCode code="entity_type" /></td>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>array</code></td>
-    <td>Filter criteria to apply when retrieving the usage cost report. Currently, only filtering by resource tags is supported. (example: &#91;tag:Environment=Production, tag:Department=Engineering, tag:isActive&#93;)</td>
+    <td>Filter criteria to apply when retrieving the usage cost report. Currently, only filtering by resource tags is supported.</td>
 </tr>
 </tbody>
 </table>

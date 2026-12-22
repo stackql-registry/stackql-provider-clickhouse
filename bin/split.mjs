@@ -17,9 +17,10 @@
 // {organizationId} server variable carrying x-stackQL-envVar: CLICKHOUSE_ORG_ID
 // so stackql resolves it from the environment - stackql/stackql#707). Paths
 // lose the /v1/organizations/{organizationId} prefix and the organizationId
-// path parameter. The two organization-root paths (/v1/organizations and
-// /v1/organizations/{organizationId}) are the exception: they keep their full
-// path and are pinned back to the bare API base by a path-level servers
+// path parameter. The root paths (/v1/organizations,
+// /v1/organizations/{organizationId} and /v1/whoami, ORG_ROOT_PATHS) are the
+// exception: they keep their full path and are pinned back to the bare API
+// base by a path-level servers
 // override, injected by provider-dev/scripts/post_process.mjs after
 // generation (the normalize step strips path-level servers).
 //

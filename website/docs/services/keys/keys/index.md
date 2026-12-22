@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the keys resource in the clickhouse keys service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -68,12 +68,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the key was created. ISO-8601. (wire: createdAt)</td>
+    <td>Timestamp the key was created. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="expire_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the key expires. If not present, `null` or is empty the key never expires. ISO-8601. (wire: expireAt)</td>
+    <td>Timestamp the key expires. If not present, `null` or is empty the key never expires. ISO-8601. (example: 2027-03-26T00:00:00Z) (wire: expireAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ip_access_list" /></td>
@@ -98,7 +98,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="used_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the key was used last time, with one-minute precision. If not present the key was never used. ISO-8601. (wire: usedAt)</td>
+    <td>Timestamp the key was used last time, with one-minute precision. If not present the key was never used. ISO-8601. (example: 2026-03-26T21:04:52Z) (wire: usedAt)</td>
 </tr>
 </tbody>
 </table>
@@ -132,12 +132,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the key was created. ISO-8601. (wire: createdAt)</td>
+    <td>Timestamp the key was created. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="expire_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the key expires. If not present, `null` or is empty the key never expires. ISO-8601. (wire: expireAt)</td>
+    <td>Timestamp the key expires. If not present, `null` or is empty the key never expires. ISO-8601. (example: 2027-03-26T00:00:00Z) (wire: expireAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ip_access_list" /></td>
@@ -162,7 +162,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="used_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp the key was used last time, with one-minute precision. If not present the key was never used. ISO-8601. (wire: usedAt)</td>
+    <td>Timestamp the key was used last time, with one-minute precision. If not present the key was never used. ISO-8601. (example: 2026-03-26T21:04:52Z) (wire: usedAt)</td>
 </tr>
 </tbody>
 </table>
@@ -195,13 +195,13 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
-    <td></td>
-    <td>Returns a list of all keys in the organization.</td>
+    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
+    <td>Returns a list of keys in the organization, ordered by creation date, oldest first. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
     <td>Creates new API key.</td>
 </tr>
@@ -245,6 +245,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>ClickHouse Cloud organization ID. Resolved from the CLICKHOUSE_ORG_ID environment variable when it is set (x-stackQL-envVar); otherwise it must be supplied on every query as WHERE organization_id = &lt;uuid&gt;. A WHERE value always takes precedence over the environment. (x-stackQL-envVar: CLICKHOUSE_ORG_ID)</td>
 </tr>
+<tr id="parameter-cursor">
+    <td><CopyableCode code="cursor" /></td>
+    <td><code>string</code></td>
+    <td>Opaque cursor from a previous response's `nextCursor`, marking where to resume the list.</td>
+</tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>Maximum number of results to return.</td>
+</tr>
 </tbody>
 </table>
 
@@ -281,7 +291,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-Returns a list of all keys in the organization.
+Returns a list of keys in the organization, ordered by creation date, oldest first. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null.
 
 ```sql
 SELECT
@@ -297,6 +307,8 @@ state,
 used_at
 FROM clickhouse.keys.keys
 WHERE organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_ID is set
+AND limit = '{{ limit }}'
+AND cursor = '{{ cursor }}'
 ;
 ```
 </TabItem>
@@ -328,7 +340,7 @@ ip_access_list,
 organization_id
 )
 SELECT 
-'{{ name }}',
+'{{ name }}' /* required */,
 '{{ expire_at }}',
 '{{ state }}',
 '{{ hash_data }}',

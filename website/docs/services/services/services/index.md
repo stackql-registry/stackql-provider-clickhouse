@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the services resource in the clickhouse services service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -63,7 +63,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="byoc_id" /></td>
     <td><code>string</code></td>
-    <td>This is the ID returned after setting up a region for Bring Your Own Cloud (BYOC). When the byocId parameter is specified, the minReplicaMemoryGb and the maxReplicaGb parameters are required too, with values included among the following sizes: 48, 116, 172, 232. (wire: byocId)</td>
+    <td>This is the ID returned after setting up a region for Bring Your Own Cloud (BYOC). When the byocId parameter is specified, the minReplicaMemoryGb and maxReplicaMemoryGb parameters are required too. With a BYOC profile, both must equal that profile's memory size. Without a profile, equal values must be one of the following sizes: 48, 116, 172, 232. When BYOC vertical autoscaling is enabled for the organization (contact support), a minReplicaMemoryGb lower than maxReplicaMemoryGb, without a profile, creates a service that scales vertically between the two. Both values must be memory sizes listed by the serviceProfiles endpoint, and the service reports the profile 'v1-default'. (wire: byocId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="data_warehouse_id" /></td>
@@ -103,12 +103,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Service creation timestamp. ISO-8601. (wire: createdAt)</td>
+    <td>Service creation timestamp. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="current_scaling" /></td>
     <td><code>object</code></td>
     <td> (wire: currentScaling)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="data_encryption_key_rotated_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Timestamp the service last switched to a different Transparent Data Encryption key. Automatic key rotation in the KMS does not update it. This is only available if hasTransparentDataEncryption is true. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: dataEncryptionKeyRotatedAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deletion_protection" /></td>
+    <td><code>boolean</code></td>
+    <td>When true, the service cannot be deleted: the delete endpoint returns 409 until deletion protection is turned off. (wire: deletionProtection)</td>
 </tr>
 <tr>
     <td><CopyableCode code="enable_core_dumps" /></td>
@@ -178,7 +188,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="max_total_memory_gb" /></td>
     <td><code>number</code></td>
-    <td>DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). (wire: maxTotalMemoryGb)</td>
+    <td>DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). (wire: maxTotalMemoryGb)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="mcp_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. (wire: mcpEnabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="min_replica_memory_gb" /></td>
@@ -193,12 +208,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="min_total_memory_gb" /></td>
     <td><code>number</code></td>
-    <td>DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). (wire: minTotalMemoryGb)</td>
+    <td>DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). (wire: minTotalMemoryGb)</td>
 </tr>
 <tr>
     <td><CopyableCode code="num_replicas" /></td>
     <td><code>integer</code></td>
-    <td>Number of replicas for the service. The number of replicas must be between 2 and 20 for the first service in a warehouse. Services that are created in an existing warehouse can have a number of replicas as low as 1. Further restrictions may apply based on your organization's tier. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers. Present only when the service uses vertical autoscaling. For horizontal autoscaling, use minReplicas and maxReplicas instead. (wire: numReplicas)</td>
+    <td>Number of replicas for the service. The number of replicas must be between 1 and 50. Further restrictions may apply based on your organization's tier and its per-warehouse replica limit. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers. Present only when the service uses vertical autoscaling. For horizontal autoscaling, use minReplicas and maxReplicas instead. (wire: numReplicas)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="password_last_reset_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Timestamp of the last password reset for the default user. This is not set until the password is first reset after the service is created. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: passwordLastResetAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="private_endpoint_ids" /></td>
@@ -208,12 +228,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="profile" /></td>
     <td><code>string</code></td>
-    <td>Custom instance profile. Only available for ENTERPRISE organization tiers. (v1-default, v1-highmem-xs, v1-highmem-s, v1-highmem-m, v1-highmem-l, v1-highmem-xl)</td>
+    <td>Custom instance profile. Profiles other than v1-default and v2-default are only available for ENTERPRISE and BYOC organization tiers. Standard values: 'v1-default', 'v2-default', 'v1-highmem-xs', 'v1-highmem-s', 'v1-highmem-m', 'v1-highmem-l', 'v1-highmem-xl'. 'v2-default' is Gen 2 hardware. BYOC services may instead use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); it requires byocId, and minReplicaMemoryGb and maxReplicaMemoryGb must both equal the profile's memory size. A BYOC service that scales vertically within a memory range has no BYOC profile and reports 'v1-default'. Use the serviceProfiles endpoint to list the profiles available to the organization.</td>
 </tr>
 <tr>
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
     <td>Cloud provider (aws, gcp, azure)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="query_endpoints_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. (wire: queryEndpointsEnabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="region" /></td>
@@ -236,6 +261,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: scalingSchedule)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="sql_console_jwt_auth_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>The self-serve setting for SQL console JWT sign-in. When true, SQL console signs in to the service with a JWT instead of managed credentials on ClickHouse 26.4 or later. ClickHouse Cloud can also enforce JWT sign-in on a service, and then SQL console uses a JWT even when this value is false. (wire: sqlConsoleJwtAuthEnabled)</td>
+</tr>
+<tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Current state of the service. (starting, stopping, terminating, softdeleting, awaking, partially_running, provisioning, running, stopped, terminated, softdeleted, degraded, failed, idle)</td>
@@ -248,7 +278,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="tier" /></td>
     <td><code>string</code></td>
-    <td>DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier (development, production, dedicated_high_mem, dedicated_high_cpu, dedicated_standard, dedicated_standard_n2d_standard_4, dedicated_standard_n2d_standard_8, dedicated_standard_n2d_standard_32, dedicated_standard_n2d_standard_128, dedicated_standard_n2d_standard_32_16SSD, dedicated_standard_n2d_standard_64_24SSD)</td>
+    <td>DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier (development, production, dedicated_high_mem, dedicated_high_cpu, dedicated_standard, dedicated_standard_n2d_standard_4, dedicated_standard_n2d_standard_8, dedicated_standard_n2d_standard_32, dedicated_standard_n2d_standard_128, dedicated_standard_n2d_standard_32_16SSD, dedicated_standard_n2d_standard_64_24SSD)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="transparent_data_encryption_azure_key" /></td>
+    <td><code>object</code></td>
+    <td> (wire: transparentDataEncryptionAzureKey)</td>
 </tr>
 </tbody>
 </table>
@@ -277,7 +312,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="byoc_id" /></td>
     <td><code>string</code></td>
-    <td>This is the ID returned after setting up a region for Bring Your Own Cloud (BYOC). When the byocId parameter is specified, the minReplicaMemoryGb and the maxReplicaGb parameters are required too, with values included among the following sizes: 48, 116, 172, 232. (wire: byocId)</td>
+    <td>This is the ID returned after setting up a region for Bring Your Own Cloud (BYOC). When the byocId parameter is specified, the minReplicaMemoryGb and maxReplicaMemoryGb parameters are required too. With a BYOC profile, both must equal that profile's memory size. Without a profile, equal values must be one of the following sizes: 48, 116, 172, 232. When BYOC vertical autoscaling is enabled for the organization (contact support), a minReplicaMemoryGb lower than maxReplicaMemoryGb, without a profile, creates a service that scales vertically between the two. Both values must be memory sizes listed by the serviceProfiles endpoint, and the service reports the profile 'v1-default'. (wire: byocId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="data_warehouse_id" /></td>
@@ -317,12 +352,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Service creation timestamp. ISO-8601. (wire: createdAt)</td>
+    <td>Service creation timestamp. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="current_scaling" /></td>
     <td><code>object</code></td>
     <td> (wire: currentScaling)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="data_encryption_key_rotated_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Timestamp the service last switched to a different Transparent Data Encryption key. Automatic key rotation in the KMS does not update it. This is only available if hasTransparentDataEncryption is true. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: dataEncryptionKeyRotatedAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deletion_protection" /></td>
+    <td><code>boolean</code></td>
+    <td>When true, the service cannot be deleted: the delete endpoint returns 409 until deletion protection is turned off. (wire: deletionProtection)</td>
 </tr>
 <tr>
     <td><CopyableCode code="enable_core_dumps" /></td>
@@ -392,7 +437,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="max_total_memory_gb" /></td>
     <td><code>number</code></td>
-    <td>DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). (wire: maxTotalMemoryGb)</td>
+    <td>DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). (wire: maxTotalMemoryGb)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="mcp_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. (wire: mcpEnabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="min_replica_memory_gb" /></td>
@@ -407,12 +457,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="min_total_memory_gb" /></td>
     <td><code>number</code></td>
-    <td>DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). (wire: minTotalMemoryGb)</td>
+    <td>DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). (wire: minTotalMemoryGb)</td>
 </tr>
 <tr>
     <td><CopyableCode code="num_replicas" /></td>
     <td><code>integer</code></td>
-    <td>Number of replicas for the service. The number of replicas must be between 2 and 20 for the first service in a warehouse. Services that are created in an existing warehouse can have a number of replicas as low as 1. Further restrictions may apply based on your organization's tier. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers. Present only when the service uses vertical autoscaling. For horizontal autoscaling, use minReplicas and maxReplicas instead. (wire: numReplicas)</td>
+    <td>Number of replicas for the service. The number of replicas must be between 1 and 50. Further restrictions may apply based on your organization's tier and its per-warehouse replica limit. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers. Present only when the service uses vertical autoscaling. For horizontal autoscaling, use minReplicas and maxReplicas instead. (wire: numReplicas)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="password_last_reset_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Timestamp of the last password reset for the default user. This is not set until the password is first reset after the service is created. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: passwordLastResetAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="private_endpoint_ids" /></td>
@@ -422,12 +477,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="profile" /></td>
     <td><code>string</code></td>
-    <td>Custom instance profile. Only available for ENTERPRISE organization tiers. (v1-default, v1-highmem-xs, v1-highmem-s, v1-highmem-m, v1-highmem-l, v1-highmem-xl)</td>
+    <td>Custom instance profile. Profiles other than v1-default and v2-default are only available for ENTERPRISE and BYOC organization tiers. Standard values: 'v1-default', 'v2-default', 'v1-highmem-xs', 'v1-highmem-s', 'v1-highmem-m', 'v1-highmem-l', 'v1-highmem-xl'. 'v2-default' is Gen 2 hardware. BYOC services may instead use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); it requires byocId, and minReplicaMemoryGb and maxReplicaMemoryGb must both equal the profile's memory size. A BYOC service that scales vertically within a memory range has no BYOC profile and reports 'v1-default'. Use the serviceProfiles endpoint to list the profiles available to the organization.</td>
 </tr>
 <tr>
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
     <td>Cloud provider (aws, gcp, azure)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="query_endpoints_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. (wire: queryEndpointsEnabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="region" /></td>
@@ -450,6 +510,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: scalingSchedule)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="sql_console_jwt_auth_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>The self-serve setting for SQL console JWT sign-in. When true, SQL console signs in to the service with a JWT instead of managed credentials on ClickHouse 26.4 or later. ClickHouse Cloud can also enforce JWT sign-in on a service, and then SQL console uses a JWT even when this value is false. (wire: sqlConsoleJwtAuthEnabled)</td>
+</tr>
+<tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
     <td>Current state of the service. (starting, stopping, terminating, softdeleting, awaking, partially_running, provisioning, running, stopped, terminated, softdeleted, degraded, failed, idle)</td>
@@ -462,7 +527,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="tier" /></td>
     <td><code>string</code></td>
-    <td>DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier (development, production, dedicated_high_mem, dedicated_high_cpu, dedicated_standard, dedicated_standard_n2d_standard_4, dedicated_standard_n2d_standard_8, dedicated_standard_n2d_standard_32, dedicated_standard_n2d_standard_128, dedicated_standard_n2d_standard_32_16SSD, dedicated_standard_n2d_standard_64_24SSD)</td>
+    <td>DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier (development, production, dedicated_high_mem, dedicated_high_cpu, dedicated_standard, dedicated_standard_n2d_standard_4, dedicated_standard_n2d_standard_8, dedicated_standard_n2d_standard_32, dedicated_standard_n2d_standard_128, dedicated_standard_n2d_standard_32_16SSD, dedicated_standard_n2d_standard_64_24SSD)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="transparent_data_encryption_azure_key" /></td>
+    <td><code>object</code></td>
+    <td> (wire: transparentDataEncryptionAzureKey)</td>
 </tr>
 </tbody>
 </table>
@@ -501,7 +571,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-provider"><code>provider</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-ip_access_list"><code>ip_access_list</code></a></td>
     <td></td>
     <td>Creates a new service in the organization, and returns the current service state and a password to access the service. The service is started asynchronously.</td>
 </tr>
@@ -517,14 +587,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>Deletes the service. The service must be in stopped state and is deleted asynchronously after this method call.</td>
+    <td>Deletes the service. The service must be in stopped state and is deleted asynchronously after this method call. Returns 409 if deletion protection is enabled for the service.</td>
 </tr>
 <tr>
     <td><a href="#update_state"><CopyableCode code="update_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a></td>
     <td></td>
-    <td>Starts or stop service</td>
+    <td>Starts, stops, or wakes a service. The `start` and `stop` commands require the `control-plane:service:manage` permission on the service. The `awake` command requires only `control-plane:service:view` and applies to an idle service; it does not start a stopped service.</td>
 </tr>
 <tr>
     <td><a href="#update_password"><CopyableCode code="update_password" /></a></td>
@@ -567,7 +637,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>array</code></td>
-    <td>Filter criteria to apply when retrieving the resource. Currently, only filtering by resource tags is supported. (example: &#91;tag:Environment=Production, tag:Department=Engineering, tag:isActive&#93;)</td>
+    <td>Filter criteria to apply when retrieving the resource. Currently, only filtering by resource tags is supported.</td>
 </tr>
 </tbody>
 </table>
@@ -599,6 +669,8 @@ clickhouse_version,
 compliance_type,
 created_at,
 current_scaling,
+data_encryption_key_rotated_at,
+deletion_protection,
 enable_core_dumps,
 encryption_assumed_role_identifier,
 encryption_key,
@@ -613,20 +685,25 @@ is_readonly,
 max_replica_memory_gb,
 max_replicas,
 max_total_memory_gb,
+mcp_enabled,
 min_replica_memory_gb,
 min_replicas,
 min_total_memory_gb,
 num_replicas,
+password_last_reset_at,
 private_endpoint_ids,
 profile,
 provider,
+query_endpoints_enabled,
 region,
 release_channel,
 replica_memory_gb,
 scaling_schedule,
+sql_console_jwt_auth_enabled,
 state,
 tags,
-tier
+tier,
+transparent_data_encryption_azure_key
 FROM clickhouse.services.services
 WHERE service_id = '{{ service_id }}' -- required
 AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_ID is set
@@ -651,6 +728,8 @@ clickhouse_version,
 compliance_type,
 created_at,
 current_scaling,
+data_encryption_key_rotated_at,
+deletion_protection,
 enable_core_dumps,
 encryption_assumed_role_identifier,
 encryption_key,
@@ -665,20 +744,25 @@ is_readonly,
 max_replica_memory_gb,
 max_replicas,
 max_total_memory_gb,
+mcp_enabled,
 min_replica_memory_gb,
 min_replicas,
 min_total_memory_gb,
 num_replicas,
+password_last_reset_at,
 private_endpoint_ids,
 profile,
 provider,
+query_endpoints_enabled,
 region,
 release_channel,
 replica_memory_gb,
 scaling_schedule,
+sql_console_jwt_auth_enabled,
 state,
 tags,
-tier
+tier,
+transparent_data_encryption_azure_key
 FROM clickhouse.services.services
 WHERE organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_ID is set
 AND filter = '{{ filter }}'
@@ -720,9 +804,9 @@ idle_scaling,
 idle_timeout_minutes,
 is_readonly,
 data_warehouse_id,
+data_warehouse_name,
 backup_id,
-encryption_key,
-encryption_assumed_role_identifier,
+backup_encryption_config,
 private_endpoint_ids,
 private_preview_terms_checked,
 release_channel,
@@ -733,14 +817,15 @@ profile,
 compliance_type,
 tags,
 enable_core_dumps,
+deletion_protection,
 organization_id
 )
 SELECT 
-'{{ name }}',
-'{{ provider }}',
-'{{ region }}',
+'{{ name }}' /* required */,
+'{{ provider }}' /* required */,
+'{{ region }}' /* required */,
 '{{ tier }}',
-'{{ ip_access_list }}',
+'{{ ip_access_list }}' /* required */,
 {{ min_total_memory_gb }},
 {{ max_total_memory_gb }},
 '{{ autoscaling_mode }}',
@@ -753,9 +838,9 @@ SELECT
 {{ idle_timeout_minutes }},
 {{ is_readonly }},
 '{{ data_warehouse_id }}',
+'{{ data_warehouse_name }}',
 '{{ backup_id }}',
-'{{ encryption_key }}',
-'{{ encryption_assumed_role_identifier }}',
+'{{ backup_encryption_config }}',
 '{{ private_endpoint_ids }}',
 {{ private_preview_terms_checked }},
 '{{ release_channel }}',
@@ -766,6 +851,7 @@ SELECT
 '{{ compliance_type }}',
 '{{ tags }}',
 {{ enable_core_dumps }},
+{{ deletion_protection }},
 '{{ organization_id }}'
 RETURNING
 request_id,
@@ -799,8 +885,8 @@ status
     - name: tier
       value: "{{ tier }}"
       description: |
-        DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use \`minReplicaMemoryGb\`, \`maxReplicaMemoryGb\`, and \`numReplicas\` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier
-      valid_values: ['development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD']
+        DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use \`minReplicaMemoryGb\`, \`maxReplicaMemoryGb\`, and \`numReplicas\` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier
+      valid_values: ['development', 'production']
     - name: ip_access_list
       description: |
         List of IP addresses allowed to access the service
@@ -810,11 +896,11 @@ status
     - name: min_total_memory_gb
       value: {{ min_total_memory_gb }}
       description: |
-        DEPRECATED - inaccurate for services with non-default numbers of replicas. Use \`minReplicaMemoryGb\` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).
+        DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use \`minReplicaMemoryGb\` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).
     - name: max_total_memory_gb
       value: {{ max_total_memory_gb }}
       description: |
-        DEPRECATED - inaccurate for services with non-default numbers of replicas. Use \`maxReplicaMemoryGb\` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).
+        DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use \`maxReplicaMemoryGb\` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).
     - name: autoscaling_mode
       value: "{{ autoscaling_mode }}"
       description: |
@@ -856,18 +942,20 @@ status
       value: "{{ data_warehouse_id }}"
       description: |
         Data warehouse containing this service
+    - name: data_warehouse_name
+      value: "{{ data_warehouse_name }}"
+      description: |
+        Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId.
     - name: backup_id
       value: "{{ backup_id }}"
       description: |
-        Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance.
-    - name: encryption_key
-      value: "{{ encryption_key }}"
+        Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, \`backupEncryptionConfig\` is required; it must be omitted for a backup stored in ClickHouse Cloud.
+    - name: backup_encryption_config
+      value: "{{ backup_encryption_config }}"
       description: |
-        Optional customer provided disk encryption key
-    - name: encryption_assumed_role_identifier
-      value: "{{ encryption_assumed_role_identifier }}"
-      description: |
-        Optional role to use for disk encryption
+        The \`encryption_config.json\` stored alongside a backup in your bucket, passed through unchanged. Supply the file contents verbatim rather than constructing this object — its shape is versioned and depends on your cloud provider. See [Export backups to your own cloud account](https://clickhouse.com/docs/cloud/manage/backups/export-backups-to-own-cloud-account) for what it contains.
+        Accepted only for organizations enrolled in the private preview. With \`backupId\`, it is accepted only when the backup is of a service that has transparent data encryption enabled. Such a restore always produces a service with transparent data encryption enabled, inherited from the source service.
+        Without \`backupId\`, it creates an empty service that holds the encryption keys of that backup, so that you can run \`RESTORE\` on the new service yourself, for example in another region. This requires \`hasTransparentDataEncryption\` to be \`true\`, and is not available for BYOC services or for a service added to an existing data warehouse.
     - name: private_endpoint_ids
       value:
         - "{{ private_endpoint_ids }}"
@@ -885,7 +973,7 @@ status
     - name: byoc_id
       value: "{{ byoc_id }}"
       description: |
-        This is the ID returned after setting up a region for Bring Your Own Cloud (BYOC). When the byocId parameter is specified, the minReplicaMemoryGb and the maxReplicaGb parameters are required too, with values included among the following sizes: 48, 116, 172, 232.
+        This is the ID returned after setting up a region for Bring Your Own Cloud (BYOC). When the byocId parameter is specified, the minReplicaMemoryGb and maxReplicaMemoryGb parameters are required too. With a BYOC profile, both must equal that profile's memory size. Without a profile, equal values must be one of the following sizes: 48, 116, 172, 232. When BYOC vertical autoscaling is enabled for the organization (contact support), a minReplicaMemoryGb lower than maxReplicaMemoryGb, without a profile, creates a service that scales vertically between the two. Both values must be memory sizes listed by the serviceProfiles endpoint, and the service reports the profile 'v1-default'.
     - name: has_transparent_data_encryption
       value: {{ has_transparent_data_encryption }}
       description: |
@@ -899,8 +987,7 @@ status
     - name: profile
       value: "{{ profile }}"
       description: |
-        Custom instance profile. Only available for ENTERPRISE organization tiers.
-      valid_values: ['v1-default', 'v1-highmem-xs', 'v1-highmem-s', 'v1-highmem-m', 'v1-highmem-l', 'v1-highmem-xl']
+        Custom instance profile. Profiles other than v1-default and v2-default are only available for ENTERPRISE and BYOC organization tiers. Standard values: 'v1-default', 'v2-default', 'v1-highmem-xs', 'v1-highmem-s', 'v1-highmem-m', 'v1-highmem-l', 'v1-highmem-xl'. 'v2-default' is Gen 2 hardware. BYOC services may instead use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); it requires byocId, and minReplicaMemoryGb and maxReplicaMemoryGb must both equal the profile's memory size. A BYOC service that scales vertically within a memory range has no BYOC profile and reports 'v1-default'. Use the serviceProfiles endpoint to list the profiles available to the organization. Creating a 'v2-default' service needs Gen 2 enabled for the organization and included in its plan (SCALE or ENTERPRISE) or settings, an AWS region where Gen 2 is available, and no byocId (BYOC infrastructure is not supported). Gen 2 services use a fixed size: minReplicaMemoryGb must equal maxReplicaMemoryGb and the replica count is fixed (numReplicas, or equal minReplicas and maxReplicas). Gen 2 services cannot idle: send idleScaling as false, since it defaults to true.
     - name: compliance_type
       value: "{{ compliance_type }}"
       description: |
@@ -915,7 +1002,11 @@ status
     - name: enable_core_dumps
       value: {{ enable_core_dumps }}
       description: |
-        Enables the underlying infra for collecting core dumps. Default is enabled.
+        Enables the underlying infra for collecting core dumps. Defaults to the organization's crash report setting.
+    - name: deletion_protection
+      value: {{ deletion_protection }}
+      description: |
+        When true, the service cannot be deleted: the delete endpoint returns 409 until deletion protection is turned off. Default is false. Setting it to true requires the \`control-plane:service:delete\` permission granted for all services in the organization (not service by service), in addition to \`control-plane:organization:create-service\`.
 `}</CodeBlock>
 
 </TabItem>
@@ -943,8 +1034,13 @@ private_endpoint_ids = '{{ private_endpoint_ids }}',
 release_channel = '{{ release_channel }}',
 endpoints = '{{ endpoints }}',
 transparent_data_encryption_key_id = '{{ transparent_data_encryption_key_id }}',
+transparent_data_encryption_azure_key = '{{ transparent_data_encryption_azure_key }}',
 tags = '{{ tags }}',
-enable_core_dumps = {{ enable_core_dumps }}
+enable_core_dumps = {{ enable_core_dumps }},
+deletion_protection = {{ deletion_protection }},
+mcp_enabled = {{ mcp_enabled }},
+query_endpoints_enabled = {{ query_endpoints_enabled }},
+sql_console_jwt_auth_enabled = {{ sql_console_jwt_auth_enabled }}
 WHERE 
 service_id = '{{ service_id }}' --required
 AND organization_id = '{{ organization_id }}' --required unless CLICKHOUSE_ORG_ID is set
@@ -967,7 +1063,7 @@ status;
 >
 <TabItem value="delete">
 
-Deletes the service. The service must be in stopped state and is deleted asynchronously after this method call.
+Deletes the service. The service must be in stopped state and is deleted asynchronously after this method call. Returns 409 if deletion protection is enabled for the service.
 
 ```sql
 DELETE FROM clickhouse.services.services
@@ -992,7 +1088,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_state">
 
-Starts or stop service
+Starts, stops, or wakes a service. The `start` and `stop` commands require the `control-plane:service:manage` permission on the service. The `awake` command requires only `control-plane:service:view` and applies to an idle service; it does not start a stopped service.
 
 ```sql
 EXEC clickhouse.services.services.update_state 

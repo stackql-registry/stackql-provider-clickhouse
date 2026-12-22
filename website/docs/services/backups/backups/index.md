@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the backups resource in the clickhouse backups service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -78,7 +78,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="finished_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Backup finish timestamp. ISO-8601. Available only for finished backups (wire: finishedAt)</td>
+    <td>Backup finish timestamp. ISO-8601. Available only for finished backups (example: 2026-03-26T21:04:52Z) (wire: finishedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="size_in_bytes" /></td>
@@ -88,7 +88,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="started_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Backup start timestamp. ISO-8601. (wire: startedAt)</td>
+    <td>Backup start timestamp. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: startedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>
@@ -142,7 +142,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="finished_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Backup finish timestamp. ISO-8601. Available only for finished backups (wire: finishedAt)</td>
+    <td>Backup finish timestamp. ISO-8601. Available only for finished backups (example: 2026-03-26T21:04:52Z) (wire: finishedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="size_in_bytes" /></td>
@@ -152,7 +152,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="started_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Backup start timestamp. ISO-8601. (wire: startedAt)</td>
+    <td>Backup start timestamp. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: startedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>

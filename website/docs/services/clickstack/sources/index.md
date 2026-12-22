@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the sources resource in the clickhouse clickstack service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -96,6 +96,11 @@ The following fields are returned by `SELECT` queries:
     <td>Default columns selected in search results (this can be customized per search later) (example: Timestamp, ServiceName, SeverityText, Body) (wire: defaultTableSelectExpression)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="disable_replay_virtual_dom" /></td>
+    <td><code>boolean</code></td>
+    <td>When true, the replay player applies skipped events directly to the page when seeking forward instead of through rrweb's virtual DOM. Long jumps may be slower. Defaults to false. (wire: disableReplayVirtualDom)</td>
+</tr>
+<tr>
     <td><CopyableCode code="disabled" /></td>
     <td><code>boolean</code></td>
     <td>When true, the source is hidden from source selectors in the UI. Defaults to false.</td>
@@ -119,6 +124,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="event_attributes_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract event-level attributes. (example: LogAttributes) (wire: eventAttributesExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="event_name_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression for the OpenTelemetry log EventName. (example: EventName) (wire: eventNameExpression)</td>
 </tr>
 <tr>
     <td><CopyableCode code="filter_settings" /></td>
@@ -156,6 +166,16 @@ The following fields are returned by `SELECT` queries:
     <td>For Distributed table sources whose target tables have non-matching column sets. A list of columns supported across all target tables, used instead of SELECT * when fetching full row data. Leave blank to select all columns. (example: Timestamp, Body, ServiceName) (wire: knownColumnsListExpression)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="map_key_index_max_parts" /></td>
+    <td><code>integer</code></td>
+    <td>How many data parts are read from text indexes to discover attribute keys and filter values, chosen by mapKeyIndexPartSelection. Raise it if keys or values are missing from filters; lower it if they load slowly. Defaults to 20. (wire: mapKeyIndexMaxParts)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="map_key_index_part_selection" /></td>
+    <td><code>string</code></td>
+    <td>Which data parts, by row count, are read from text indexes to discover attribute keys and filter values. "median" (the default) balances coverage and cost, "smallest" reads the newest unmerged parts, "largest" reads the most merged data. Allowed values: 'median', 'smallest', 'largest'. (example: median) (wire: mapKeyIndexPartSelection)</td>
+</tr>
+<tr>
     <td><CopyableCode code="materialized_views" /></td>
     <td><code>array</code></td>
     <td>Configure materialized views for query optimization. These pre-aggregated views can significantly improve query performance on aggregation queries. (wire: materializedViews)</td>
@@ -171,9 +191,24 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: metricTables)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="min_auto_granularity" /></td>
+    <td><code>string</code></td>
+    <td>Floor for the auto-inferred chart granularity. Set it to the scrape/report interval of the metrics so a short time range does not produce buckets smaller than that interval (sparse, steppy series). Only constrains "Auto" granularity; an explicit granularity picked on a tile is never overridden. Omit for no minimum. Uses the SQL interval format (a positive integer followed by second, minute, hour, or day), not the short form of the materialized view granularity fields. (example: 1 minute) (wire: minAutoGranularity)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="order_by_expression" /></td>
+    <td><code>string</code></td>
+    <td>Custom ORDER BY expression that overrides the default ordering. Leave empty to use the auto-detected default. (example: Timestamp DESC) (wire: orderByExpression)</td>
+</tr>
+<tr>
     <td><CopyableCode code="parent_span_id_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract the parent span ID. (example: ParentSpanId) (wire: parentSpanIdExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="promql_backend" /></td>
+    <td><code>string</code></td>
+    <td>How PromQL is evaluated on a ClickHouse connection. "clickhouse-http" uses ClickHouse's Prometheus HTTP API, which needs ClickHouse 26.6+ with the prometheus_api_v1 handler configured; queries fail with an error when the server does not serve it. "table-function" uses the prometheusQuery table functions. "auto" (the default when omitted) checks the server and prefers the HTTP API. Ignored when the connection is a Prometheus-compatible endpoint. (auto, clickhouse-http, table-function) (example: auto) (wire: promqlBackend)</td>
 </tr>
 <tr>
     <td><CopyableCode code="query_settings" /></td>
@@ -186,6 +221,16 @@ The following fields are returned by `SELECT` queries:
     <td>Expression to extract resource-level attributes. (example: ResourceAttributes) (wire: resourceAttributesExpression)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="row_key_expression" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated expressions that together identify one row, e.g. the partition key, primary key, _block_number and _block_offset. When set, row details are looked up by these columns only. Leave blank to detect keys from table metadata. (example: toDate(Timestamp), ServiceName, Timestamp, _block_number, _block_offset) (wire: rowKeyExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="sample_rate_expression" /></td>
+    <td><code>string</code></td>
+    <td>Column or expression for upstream sampling weight (1/N). When set, aggregations (count, avg, sum, quantile) are corrected for sampling. Percentiles use quantileTDigestWeighted, which is an approximation. Leave empty if spans are not sampled. (example: SampleRate) (wire: sampleRateExpression)</td>
+</tr>
+<tr>
     <td><CopyableCode code="section" /></td>
     <td><code>string</code></td>
     <td>Optional grouping label used to organize sources in the source selector. Sources that share a section value are displayed together. (example: Billing)</td>
@@ -194,6 +239,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="service_name_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract the service name from log rows. (example: ServiceName) (wire: serviceNameExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="service_version_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression identifying the running release of a service. Defaults to the OpenTelemetry service.version resource attribute when unset. Where services carry the release on different attributes, fall back across them with coalesce(nullIf(a, ''), nullIf(b, '')). (example: ResourceAttributes&#91;'service.version'&#93;) (wire: serviceVersionExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="severity_number_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression for the numeric OpenTelemetry SeverityNumber (1-24). (example: SeverityNumber) (wire: severityNumberExpression)</td>
 </tr>
 <tr>
     <td><CopyableCode code="severity_text_expression" /></td>
@@ -214,6 +269,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="span_kind_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract the span kind (e.g., client, server, internal). (example: SpanKind) (wire: spanKindExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="span_links_value_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression to extract span links. Used to capture links from a span to spans in other traces. Expected to be Nested ( TraceId String, SpanId String, TraceState String, Attributes Map(LowCardinality(String), String) ) (example: Links) (wire: spanLinksValueExpression)</td>
 </tr>
 <tr>
     <td><CopyableCode code="span_name_expression" /></td>
@@ -305,6 +365,11 @@ The following fields are returned by `SELECT` queries:
     <td>Default columns selected in search results (this can be customized per search later) (example: Timestamp, ServiceName, SeverityText, Body) (wire: defaultTableSelectExpression)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="disable_replay_virtual_dom" /></td>
+    <td><code>boolean</code></td>
+    <td>When true, the replay player applies skipped events directly to the page when seeking forward instead of through rrweb's virtual DOM. Long jumps may be slower. Defaults to false. (wire: disableReplayVirtualDom)</td>
+</tr>
+<tr>
     <td><CopyableCode code="disabled" /></td>
     <td><code>boolean</code></td>
     <td>When true, the source is hidden from source selectors in the UI. Defaults to false.</td>
@@ -328,6 +393,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="event_attributes_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract event-level attributes. (example: LogAttributes) (wire: eventAttributesExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="event_name_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression for the OpenTelemetry log EventName. (example: EventName) (wire: eventNameExpression)</td>
 </tr>
 <tr>
     <td><CopyableCode code="filter_settings" /></td>
@@ -365,6 +435,16 @@ The following fields are returned by `SELECT` queries:
     <td>For Distributed table sources whose target tables have non-matching column sets. A list of columns supported across all target tables, used instead of SELECT * when fetching full row data. Leave blank to select all columns. (example: Timestamp, Body, ServiceName) (wire: knownColumnsListExpression)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="map_key_index_max_parts" /></td>
+    <td><code>integer</code></td>
+    <td>How many data parts are read from text indexes to discover attribute keys and filter values, chosen by mapKeyIndexPartSelection. Raise it if keys or values are missing from filters; lower it if they load slowly. Defaults to 20. (wire: mapKeyIndexMaxParts)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="map_key_index_part_selection" /></td>
+    <td><code>string</code></td>
+    <td>Which data parts, by row count, are read from text indexes to discover attribute keys and filter values. "median" (the default) balances coverage and cost, "smallest" reads the newest unmerged parts, "largest" reads the most merged data. Allowed values: 'median', 'smallest', 'largest'. (example: median) (wire: mapKeyIndexPartSelection)</td>
+</tr>
+<tr>
     <td><CopyableCode code="materialized_views" /></td>
     <td><code>array</code></td>
     <td>Configure materialized views for query optimization. These pre-aggregated views can significantly improve query performance on aggregation queries. (wire: materializedViews)</td>
@@ -380,9 +460,24 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: metricTables)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="min_auto_granularity" /></td>
+    <td><code>string</code></td>
+    <td>Floor for the auto-inferred chart granularity. Set it to the scrape/report interval of the metrics so a short time range does not produce buckets smaller than that interval (sparse, steppy series). Only constrains "Auto" granularity; an explicit granularity picked on a tile is never overridden. Omit for no minimum. Uses the SQL interval format (a positive integer followed by second, minute, hour, or day), not the short form of the materialized view granularity fields. (example: 1 minute) (wire: minAutoGranularity)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="order_by_expression" /></td>
+    <td><code>string</code></td>
+    <td>Custom ORDER BY expression that overrides the default ordering. Leave empty to use the auto-detected default. (example: Timestamp DESC) (wire: orderByExpression)</td>
+</tr>
+<tr>
     <td><CopyableCode code="parent_span_id_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract the parent span ID. (example: ParentSpanId) (wire: parentSpanIdExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="promql_backend" /></td>
+    <td><code>string</code></td>
+    <td>How PromQL is evaluated on a ClickHouse connection. "clickhouse-http" uses ClickHouse's Prometheus HTTP API, which needs ClickHouse 26.6+ with the prometheus_api_v1 handler configured; queries fail with an error when the server does not serve it. "table-function" uses the prometheusQuery table functions. "auto" (the default when omitted) checks the server and prefers the HTTP API. Ignored when the connection is a Prometheus-compatible endpoint. (auto, clickhouse-http, table-function) (example: auto) (wire: promqlBackend)</td>
 </tr>
 <tr>
     <td><CopyableCode code="query_settings" /></td>
@@ -395,6 +490,16 @@ The following fields are returned by `SELECT` queries:
     <td>Expression to extract resource-level attributes. (example: ResourceAttributes) (wire: resourceAttributesExpression)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="row_key_expression" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated expressions that together identify one row, e.g. the partition key, primary key, _block_number and _block_offset. When set, row details are looked up by these columns only. Leave blank to detect keys from table metadata. (example: toDate(Timestamp), ServiceName, Timestamp, _block_number, _block_offset) (wire: rowKeyExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="sample_rate_expression" /></td>
+    <td><code>string</code></td>
+    <td>Column or expression for upstream sampling weight (1/N). When set, aggregations (count, avg, sum, quantile) are corrected for sampling. Percentiles use quantileTDigestWeighted, which is an approximation. Leave empty if spans are not sampled. (example: SampleRate) (wire: sampleRateExpression)</td>
+</tr>
+<tr>
     <td><CopyableCode code="section" /></td>
     <td><code>string</code></td>
     <td>Optional grouping label used to organize sources in the source selector. Sources that share a section value are displayed together. (example: Billing)</td>
@@ -403,6 +508,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="service_name_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract the service name from log rows. (example: ServiceName) (wire: serviceNameExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="service_version_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression identifying the running release of a service. Defaults to the OpenTelemetry service.version resource attribute when unset. Where services carry the release on different attributes, fall back across them with coalesce(nullIf(a, ''), nullIf(b, '')). (example: ResourceAttributes&#91;'service.version'&#93;) (wire: serviceVersionExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="severity_number_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression for the numeric OpenTelemetry SeverityNumber (1-24). (example: SeverityNumber) (wire: severityNumberExpression)</td>
 </tr>
 <tr>
     <td><CopyableCode code="severity_text_expression" /></td>
@@ -423,6 +538,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="span_kind_expression" /></td>
     <td><code>string</code></td>
     <td>Expression to extract the span kind (e.g., client, server, internal). (example: SpanKind) (wire: spanKindExpression)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="span_links_value_expression" /></td>
+    <td><code>string</code></td>
+    <td>Expression to extract span links. Used to capture links from a span to spans in other traces. Expected to be Nested ( TraceId String, SpanId String, TraceState String, Attributes Map(LowCardinality(String), String) ) (example: Links) (wire: spanLinksValueExpression)</td>
 </tr>
 <tr>
     <td><CopyableCode code="span_name_expression" /></td>
@@ -567,11 +687,13 @@ trace_source_id,
 body_expression,
 connection,
 default_table_select_expression,
+disable_replay_virtual_dom,
 disabled,
 displayed_timestamp_value_expression,
 duration_expression,
 duration_precision,
 event_attributes_expression,
+event_name_expression,
 filter_settings,
 from,
 highlighted_row_attribute_expressions,
@@ -579,18 +701,28 @@ highlighted_trace_attribute_expressions,
 implicit_column_expression,
 kind,
 known_columns_list_expression,
+map_key_index_max_parts,
+map_key_index_part_selection,
 materialized_views,
 metadata_materialized_views,
 metric_tables,
+min_auto_granularity,
+order_by_expression,
 parent_span_id_expression,
+promql_backend,
 query_settings,
 resource_attributes_expression,
+row_key_expression,
+sample_rate_expression,
 section,
 service_name_expression,
+service_version_expression,
+severity_number_expression,
 severity_text_expression,
 span_events_value_expression,
 span_id_expression,
 span_kind_expression,
+span_links_value_expression,
 span_name_expression,
 status_code_expression,
 status_message_expression,
@@ -619,11 +751,13 @@ trace_source_id,
 body_expression,
 connection,
 default_table_select_expression,
+disable_replay_virtual_dom,
 disabled,
 displayed_timestamp_value_expression,
 duration_expression,
 duration_precision,
 event_attributes_expression,
+event_name_expression,
 filter_settings,
 from,
 highlighted_row_attribute_expressions,
@@ -631,18 +765,28 @@ highlighted_trace_attribute_expressions,
 implicit_column_expression,
 kind,
 known_columns_list_expression,
+map_key_index_max_parts,
+map_key_index_part_selection,
 materialized_views,
 metadata_materialized_views,
 metric_tables,
+min_auto_granularity,
+order_by_expression,
 parent_span_id_expression,
+promql_backend,
 query_settings,
 resource_attributes_expression,
+row_key_expression,
+sample_rate_expression,
 section,
 service_name_expression,
+service_version_expression,
+severity_number_expression,
 severity_text_expression,
 span_events_value_expression,
 span_id_expression,
 span_kind_expression,
+span_links_value_expression,
 span_name_expression,
 status_code_expression,
 status_message_expression,
@@ -685,18 +829,25 @@ filter_settings,
 default_table_select_expression,
 timestamp_value_expression,
 service_name_expression,
+service_version_expression,
 severity_text_expression,
+severity_number_expression,
 body_expression,
+event_name_expression,
 event_attributes_expression,
 resource_attributes_expression,
 displayed_timestamp_value_expression,
+order_by_expression,
 metric_source_id,
 trace_source_id,
 trace_id_expression,
 span_id_expression,
 implicit_column_expression,
 known_columns_list_expression,
+row_key_expression,
 use_text_index_for_implicit_column,
+map_key_index_max_parts,
+map_key_index_part_selection,
 highlighted_trace_attribute_expressions,
 highlighted_row_attribute_expressions,
 materialized_views,
@@ -710,8 +861,13 @@ log_source_id,
 session_source_id,
 status_code_expression,
 status_message_expression,
+sample_rate_expression,
 span_events_value_expression,
+span_links_value_expression,
 metric_tables,
+min_auto_granularity,
+disable_replay_virtual_dom,
+promql_backend,
 service_id,
 organization_id
 )
@@ -728,18 +884,25 @@ SELECT
 '{{ default_table_select_expression }}' /* required */,
 '{{ timestamp_value_expression }}' /* required */,
 '{{ service_name_expression }}',
+'{{ service_version_expression }}',
 '{{ severity_text_expression }}',
+'{{ severity_number_expression }}',
 '{{ body_expression }}',
+'{{ event_name_expression }}',
 '{{ event_attributes_expression }}',
 '{{ resource_attributes_expression }}' /* required */,
 '{{ displayed_timestamp_value_expression }}',
+'{{ order_by_expression }}',
 '{{ metric_source_id }}',
 '{{ trace_source_id }}' /* required */,
 '{{ trace_id_expression }}' /* required */,
 '{{ span_id_expression }}' /* required */,
 '{{ implicit_column_expression }}',
 '{{ known_columns_list_expression }}',
+'{{ row_key_expression }}',
 '{{ use_text_index_for_implicit_column }}',
+{{ map_key_index_max_parts }},
+'{{ map_key_index_part_selection }}',
 '{{ highlighted_trace_attribute_expressions }}',
 '{{ highlighted_row_attribute_expressions }}',
 '{{ materialized_views }}',
@@ -753,8 +916,13 @@ SELECT
 '{{ session_source_id }}',
 '{{ status_code_expression }}',
 '{{ status_message_expression }}',
+'{{ sample_rate_expression }}',
 '{{ span_events_value_expression }}',
+'{{ span_links_value_expression }}',
 '{{ metric_tables }}' /* required */,
+'{{ min_auto_granularity }}',
+{{ disable_replay_virtual_dom }},
+'{{ promql_backend }}',
 '{{ service_id }}',
 '{{ organization_id }}'
 RETURNING
@@ -817,6 +985,8 @@ status
         columns:
           - name: "{{ name }}"
             label: "{{ label }}"
+            valueExpression: "{{ valueExpression }}"
+            allowAll: {{ allowAll }}
     - name: default_table_select_expression
       value: "{{ default_table_select_expression }}"
       description: |
@@ -829,14 +999,26 @@ status
       value: "{{ service_name_expression }}"
       description: |
         Expression to extract the service name from log rows.
+    - name: service_version_expression
+      value: "{{ service_version_expression }}"
+      description: |
+        Expression identifying the running release of a service. Defaults to the OpenTelemetry service.version resource attribute when unset. Where services carry the release on different attributes, fall back across them with coalesce(nullIf(a, ''), nullIf(b, '')).
     - name: severity_text_expression
       value: "{{ severity_text_expression }}"
       description: |
         Expression to extract the severity/log level text.
+    - name: severity_number_expression
+      value: "{{ severity_number_expression }}"
+      description: |
+        Expression for the numeric OpenTelemetry SeverityNumber (1-24).
     - name: body_expression
       value: "{{ body_expression }}"
       description: |
         Expression to extract the log message body.
+    - name: event_name_expression
+      value: "{{ event_name_expression }}"
+      description: |
+        Expression for the OpenTelemetry log EventName.
     - name: event_attributes_expression
       value: "{{ event_attributes_expression }}"
       description: |
@@ -849,6 +1031,10 @@ status
       value: "{{ displayed_timestamp_value_expression }}"
       description: |
         This DateTime column is used to display and order search results.
+    - name: order_by_expression
+      value: "{{ order_by_expression }}"
+      description: |
+        Custom ORDER BY expression that overrides the default ordering. Leave empty to use the auto-detected default.
     - name: metric_source_id
       value: "{{ metric_source_id }}"
       description: |
@@ -873,11 +1059,23 @@ status
       value: "{{ known_columns_list_expression }}"
       description: |
         For Distributed table sources whose target tables have non-matching column sets. A list of columns supported across all target tables, used instead of SELECT * when fetching full row data. Leave blank to select all columns.
+    - name: row_key_expression
+      value: "{{ row_key_expression }}"
+      description: |
+        Comma-separated expressions that together identify one row, e.g. the partition key, primary key, _block_number and _block_offset. When set, row details are looked up by these columns only. Leave blank to detect keys from table metadata.
     - name: use_text_index_for_implicit_column
       value: "{{ use_text_index_for_implicit_column }}"
       description: |
         Controls whether lucene rendering uses ClickHouse text indices via hasAllTokens() against the implicit column. "auto" detects a covering index at query time, "enabled" forces text index usage, "disabled" forces a LIKE/hasToken fallback.
       valid_values: ['auto', 'enabled', 'disabled']
+    - name: map_key_index_max_parts
+      value: {{ map_key_index_max_parts }}
+      description: |
+        How many data parts are read from text indexes to discover attribute keys and filter values, chosen by mapKeyIndexPartSelection. Raise it if keys or values are missing from filters; lower it if they load slowly. Defaults to 20.
+    - name: map_key_index_part_selection
+      value: "{{ map_key_index_part_selection }}"
+      description: |
+        Which data parts, by row count, are read from text indexes to discover attribute keys and filter values. "median" (the default) balances coverage and cost, "smallest" reads the newest unmerged parts, "largest" reads the most merged data. Allowed values: 'median', 'smallest', 'largest'.
     - name: highlighted_trace_attribute_expressions
       description: |
         Expressions defining trace-level attributes which are displayed in the trace view for the selected trace.
@@ -944,10 +1142,18 @@ status
       value: "{{ status_message_expression }}"
       description: |
         Expression to extract the span status message.
+    - name: sample_rate_expression
+      value: "{{ sample_rate_expression }}"
+      description: |
+        Column or expression for upstream sampling weight (1/N). When set, aggregations (count, avg, sum, quantile) are corrected for sampling. Percentiles use quantileTDigestWeighted, which is an approximation. Leave empty if spans are not sampled.
     - name: span_events_value_expression
       value: "{{ span_events_value_expression }}"
       description: |
         Expression to extract span events. Used to capture events associated with spans. Expected to be Nested ( Timestamp DateTime64(9), Name LowCardinality(String), Attributes Map(LowCardinality(String), String)
+    - name: span_links_value_expression
+      value: "{{ span_links_value_expression }}"
+      description: |
+        Expression to extract span links. Used to capture links from a span to spans in other traces. Expected to be Nested ( TraceId String, SpanId String, TraceState String, Attributes Map(LowCardinality(String), String) )
     - name: metric_tables
       value:
         gauge: "{{ gauge }}"
@@ -955,6 +1161,19 @@ status
         sum: "{{ sum }}"
         summary: "{{ summary }}"
         exponential histogram: "{{ exponential histogram }}"
+    - name: min_auto_granularity
+      value: "{{ min_auto_granularity }}"
+      description: |
+        Floor for the auto-inferred chart granularity. Set it to the scrape/report interval of the metrics so a short time range does not produce buckets smaller than that interval (sparse, steppy series). Only constrains "Auto" granularity; an explicit granularity picked on a tile is never overridden. Omit for no minimum. Uses the SQL interval format (a positive integer followed by second, minute, hour, or day), not the short form of the materialized view granularity fields.
+    - name: disable_replay_virtual_dom
+      value: {{ disable_replay_virtual_dom }}
+      description: |
+        When true, the replay player applies skipped events directly to the page when seeking forward instead of through rrweb's virtual DOM. Long jumps may be slower. Defaults to false.
+    - name: promql_backend
+      value: "{{ promql_backend }}"
+      description: |
+        How PromQL is evaluated on a ClickHouse connection. "clickhouse-http" uses ClickHouse's Prometheus HTTP API, which needs ClickHouse 26.6+ with the prometheus_api_v1 handler configured; queries fail with an error when the server does not serve it. "table-function" uses the prometheusQuery table functions. "auto" (the default when omitted) checks the server and prefers the HTTP API. Ignored when the connection is a Prometheus-compatible endpoint.
+      valid_values: ['auto', 'clickhouse-http', 'table-function']
 `}</CodeBlock>
 
 </TabItem>
@@ -988,18 +1207,25 @@ filter_settings = '{{ filter_settings }}',
 default_table_select_expression = '{{ default_table_select_expression }}',
 timestamp_value_expression = '{{ timestamp_value_expression }}',
 service_name_expression = '{{ service_name_expression }}',
+service_version_expression = '{{ service_version_expression }}',
 severity_text_expression = '{{ severity_text_expression }}',
+severity_number_expression = '{{ severity_number_expression }}',
 body_expression = '{{ body_expression }}',
+event_name_expression = '{{ event_name_expression }}',
 event_attributes_expression = '{{ event_attributes_expression }}',
 resource_attributes_expression = '{{ resource_attributes_expression }}',
 displayed_timestamp_value_expression = '{{ displayed_timestamp_value_expression }}',
+order_by_expression = '{{ order_by_expression }}',
 metric_source_id = '{{ metric_source_id }}',
 trace_source_id = '{{ trace_source_id }}',
 trace_id_expression = '{{ trace_id_expression }}',
 span_id_expression = '{{ span_id_expression }}',
 implicit_column_expression = '{{ implicit_column_expression }}',
 known_columns_list_expression = '{{ known_columns_list_expression }}',
+row_key_expression = '{{ row_key_expression }}',
 use_text_index_for_implicit_column = '{{ use_text_index_for_implicit_column }}',
+map_key_index_max_parts = {{ map_key_index_max_parts }},
+map_key_index_part_selection = '{{ map_key_index_part_selection }}',
 highlighted_trace_attribute_expressions = '{{ highlighted_trace_attribute_expressions }}',
 highlighted_row_attribute_expressions = '{{ highlighted_row_attribute_expressions }}',
 materialized_views = '{{ materialized_views }}',
@@ -1013,8 +1239,13 @@ log_source_id = '{{ log_source_id }}',
 session_source_id = '{{ session_source_id }}',
 status_code_expression = '{{ status_code_expression }}',
 status_message_expression = '{{ status_message_expression }}',
+sample_rate_expression = '{{ sample_rate_expression }}',
 span_events_value_expression = '{{ span_events_value_expression }}',
-metric_tables = '{{ metric_tables }}'
+span_links_value_expression = '{{ span_links_value_expression }}',
+metric_tables = '{{ metric_tables }}',
+min_auto_granularity = '{{ min_auto_granularity }}',
+disable_replay_virtual_dom = {{ disable_replay_virtual_dom }},
+promql_backend = '{{ promql_backend }}'
 WHERE 
 service_id = '{{ service_id }}' --required
 AND click_stack_source_id = '{{ click_stack_source_id }}' --required

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage clickhouse resources using SQL
+description: "Query, deploy and manage the clickpipes resource in the clickhouse clickpipes service using SQL"
 custom_edit_url: null
 image: /img/stackql-clickhouse-provider-featured-image.png
 ---
@@ -68,7 +68,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Creation timestamp of the ClickPipe in ISO 8601 format. (wire: createdAt)</td>
+    <td>Creation timestamp of the ClickPipe in ISO 8601 format. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="destination" /></td>
@@ -103,7 +103,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last update timestamp of the ClickPipe in ISO 8601 format. (wire: updatedAt)</td>
+    <td>Last update timestamp of the ClickPipe in ISO 8601 format. (example: 2026-03-26T21:04:52Z) (wire: updatedAt)</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Creation timestamp of the ClickPipe in ISO 8601 format. (wire: createdAt)</td>
+    <td>Creation timestamp of the ClickPipe in ISO 8601 format. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="destination" /></td>
@@ -172,7 +172,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last update timestamp of the ClickPipe in ISO 8601 format. (wire: updatedAt)</td>
+    <td>Last update timestamp of the ClickPipe in ISO 8601 format. (example: 2026-03-26T21:04:52Z) (wire: updatedAt)</td>
 </tr>
 </tbody>
 </table>
@@ -205,13 +205,13 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
-    <td></td>
-    <td>Returns a list of ClickPipes.</td>
+    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
+    <td>Returns the ClickPipes in the specified service. If neither `limit` nor `cursor` is provided, returns all ClickPipes. In this case, `limit` and `totalCount` both equal the number of ClickPipes, and `nextCursor` is `null`. To paginate results, provide `limit` or `cursor`. Paginated results are sorted by creation date in descending order. Use `limit` to set the page size (default: 50). The server caps `limit` at its maximum page size and may return fewer results. Each response includes `limit`, `totalCount`, and `nextCursor`. To retrieve the next page, pass `nextCursor` as the `cursor` query parameter. Continue until `nextCursor` is `null`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-source"><code>source</code></a>, <a href="#parameter-destination"><code>destination</code></a></td>
     <td></td>
     <td>Create a new ClickPipe.</td>
 </tr>
@@ -220,7 +220,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_pipe_id"><code>click_pipe_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce) are not applied, except schema registry credentials, which are rejected.</td>
+    <td>Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. Changing how a Postgres, MySQL or MongoDB pipe connects requires credentials with a password in the same request. This covers host, port, uri, tlsHost, caCertificate, turning off TLS or certificate checks, and switching to basic authentication. Pipes using IAM_ROLE or SERVICE_ACCOUNT_WORKLOAD_IDENTITY don't need a password.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -232,16 +232,16 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#schema_discovery"><CopyableCode code="schema_discovery" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-source"><code>source</code></a></td>
     <td></td>
     <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Infers the schema (field names and ClickHouse data types) of a ClickPipe source without creating a pipe. Supported for Kafka, Kinesis, Pub/Sub, and object storage sources. Object storage inference runs on the destination service, which must be running.</td>
 </tr>
 <tr>
     <td><a href="#update_state"><CopyableCode code="update_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-clickPipeId"><code>clickPipeId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-clickPipeId"><code>clickPipeId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a></td>
     <td></td>
-    <td>Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state.</td>
+    <td>Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. Resyncing also requires database access to the service; starting and stopping do not.</td>
 </tr>
 </tbody>
 </table>
@@ -284,6 +284,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (uuid)</code></td>
     <td>ID of the service that owns the ClickPipe. (wire: serviceId)</td>
 </tr>
+<tr id="parameter-cursor">
+    <td><CopyableCode code="cursor" /></td>
+    <td><code>string</code></td>
+    <td>Opaque cursor from a previous response's `nextCursor`, marking where to resume the list.</td>
+</tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>Maximum number of results to return.</td>
+</tr>
 </tbody>
 </table>
 
@@ -322,7 +332,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-Returns a list of ClickPipes.
+Returns the ClickPipes in the specified service. If neither `limit` nor `cursor` is provided, returns all ClickPipes. In this case, `limit` and `totalCount` both equal the number of ClickPipes, and `nextCursor` is `null`. To paginate results, provide `limit` or `cursor`. Paginated results are sorted by creation date in descending order. Use `limit` to set the page size (default: 50). The server caps `limit` at its maximum page size and may return fewer results. Each response includes `limit`, `totalCount`, and `nextCursor`. To retrieve the next page, pass `nextCursor` as the `cursor` query parameter. Continue until `nextCursor` is `null`.
 
 ```sql
 SELECT
@@ -340,6 +350,8 @@ updated_at
 FROM clickhouse.clickpipes.clickpipes
 WHERE service_id = '{{ service_id }}' -- required
 AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_ID is set
+AND limit = '{{ limit }}'
+AND cursor = '{{ cursor }}'
 ;
 ```
 </TabItem>
@@ -367,16 +379,18 @@ destination,
 field_mappings,
 scaling,
 settings,
+start_paused,
 service_id,
 organization_id
 )
 SELECT 
-'{{ name }}',
-'{{ source }}',
-'{{ destination }}',
+'{{ name }}' /* required */,
+'{{ source }}' /* required */,
+'{{ destination }}' /* required */,
 '{{ field_mappings }}',
 '{{ scaling }}',
 '{{ settings }}',
+{{ start_paused }},
 '{{ service_id }}',
 '{{ organization_id }}'
 RETURNING
@@ -415,16 +429,26 @@ status
             strategy: "{{ strategy }}"
             timestamp: "{{ timestamp }}"
           schemaRegistry:
+            type: "{{ type }}"
             url: "{{ url }}"
             authentication: "{{ authentication }}"
             caCertificate: "{{ caCertificate }}"
+            tokenUrl: "{{ tokenUrl }}"
+            scope: "{{ scope }}"
+            audience: "{{ audience }}"
             credentials:
               username: "{{ username }}"
               password: "{{ password }}"
+              clientId: "{{ clientId }}"
+              clientSecret: "{{ clientSecret }}"
+            glueRegion: "{{ glueRegion }}"
+            glueRegistryName: "{{ glueRegistryName }}"
+            glueRoleArn: "{{ glueRoleArn }}"
           caCertificate: "{{ caCertificate }}"
           reversePrivateEndpointIds:
             - "{{ reversePrivateEndpointIds }}"
           exactlyOnce: {{ exactlyOnce }}
+          tombstoneMode: "{{ tombstoneMode }}"
           credentials:
             username: "{{ username }}"
             password: "{{ password }}"
@@ -433,11 +457,13 @@ status
             connectionString: "{{ connectionString }}"
             certificate: "{{ certificate }}"
             privateKey: "{{ privateKey }}"
+          protobufSchema: "{{ protobufSchema }}"
         objectStorage:
           type: "{{ type }}"
           format: "{{ format }}"
           url: "{{ url }}"
           delimiter: "{{ delimiter }}"
+          skipFirstLines: {{ skipFirstLines }}
           compression: "{{ compression }}"
           isContinuous: {{ isContinuous }}
           queueUrl: "{{ queueUrl }}"
@@ -445,12 +471,12 @@ status
           startAfter: "{{ startAfter }}"
           authentication: "{{ authentication }}"
           iamRole: "{{ iamRole }}"
-          connectionString: "{{ connectionString }}"
           path: "{{ path }}"
           azureContainerName: "{{ azureContainerName }}"
           accessKey:
             accessKeyId: "{{ accessKeyId }}"
             secretKey: "{{ secretKey }}"
+          connectionString: "{{ connectionString }}"
           serviceAccountKey: "{{ serviceAccountKey }}"
         kinesis:
           format: "{{ format }}"
@@ -461,9 +487,15 @@ status
           timestamp: {{ timestamp }}
           authentication: "{{ authentication }}"
           iamRole: "{{ iamRole }}"
+          schemaRegistry:
+            type: "{{ type }}"
+            glueRegion: "{{ glueRegion }}"
+            glueRegistryName: "{{ glueRegistryName }}"
+            glueRoleArn: "{{ glueRoleArn }}"
           accessKey:
             accessKeyId: "{{ accessKeyId }}"
             secretKey: "{{ secretKey }}"
+          protobufSchema: "{{ protobufSchema }}"
         pubsub:
           format: "{{ format }}"
           projectId: "{{ projectId }}"
@@ -474,6 +506,7 @@ status
           filter: "{{ filter }}"
           enableOrdering: {{ enableOrdering }}
           ackDeadline: {{ ackDeadline }}
+          exactlyOnce: {{ exactlyOnce }}
           serviceAccountKey:
             serviceAccountFile: "{{ serviceAccountFile }}"
         postgres:
@@ -496,10 +529,14 @@ status
             snapshotNumberOfParallelTables: {{ snapshotNumberOfParallelTables }}
             enableFailoverSlots: {{ enableFailoverSlots }}
             deleteOnMerge: {{ deleteOnMerge }}
+            useJsonNativeFormat: {{ useJsonNativeFormat }}
           authentication: "{{ authentication }}"
           iamRole: "{{ iamRole }}"
           tlsHost: "{{ tlsHost }}"
           caCertificate: "{{ caCertificate }}"
+          mutualTls:
+            certificate: "{{ certificate }}"
+            privateKey: "{{ privateKey }}"
           disableTls: {{ disableTls }}
           skipCertVerification: {{ skipCertVerification }}
           tableMappings:
@@ -530,6 +567,7 @@ status
             snapshotNumRowsPerPartition: {{ snapshotNumRowsPerPartition }}
             snapshotNumberOfParallelTables: {{ snapshotNumberOfParallelTables }}
             deleteOnMerge: {{ deleteOnMerge }}
+            useJsonNativeFormat: {{ useJsonNativeFormat }}
           authentication: "{{ authentication }}"
           iamRole: "{{ iamRole }}"
           tlsHost: "{{ tlsHost }}"
@@ -537,6 +575,7 @@ status
           disableTls: {{ disableTls }}
           skipCertVerification: {{ skipCertVerification }}
           serverId: {{ serverId }}
+          skipBinlogRetentionCheck: {{ skipBinlogRetentionCheck }}
           tableMappings:
             - sourceSchemaName: "{{ sourceSchemaName }}"
               sourceTable: "{{ sourceTable }}"
@@ -546,10 +585,17 @@ status
               sortingKeys: "{{ sortingKeys }}"
               tableEngine: "{{ tableEngine }}"
               partitionKey: "{{ partitionKey }}"
+              partitionByExpr: "{{ partitionByExpr }}"
         bigquery:
           snapshotStagingPath: "{{ snapshotStagingPath }}"
           settings:
             replicationMode: "{{ replicationMode }}"
+            replicationMethod: "{{ replicationMethod }}"
+            syncIntervalSeconds: {{ syncIntervalSeconds }}
+            queryCdcPullSyncParallelism: {{ queryCdcPullSyncParallelism }}
+            syncDelaySeconds: {{ syncDelaySeconds }}
+            pullWindowSizeSeconds: {{ pullWindowSizeSeconds }}
+            syncCron: "{{ syncCron }}"
             allowNullableColumns: {{ allowNullableColumns }}
             initialLoadParallelism: {{ initialLoadParallelism }}
             snapshotNumRowsPerPartition: {{ snapshotNumRowsPerPartition }}
@@ -562,14 +608,21 @@ status
               useCustomSortingKey: {{ useCustomSortingKey }}
               sortingKeys: "{{ sortingKeys }}"
               tableEngine: "{{ tableEngine }}"
+              queryCdcWatermarkColumn: "{{ queryCdcWatermarkColumn }}"
+              eventsFunction: "{{ eventsFunction }}"
+          authentication: "{{ authentication }}"
+          projectId: "{{ projectId }}"
           credentials:
             serviceAccountFile: "{{ serviceAccountFile }}"
         mongodb:
           credentials:
             username: "{{ username }}"
             password: "{{ password }}"
+          type: "{{ type }}"
           uri: "{{ uri }}"
           readPreference: "{{ readPreference }}"
+          authentication: "{{ authentication }}"
+          iamRole: "{{ iamRole }}"
           tlsHost: "{{ tlsHost }}"
           disableTls: {{ disableTls }}
           skipCertVerification: {{ skipCertVerification }}
@@ -578,6 +631,7 @@ status
             syncIntervalSeconds: {{ syncIntervalSeconds }}
             pullBatchSize: {{ pullBatchSize }}
             replicationMode: "{{ replicationMode }}"
+            initialLoadParallelism: {{ initialLoadParallelism }}
             snapshotNumRowsPerPartition: {{ snapshotNumRowsPerPartition }}
             snapshotNumberOfParallelTables: {{ snapshotNumberOfParallelTables }}
             deleteOnMerge: {{ deleteOnMerge }}
@@ -587,6 +641,19 @@ status
               sourceCollection: "{{ sourceCollection }}"
               targetTable: "{{ targetTable }}"
               tableEngine: "{{ tableEngine }}"
+              structuredIngestion:
+                enabled: {{ enabled }}
+                dropUnexpectedValues: {{ dropUnexpectedValues }}
+                columns:
+                  - name: "{{ name }}"
+                    type: "{{ type }}"
+                excludedColumns:
+                  - "{{ excludedColumns }}"
+                sortingKeys:
+                  - "{{ sortingKeys }}"
+                partitionByExpr: "{{ partitionByExpr }}"
+              mongoConfig:
+                persistDeletedDocuments: {{ persistDeletedDocuments }}
         validateSamples: {{ validateSamples }}
     - name: destination
       value:
@@ -603,6 +670,7 @@ status
             - "{{ sortingKey }}"
           partitionBy: "{{ partitionBy }}"
           primaryKey: "{{ primaryKey }}"
+          ttl: "{{ ttl }}"
         columns:
           - name: "{{ name }}"
             type: "{{ type }}"
@@ -617,7 +685,6 @@ status
     - name: scaling
       value:
         replicas: {{ replicas }}
-        concurrency: {{ concurrency }}
         replicaCpuMillicores: {{ replicaCpuMillicores }}
         replicaMemoryGb: {{ replicaMemoryGb }}
     - name: settings
@@ -627,6 +694,7 @@ status
         object_storage_polling_interval_ms: {{ object_storage_polling_interval_ms }}
         object_storage_max_insert_bytes: {{ object_storage_max_insert_bytes }}
         object_storage_max_file_count: {{ object_storage_max_file_count }}
+        object_storage_max_file_size: {{ object_storage_max_file_size }}
         clickhouse_max_threads: {{ clickhouse_max_threads }}
         clickhouse_max_insert_threads: {{ clickhouse_max_insert_threads }}
         clickhouse_min_insert_block_size_bytes: {{ clickhouse_min_insert_block_size_bytes }}
@@ -635,6 +703,10 @@ status
         kafka_read_committed: {{ kafka_read_committed }}
         object_storage_use_cluster_function: {{ object_storage_use_cluster_function }}
         clickhouse_parallel_view_processing: {{ clickhouse_parallel_view_processing }}
+    - name: start_paused
+      value: {{ start_paused }}
+      description: |
+        Create the ClickPipe in the Stopped state instead of starting ingestion immediately. Start it later with the state endpoint. Not supported for database ClickPipes.
 `}</CodeBlock>
 
 </TabItem>
@@ -651,7 +723,7 @@ status
 >
 <TabItem value="update">
 
-Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce) are not applied, except schema registry credentials, which are rejected.
+Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. Changing how a Postgres, MySQL or MongoDB pipe connects requires credentials with a password in the same request. This covers host, port, uri, tlsHost, caCertificate, turning off TLS or certificate checks, and switching to basic authentication. Pipes using IAM_ROLE or SERVICE_ACCOUNT_WORKLOAD_IDENTITY don't need a password.
 
 ```sql
 UPDATE clickhouse.clickpipes.clickpipes
@@ -725,7 +797,7 @@ EXEC clickhouse.clickpipes.clickpipes.schema_discovery
 </TabItem>
 <TabItem value="update_state">
 
-Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state.
+Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. Resyncing also requires database access to the service; starting and stopping do not.
 
 ```sql
 EXEC clickhouse.clickpipes.clickpipes.update_state 
