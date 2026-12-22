@@ -139,35 +139,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-jwt_provider_name"><code>jwt_provider_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns a single JWT authentication provider of the service.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid provider name.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or has no provider with this name.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns a single JWT authentication provider of the service.<br /><br />Errors:<br />- 400: invalid provider name.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist, is not visible to the caller, or has no provider with this name.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the JWT authentication providers configured on the service. A service has at most 5 providers.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist or is not visible to the caller.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the JWT authentication providers configured on the service. A service has at most 5 providers.<br /><br />Errors:<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist or is not visible to the caller.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-issuer"><code>issuer</code></a>, <a href="#parameter-audience"><code>audience</code></a>, <a href="#parameter-jwks_url"><code>jwks_url</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Adds a JWT authentication provider to the service. Users can then connect to the service with a JWT issued by the provider; they are signed in as the `default` user and receive the roles listed in the roles claim. The JWKS URL is fetched and validated before the provider is saved. If the service already has a provider with this name and the same configuration, the request succeeds without changing it, so it is safe to retry.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service already has 5 providers.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist or is not visible to the caller.&lt;br /&gt;- 409: the service already has a provider with this name and a different configuration.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to the service. Users can then connect to the service with a JWT issued by the provider; they are signed in as the `default` user and receive the roles listed in the roles claim. The JWKS URL is fetched and validated before the provider is saved. If the service already has a provider with this name and the same configuration, the request succeeds without changing it, so it is safe to retry.<br /><br />Errors:<br />- 400: invalid field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service already has 5 providers.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist or is not visible to the caller.<br />- 409: the service already has a provider with this name and a different configuration.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-jwt_provider_name"><code>jwt_provider_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-issuer"><code>issuer</code></a>, <a href="#parameter-audience"><code>audience</code></a>, <a href="#parameter-jwks_url"><code>jwks_url</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Replaces the configuration of a JWT authentication provider. The JWKS URL is fetched and validated before the change is saved.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid provider name or field values, or the JWKS URL is unreachable or does not return a key set with a supported signing key.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or has no provider with this name.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Replaces the configuration of a JWT authentication provider. The JWKS URL is fetched and validated before the change is saved.<br /><br />Errors:<br />- 400: invalid provider name or field values, or the JWKS URL is unreachable or does not return a key set with a supported signing key.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist, is not visible to the caller, or has no provider with this name.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-jwt_provider_name"><code>jwt_provider_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Removes a JWT authentication provider from the service. Tokens issued by the provider are no longer accepted.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid provider name.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or has no provider with this name.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from the service. Tokens issued by the provider are no longer accepted.<br /><br />Errors:<br />- 400: invalid provider name.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist, is not visible to the caller, or has no provider with this name.</td>
 </tr>
 </tbody>
 </table>
@@ -214,7 +214,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns a single JWT authentication provider of the service.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid provider name.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or has no provider with this name.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns a single JWT authentication provider of the service.<br /><br />Errors:<br />- 400: invalid provider name.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist, is not visible to the caller, or has no provider with this name.
 
 ```sql
 SELECT
@@ -232,7 +232,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the JWT authentication providers configured on the service. A service has at most 5 providers.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist or is not visible to the caller.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the JWT authentication providers configured on the service. A service has at most 5 providers.<br /><br />Errors:<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist or is not visible to the caller.
 
 ```sql
 SELECT
@@ -261,7 +261,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="create">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Adds a JWT authentication provider to the service. Users can then connect to the service with a JWT issued by the provider; they are signed in as the `default` user and receive the roles listed in the roles claim. The JWKS URL is fetched and validated before the provider is saved. If the service already has a provider with this name and the same configuration, the request succeeds without changing it, so it is safe to retry.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service already has 5 providers.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist or is not visible to the caller.&lt;br /&gt;- 409: the service already has a provider with this name and a different configuration.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to the service. Users can then connect to the service with a JWT issued by the provider; they are signed in as the `default` user and receive the roles listed in the roles claim. The JWKS URL is fetched and validated before the provider is saved. If the service already has a provider with this name and the same configuration, the request succeeds without changing it, so it is safe to retry.<br /><br />Errors:<br />- 400: invalid field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service already has 5 providers.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist or is not visible to the caller.<br />- 409: the service already has a provider with this name and a different configuration.
 
 ```sql
 INSERT INTO clickhouse.services.jwt_providers (
@@ -325,20 +325,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Replaces the configuration of a JWT authentication provider. The JWKS URL is fetched and validated before the change is saved.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid provider name or field values, or the JWKS URL is unreachable or does not return a key set with a supported signing key.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or has no provider with this name.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Replaces the configuration of a JWT authentication provider. The JWKS URL is fetched and validated before the change is saved.<br /><br />Errors:<br />- 400: invalid provider name or field values, or the JWKS URL is unreachable or does not return a key set with a supported signing key.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist, is not visible to the caller, or has no provider with this name.
 
 ```sql
-UPDATE clickhouse.services.jwt_providers
+REPLACE clickhouse.services.jwt_providers
 SET 
 issuer = '{{ issuer }}',
 audience = '{{ audience }}',
@@ -370,7 +370,7 @@ status;
 >
 <TabItem value="delete">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Removes a JWT authentication provider from the service. Tokens issued by the provider are no longer accepted.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid provider name.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or has no provider with this name.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from the service. Tokens issued by the provider are no longer accepted.<br /><br />Errors:<br />- 400: invalid provider name.<br />- 401: missing, invalid, or disabled API key.<br />- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier).<br />- 404: service does not exist, is not visible to the caller, or has no provider with this name.
 
 ```sql
 DELETE FROM clickhouse.services.jwt_providers

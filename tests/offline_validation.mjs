@@ -135,7 +135,7 @@ check('clickstack.alerts silence / unsilence are EXEC', ['silence', 'unsilence']
 
 // EXEC method params surface the body attributes (naive request body translate)
 r = await runSql('SHOW METHODS IN clickhouse.clickstack.dashboards');
-check('clickstack.dashboards update requires name and tiles (PUT full replacement)', r.rows.some((m) => m.MethodName === 'update' && /name/.test(m.RequiredParams) && /tiles/.test(m.RequiredParams)), JSON.stringify(r.rows));
+check('clickstack.dashboards replace REPLACE requires name and tiles (PUT full replacement), no update', r.rows.some((m) => m.MethodName === 'replace' && m.SQLVerb === 'REPLACE' && /name/.test(m.RequiredParams) && /tiles/.test(m.RequiredParams)) && !r.rows.some((m) => m.MethodName === 'update'), JSON.stringify(r.rows));
 
 const failed = results.filter((x) => !x.pass);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the hostnames and ports to connect to a BYOC service through each enabled path: the public load balancer, the private load balancer, and PrivateLink. Turn the paths on and off with the BYOC infrastructure update endpoint. Returns 400 for a service that does not run on BYOC infrastructure.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the hostnames and ports to connect to a BYOC service through each enabled path: the public load balancer, the private load balancer, and PrivateLink. Turn the paths on and off with the BYOC infrastructure update endpoint. Returns 400 for a service that does not run on BYOC infrastructure.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the hostnames and ports to connect to a BYOC service through each enabled path: the public load balancer, the private load balancer, and PrivateLink. Turn the paths on and off with the BYOC infrastructure update endpoint. Returns 400 for a service that does not run on BYOC infrastructure.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the hostnames and ports to connect to a BYOC service through each enabled path: the public load balancer, the private load balancer, and PrivateLink. Turn the paths on and off with the BYOC infrastructure update endpoint. Returns 400 for a service that does not run on BYOC infrastructure.
 
 ```sql
 SELECT

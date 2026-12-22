@@ -275,9 +275,9 @@ try {
     r = await runSql(`SELECT name, json_extract(tiles, '$[0].name') AS tile FROM clickhouse.clickstack.dashboards WHERE service_id = '${SERVICE_ID}' AND click_stack_dashboard_id = '${newDash.id}'`);
     check('dashboard get (nested tiles via json_extract)', r.rows && r.rows[0]?.tile === 'Error rate', r.err || JSON.stringify(r.rows));
     mark = log.length;
-    // PUT is a full replacement: name and tiles are required on the update
-    r = await runSql(`UPDATE clickhouse.clickstack.dashboards SET name = 'stackql-smoke-dash-v2', tiles = '${tiles}' WHERE service_id = '${SERVICE_ID}' AND click_stack_dashboard_id = '${newDash.id}'`);
-    check('dashboard UPDATE (PUT, full replacement: name + tiles required)', !r.err && calls(mark, 'PUT', orgPath(`/services/${SERVICE_ID}/clickstack/dashboards/${newDash.id}`)).length === 1, r.err || JSON.stringify(log.slice(mark).map((e) => `${e.method} ${e.path}`)));
+    // PUT is a full replacement (REPLACE, fleet rule): name and tiles are required
+    r = await runSql(`REPLACE clickhouse.clickstack.dashboards SET name = 'stackql-smoke-dash-v2', tiles = '${tiles}' WHERE service_id = '${SERVICE_ID}' AND click_stack_dashboard_id = '${newDash.id}'`);
+    check('dashboard REPLACE (PUT, full replacement: name + tiles required)', !r.err && calls(mark, 'PUT', orgPath(`/services/${SERVICE_ID}/clickstack/dashboards/${newDash.id}`)).length === 1, r.err || JSON.stringify(log.slice(mark).map((e) => `${e.method} ${e.path}`)));
     r = await runSql(`DELETE FROM clickhouse.clickstack.dashboards WHERE service_id = '${SERVICE_ID}' AND click_stack_dashboard_id = '${newDash.id}'`);
     check('dashboard DELETE', !r.err && !state.dashboards.has(newDash.id), r.err);
   } else {

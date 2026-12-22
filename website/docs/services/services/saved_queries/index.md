@@ -150,8 +150,8 @@ The following methods are available for this resource:
     <td>Creates a saved query.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-query_id"><code>query_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-sql"><code>sql</code></a>, <a href="#parameter-database"><code>database</code></a></td>
     <td></td>
     <td>Updates a saved query.</td>
@@ -324,20 +324,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates a saved query.
 
 ```sql
-UPDATE clickhouse.services.saved_queries
+REPLACE clickhouse.services.saved_queries
 SET 
 name = '{{ name }}',
 sql = '{{ sql }}',

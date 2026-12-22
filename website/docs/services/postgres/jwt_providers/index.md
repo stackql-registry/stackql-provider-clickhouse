@@ -149,35 +149,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-jwt_provider_id"><code>jwt_provider_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns one JWT authentication provider of a Postgres service.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns one JWT authentication provider of a Postgres service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the JWT authentication providers of a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A read replica uses the providers of its parent service and rejects changes.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the JWT authentication providers of a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A read replica uses the providers of its parent service and rejects changes.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-issuer"><code>issuer</code></a>, <a href="#parameter-audience"><code>audience</code></a>, <a href="#parameter-jwks_url"><code>jwks_url</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Adds a JWT authentication provider to a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A service has at most 5 providers. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration. A 400 is also returned when the service already has 5 providers.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A service has at most 5 providers. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration. A 400 is also returned when the service already has 5 providers.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-jwt_provider_id"><code>jwt_provider_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Changes the audience, JWKS URL or subject map of a JWT authentication provider. At least one field is required; a field left out is unchanged. `subjects` replaces the whole map, and `null` removes it. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Changes the audience, JWKS URL or subject map of a JWT authentication provider. At least one field is required; a field left out is unchanged. `subjects` replaces the whole map, and `null` removes it. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-jwt_provider_id"><code>jwt_provider_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Removes a JWT authentication provider from a Postgres service. Tokens from the provider are no longer accepted. Returns 400 when the service is a read replica or is managed by the Vercel integration.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from a Postgres service. Tokens from the provider are no longer accepted. Returns 400 when the service is a read replica or is managed by the Vercel integration.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns one JWT authentication provider of a Postgres service.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns one JWT authentication provider of a Postgres service.
 
 ```sql
 SELECT
@@ -243,7 +243,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the JWT authentication providers of a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A read replica uses the providers of its parent service and rejects changes.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the JWT authentication providers of a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A read replica uses the providers of its parent service and rejects changes.
 
 ```sql
 SELECT
@@ -273,7 +273,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="create">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Adds a JWT authentication provider to a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A service has at most 5 providers. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration. A 400 is also returned when the service already has 5 providers.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A service has at most 5 providers. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration. A 400 is also returned when the service already has 5 providers.
 
 ```sql
 INSERT INTO clickhouse.postgres.jwt_providers (
@@ -341,7 +341,7 @@ status
 >
 <TabItem value="update">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Changes the audience, JWKS URL or subject map of a JWT authentication provider. At least one field is required; a field left out is unchanged. `subjects` replaces the whole map, and `null` removes it. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Changes the audience, JWKS URL or subject map of a JWT authentication provider. At least one field is required; a field left out is unchanged. `subjects` replaces the whole map, and `null` removes it. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration.
 
 ```sql
 UPDATE clickhouse.postgres.jwt_providers
@@ -372,7 +372,7 @@ status;
 >
 <TabItem value="delete">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Removes a JWT authentication provider from a Postgres service. Tokens from the provider are no longer accepted. Returns 400 when the service is a read replica or is managed by the Vercel integration.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from a Postgres service. Tokens from the provider are no longer accepted. Returns 400 when the service is a read replica or is managed by the Vercel integration.
 
 ```sql
 DELETE FROM clickhouse.postgres.jwt_providers

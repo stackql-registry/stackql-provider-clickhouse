@@ -126,14 +126,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the plan's finalization: its status, which actions are available, and the SQL that applies the schema change and cleans up the sandbox table.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the plan's finalization: its status, which actions are available, and the SQL that applies the schema change and cleans up the sandbox table.</td>
 </tr>
 <tr>
     <td><a href="#update_status"><CopyableCode code="update_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-planId"><code>planId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a>, <a href="#parameter-expectedSql"><code>expectedSql</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Runs a finalization command on the plan and returns the finalization resource. `apply` swaps the sandbox table into place for a cutover plan, or makes the schema change for an in-place plan. On a cutover plan that is already `applied`, `apply` swaps the tables back and the status returns to `not_applied`. `materialize` rewrites existing rows for an in-place plan once it is `applied`; track progress in `materialization`. `cleanup` drops the sandbox table once the change is live. Send `expectedSql` with the command's SQL from the latest `GET` finalization response (`applySql`, `materializeSql` or `cleanupSql`); if it changed since then, the request fails with `FINALIZATION_SQL_CHANGED`.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Runs a finalization command on the plan and returns the finalization resource. `apply` swaps the sandbox table into place for a cutover plan, or makes the schema change for an in-place plan. On a cutover plan that is already `applied`, `apply` swaps the tables back and the status returns to `not_applied`. `materialize` rewrites existing rows for an in-place plan once it is `applied`; track progress in `materialization`. `cleanup` drops the sandbox table once the change is live. Send `expectedSql` with the command's SQL from the latest `GET` finalization response (`applySql`, `materializeSql` or `cleanupSql`); if it changed since then, the request fails with `FINALIZATION_SQL_CHANGED`.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the plan's finalization: its status, which actions are available, and the SQL that applies the schema change and cleans up the sandbox table.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the plan's finalization: its status, which actions are available, and the SQL that applies the schema change and cleans up the sandbox table.
 
 ```sql
 SELECT
@@ -225,7 +225,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_status">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Runs a finalization command on the plan and returns the finalization resource. `apply` swaps the sandbox table into place for a cutover plan, or makes the schema change for an in-place plan. On a cutover plan that is already `applied`, `apply` swaps the tables back and the status returns to `not_applied`. `materialize` rewrites existing rows for an in-place plan once it is `applied`; track progress in `materialization`. `cleanup` drops the sandbox table once the change is live. Send `expectedSql` with the command's SQL from the latest `GET` finalization response (`applySql`, `materializeSql` or `cleanupSql`); if it changed since then, the request fails with `FINALIZATION_SQL_CHANGED`.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Runs a finalization command on the plan and returns the finalization resource. `apply` swaps the sandbox table into place for a cutover plan, or makes the schema change for an in-place plan. On a cutover plan that is already `applied`, `apply` swaps the tables back and the status returns to `not_applied`. `materialize` rewrites existing rows for an in-place plan once it is `applied`; track progress in `materialization`. `cleanup` drops the sandbox table once the change is live. Send `expectedSql` with the command's SQL from the latest `GET` finalization response (`applySql`, `materializeSql` or `cleanupSql`); if it changed since then, the request fails with `FINALIZATION_SQL_CHANGED`.
 
 ```sql
 EXEC clickhouse.services.schema_advisor_finalizations.update_status 

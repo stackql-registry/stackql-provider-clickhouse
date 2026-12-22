@@ -11247,7 +11247,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11270,11 +11270,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/upgrade_windows/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/upgrade_windows/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/upgrade_windows/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/upgrade_windows/methods/replace'
     jwt_providers:
       id: clickhouse.services.jwt_providers
       name: jwt_providers
@@ -11309,7 +11309,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11334,11 +11334,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/jwt_providers/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/jwt_providers/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/jwt_providers/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/jwt_providers/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/jwt_providers/methods/replace'
     clickhouse_settings:
       id: clickhouse.services.clickhouse_settings
       name: clickhouse_settings
@@ -11551,7 +11551,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11568,11 +11568,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/query_api_endpoints/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/query_api_endpoints/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/query_api_endpoints/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/query_api_endpoints/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/query_api_endpoints/methods/replace'
     query_advisor_recommendations:
       id: clickhouse.services.query_advisor_recommendations
       name: query_advisor_recommendations
@@ -11657,7 +11657,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -11674,11 +11674,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/saved_queries/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/saved_queries/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/saved_queries/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/saved_queries/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/saved_queries/methods/replace'
     schema_advisor_plans:
       id: clickhouse.services.schema_advisor_plans
       name: schema_advisor_plans

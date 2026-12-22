@@ -159,21 +159,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-warehouse_id"><code>warehouse_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns a warehouse that belongs to the organization. The caller must be able to view at least one of its services.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns a warehouse that belongs to the organization. The caller must be able to view at least one of its services.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the warehouses in the organization that contain at least one service the caller can view, ordered by creation date, oldest first. Archived warehouses are excluded. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the warehouses in the organization that contain at least one service the caller can view, ordered by creation date, oldest first. Archived warehouses are excluded. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-warehouse_id"><code>warehouse_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Updates a warehouse that belongs to the organization and returns the updated warehouse. Only the fields sent are changed, and sending a field's current value changes nothing. Requires the `control-plane:service:manage` permission on the warehouse's primary service.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Updates a warehouse that belongs to the organization and returns the updated warehouse. Only the fields sent are changed, and sending a field's current value changes nothing. Requires the `control-plane:service:manage` permission on the warehouse's primary service.</td>
 </tr>
 </tbody>
 </table>
@@ -225,7 +225,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns a warehouse that belongs to the organization. The caller must be able to view at least one of its services.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns a warehouse that belongs to the organization. The caller must be able to view at least one of its services.
 
 ```sql
 SELECT
@@ -244,7 +244,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the warehouses in the organization that contain at least one service the caller can view, ordered by creation date, oldest first. Archived warehouses are excluded. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the warehouses in the organization that contain at least one service the caller can view, ordered by creation date, oldest first. Archived warehouses are excluded. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null.
 
 ```sql
 SELECT
@@ -275,7 +275,7 @@ AND cursor = '{{ cursor }}'
 >
 <TabItem value="update">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Updates a warehouse that belongs to the organization and returns the updated warehouse. Only the fields sent are changed, and sending a field's current value changes nothing. Requires the `control-plane:service:manage` permission on the warehouse's primary service.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Updates a warehouse that belongs to the organization and returns the updated warehouse. Only the fields sent are changed, and sending a field's current value changes nothing. Requires the `control-plane:service:manage` permission on the warehouse's primary service.
 
 ```sql
 UPDATE clickhouse.organizations.warehouses

@@ -158,28 +158,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-benchmark_id"><code>benchmark_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the benchmark run and, once the run is `completed`, its impact analysis. Each entry in `summaries` compares one query on the source (`baseline`) and candidate schemas: median latency (`p50Ms`), rows and bytes read (`readRows`, `readBytes`), and whether both returned the same results (`correctness`).</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the benchmark run and, once the run is `completed`, its impact analysis. Each entry in `summaries` compares one query on the source (`baseline`) and candidate schemas: median latency (`p50Ms`), rows and bytes read (`readRows`, `readBytes`), and whether both returned the same results (`correctness`).</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the plan's benchmarks without their results. Get a benchmark by id for its impact analysis.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the plan's benchmarks without their results. Get a benchmark by id for its impact analysis.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-target"><code>target</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts asynchronous impact analysis of an approved plan: compares how the most frequent queries perform on a sample of the source table with the original and the recommended schema. Poll `GET benchmark` until `status` is `completed`; the response then includes a summary per query comparing the original (`baseline`) and recommended (`candidate`) schemas. A `failed` or `cancelled` run can be started again; a `completed` one cannot.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous impact analysis of an approved plan: compares how the most frequent queries perform on a sample of the source table with the original and the recommended schema. Poll `GET benchmark` until `status` is `completed`; the response then includes a summary per query comparing the original (`baseline`) and recommended (`candidate`) schemas. A `failed` or `cancelled` run can be started again; a `completed` one cannot.</td>
 </tr>
 <tr>
     <td><a href="#update_status"><CopyableCode code="update_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-planId"><code>planId</code></a>, <a href="#parameter-benchmarkId"><code>benchmarkId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; `cancel` stops a running benchmark. The run turns `cancelled` asynchronously.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> `cancel` stops a running benchmark. The run turns `cancelled` asynchronously.</td>
 </tr>
 </tbody>
 </table>
@@ -256,7 +256,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the benchmark run and, once the run is `completed`, its impact analysis. Each entry in `summaries` compares one query on the source (`baseline`) and candidate schemas: median latency (`p50Ms`), rows and bytes read (`readRows`, `readBytes`), and whether both returned the same results (`correctness`).
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the benchmark run and, once the run is `completed`, its impact analysis. Each entry in `summaries` compares one query on the source (`baseline`) and candidate schemas: median latency (`p50Ms`), rows and bytes read (`readRows`, `readBytes`), and whether both returned the same results (`correctness`).
 
 ```sql
 SELECT
@@ -278,7 +278,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the plan's benchmarks without their results. Get a benchmark by id for its impact analysis.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the plan's benchmarks without their results. Get a benchmark by id for its impact analysis.
 
 ```sql
 SELECT
@@ -310,7 +310,7 @@ AND cursor = '{{ cursor }}'
 >
 <TabItem value="create">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts asynchronous impact analysis of an approved plan: compares how the most frequent queries perform on a sample of the source table with the original and the recommended schema. Poll `GET benchmark` until `status` is `completed`; the response then includes a summary per query comparing the original (`baseline`) and recommended (`candidate`) schemas. A `failed` or `cancelled` run can be started again; a `completed` one cannot.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous impact analysis of an approved plan: compares how the most frequent queries perform on a sample of the source table with the original and the recommended schema. Poll `GET benchmark` until `status` is `completed`; the response then includes a summary per query comparing the original (`baseline`) and recommended (`candidate`) schemas. A `failed` or `cancelled` run can be started again; a `completed` one cannot.
 
 ```sql
 INSERT INTO clickhouse.services.schema_advisor_benchmarks (
@@ -367,7 +367,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_status">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; `cancel` stops a running benchmark. The run turns `cancelled` asynchronously.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> `cancel` stops a running benchmark. The run turns `cancelled` asynchronously.
 
 ```sql
 EXEC clickhouse.services.schema_advisor_benchmarks.update_status 

@@ -198,35 +198,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the current plan status and, once generated, the persisted plan. A dismissed plan is returned with `status` `dismissed`.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the current plan status and, once generated, the persisted plan. A dismissed plan is returned with `status` `dismissed`.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns Schema Advisor plans for a ClickHouse service, newest first.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns Schema Advisor plans for a ClickHouse service, newest first.</td>
 </tr>
 <tr>
     <td><a href="#create_from_recommendation"><CopyableCode code="create_from_recommendation" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-recommendation_id"><code>recommendation_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts asynchronous plan generation for an active table recommendation.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous plan generation for an active table recommendation.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-prompt"><code>prompt</code></a>, <a href="#parameter-table"><code>table</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts asynchronous generation of a reviewed schema optimization plan for a ClickHouse table.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous generation of a reviewed schema optimization plan for a ClickHouse table.</td>
 </tr>
 <tr>
     <td><a href="#update_status"><CopyableCode code="update_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-planId"><code>planId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; `approve` approves a partial plan after its unresolved issues have been reviewed. `dismiss` hides the plan from the plan list and drops its sandbox tables; dismissing a dismissed plan succeeds. Returns the plan, the same as `GET …/plans/&#123;planId&#125;`.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> `approve` approves a partial plan after its unresolved issues have been reviewed. `dismiss` hides the plan from the plan list and drops its sandbox tables; dismissing a dismissed plan succeeds. Returns the plan, the same as `GET …/plans/&#123;planId&#125;`.</td>
 </tr>
 </tbody>
 </table>
@@ -298,7 +298,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the current plan status and, once generated, the persisted plan. A dismissed plan is returned with `status` `dismissed`.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the current plan status and, once generated, the persisted plan. A dismissed plan is returned with `status` `dismissed`.
 
 ```sql
 SELECT
@@ -327,7 +327,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns Schema Advisor plans for a ClickHouse service, newest first.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns Schema Advisor plans for a ClickHouse service, newest first.
 
 ```sql
 SELECT
@@ -359,7 +359,7 @@ AND cursor = '{{ cursor }}'
 >
 <TabItem value="create_from_recommendation">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts asynchronous plan generation for an active table recommendation.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous plan generation for an active table recommendation.
 
 ```sql
 INSERT INTO clickhouse.services.schema_advisor_plans (
@@ -380,7 +380,7 @@ status
 </TabItem>
 <TabItem value="create">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts asynchronous generation of a reviewed schema optimization plan for a ClickHouse table.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous generation of a reviewed schema optimization plan for a ClickHouse table.
 
 ```sql
 INSERT INTO clickhouse.services.schema_advisor_plans (
@@ -447,7 +447,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_status">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; `approve` approves a partial plan after its unresolved issues have been reviewed. `dismiss` hides the plan from the plan list and drops its sandbox tables; dismissing a dismissed plan succeeds. Returns the plan, the same as `GET …/plans/&#123;planId&#125;`.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> `approve` approves a partial plan after its unresolved issues have been reviewed. `dismiss` hides the plan from the plan list and drops its sandbox tables; dismissing a dismissed plan succeeds. Returns the plan, the same as `GET …/plans/&#123;planId&#125;`.
 
 ```sql
 EXEC clickhouse.services.schema_advisor_plans.update_status 

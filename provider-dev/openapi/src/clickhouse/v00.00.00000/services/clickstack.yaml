@@ -12359,7 +12359,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12395,11 +12395,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/dashboards/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/dashboards/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/dashboards/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/dashboards/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/dashboards/methods/replace'
     alerts:
       id: clickhouse.clickstack.alerts
       name: alerts
@@ -12434,7 +12434,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12478,11 +12478,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/alerts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/alerts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/alerts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/alerts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/alerts/methods/replace'
     sources:
       id: clickhouse.clickstack.sources
       name: sources
@@ -12517,7 +12517,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12542,11 +12542,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/sources/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/sources/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/sources/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/sources/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/sources/methods/replace'
     webhooks:
       id: clickhouse.clickstack.webhooks
       name: webhooks
@@ -12583,7 +12583,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12607,11 +12607,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/webhooks/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/webhooks/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/webhooks/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/webhooks/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/webhooks/methods/replace'
     roles:
       id: clickhouse.clickstack.roles
       name: roles
@@ -12646,7 +12646,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12671,11 +12671,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/roles/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/roles/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/roles/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/roles/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/roles/methods/replace'
     saved_searches:
       id: clickhouse.clickstack.saved_searches
       name: saved_searches
@@ -12710,7 +12710,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12735,11 +12735,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/saved_searches/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/saved_searches/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/saved_searches/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/saved_searches/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/saved_searches/methods/replace'
     apps:
       id: clickhouse.clickstack.apps
       name: apps
@@ -12774,7 +12774,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -12810,11 +12810,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/apps/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/apps/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/apps/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/apps/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/apps/methods/replace'
 servers:
   - url: https://api.clickhouse.cloud/v1/organizations/{organization_id}
     variables:

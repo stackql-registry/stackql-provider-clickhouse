@@ -6066,7 +6066,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6081,10 +6081,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/settings/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/settings/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/settings/methods/replace'
     scalings:
       id: clickhouse.clickpipes.scalings
       name: scalings

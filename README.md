@@ -127,12 +127,13 @@ Mapping conventions:
 | GET collection (`$.result` array) | `SELECT` | `<resource>.list`, objectKey `$.result` |
 | GET single / singleton config | `SELECT` | `<resource>.get`, objectKey `$.result` |
 | POST create | `INSERT` | `<resource>.create` |
-| PATCH / PUT update | `UPDATE` | `<resource>.update` - the service `PATCH` takes `add`/`remove` arrays for `ipAccessList`, `privateEndpointIds` and `tags` |
+| PATCH update | `UPDATE` | `<resource>.update` - the service `PATCH` takes `add`/`remove` arrays for `ipAccessList`, `privateEndpointIds` and `tags` |
+| PUT update | `REPLACE` | `<resource>.replace` - full replacement (ClickStack dashboards need `name` and `tiles`) |
 | DELETE | `DELETE` | `<resource>.delete` |
 | PATCH `.../state`, `.../password`, `.../status` | `EXEC` | `services.update_state` (with `@command`), `services.update_password`, `update_status` on the query and schema advisor resources |
 | Prometheus text endpoints, PEM certificate read, deprecated `.../scaling` | skipped | reason-coded in the inventory |
 
-Mapping results (all ten services, 235 operations): 107 `SELECT`, 34 `INSERT`, 38 `UPDATE`, 30 `DELETE`, 20 `EXEC`, 6 skipped. 80 resources:
+Mapping results (all ten services, 235 operations): 107 `SELECT`, 34 `INSERT`, 25 `UPDATE`, 13 `REPLACE`, 30 `DELETE`, 20 `EXEC`, 6 skipped. 80 resources:
 
 - `services`: `services`, `replica_scalings`, `scaling_schedules`, `upgrade_windows`, `clickhouse_settings`, `clickhouse_settings_schemas`, `private_endpoints`, `private_endpoint_configs`, `service_query_endpoints`, `snapshots`, `snapshot_configurations`, `replica_aware_routings`, `jwt_providers`, `byoc_connection_endpoints`, `query_api_endpoints`, `saved_queries`, `query_advisor_recommendations`, `schema_advisor_plans`, `schema_advisor_benchmarks`, `schema_advisor_finalizations`, `schema_advisor_promotions`, `schema_advisor_recommendations`
 - `organizations`: `organizations`, `whoami`, `activities`, `usage_costs`, `observability_usage_costs`, `inference_usage_costs`, `active_balances`, `credit_balances`, `quotas`, `prometheus_scrape_targets`, `private_endpoint_configs`, `byoc_infrastructures`, `byoc_private_endpoint_configs`, `byoc_customer_authorized_access`, `byoc_enrollment_tokens`, `byoc_progress`, `byoc_tags`, `regions`, `warehouses`, `service_profiles`, `previews`, `notifications`, `notification_types`

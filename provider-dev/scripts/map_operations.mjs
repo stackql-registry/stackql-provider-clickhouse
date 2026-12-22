@@ -10,9 +10,12 @@
 //   GET collection ($.result array)  -> SELECT  <resource>.list, objectKey $.result
 //   GET single                       -> SELECT  <resource>.get,  objectKey $.result
 //   POST create                      -> INSERT  <resource>.create
-//   PATCH/PUT edit                   -> UPDATE  <resource>.update (array-operation
+//   PATCH edit                       -> UPDATE  <resource>.update (array-operation
 //                                       add/remove semantics stay visible in the
 //                                       request body schema - nothing is hidden)
+//   PUT edit                         -> REPLACE <resource>.replace (fleet rule
+//                                       2026-12-22: a property-modifying PUT is
+//                                       REPLACE, never UPDATE)
 //   DELETE                           -> DELETE  <resource>.delete
 //   PATCH state/password commands    -> EXEC    <parent>.update_<segment>
 //                                       (services.update_state with @command)
@@ -198,6 +201,9 @@ function mapOperation(filename, pathKey, verb) {
     if (ACTION_SEGMENTS.has(lastStatic)) {
       return { resource, method: `update_${camelToSnake(lastStatic)}`, sqlVerb: 'exec', objectKey: '' };
     }
+    // Fleet rule (2026-12-22): a property-modifying PATCH is UPDATE and a
+    // property-modifying PUT is REPLACE; action segments above stay EXEC
+    if (verb === 'put') return { resource, method: 'replace', sqlVerb: 'replace', objectKey: '' };
     return { resource, method: 'update', sqlVerb: 'update', objectKey: '' };
   }
   // post

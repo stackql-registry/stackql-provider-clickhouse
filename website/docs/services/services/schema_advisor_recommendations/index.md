@@ -183,21 +183,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-recommendation_id"><code>recommendation_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns one table recommendation from the latest report for a ClickHouse service.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns one table recommendation from the latest report for a ClickHouse service.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-table_name"><code>table_name</code></a></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns active table recommendations for a ClickHouse service, ordered by table name then recommendation id.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns active table recommendations for a ClickHouse service, ordered by table name then recommendation id.</td>
 </tr>
 <tr>
     <td><a href="#update_status"><CopyableCode code="update_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-recommendationId"><code>recommendationId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; `dismiss` hides the recommendation from `GET …/recommendations`; `GET …/recommendations/&#123;recommendationId&#125;` still returns it with `status: dismissed`.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> `dismiss` hides the recommendation from `GET …/recommendations`; `GET …/recommendations/&#123;recommendationId&#125;` still returns it with `status: dismissed`.</td>
 </tr>
 </tbody>
 </table>
@@ -269,7 +269,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns one table recommendation from the latest report for a ClickHouse service.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns one table recommendation from the latest report for a ClickHouse service.
 
 ```sql
 SELECT
@@ -291,7 +291,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns active table recommendations for a ClickHouse service, ordered by table name then recommendation id.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns active table recommendations for a ClickHouse service, ordered by table name then recommendation id.
 
 ```sql
 SELECT
@@ -328,7 +328,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_status">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; `dismiss` hides the recommendation from `GET …/recommendations`; `GET …/recommendations/&#123;recommendationId&#125;` still returns it with `status: dismissed`.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> `dismiss` hides the recommendation from `GET …/recommendations`; `GET …/recommendations/&#123;recommendationId&#125;` still returns it with `status: dismissed`.
 
 ```sql
 EXEC clickhouse.services.schema_advisor_recommendations.update_status 
