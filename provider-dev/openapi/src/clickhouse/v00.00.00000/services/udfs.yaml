@@ -2447,7 +2447,7 @@ components:
             objectKey: $.result
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2463,11 +2463,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/attachments/methods/get'
           - $ref: '#/components/x-stackQL-resources/attachments/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/attachments/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/attachments/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/attachments/methods/replace'
     versions:
       id: clickhouse.udfs.versions
       name: versions

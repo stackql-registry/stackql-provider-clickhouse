@@ -143,8 +143,8 @@ The following methods are available for this resource:
     <td>Returns the current service attachments for a UDF, with at most one attachment per service.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
     <td>Attaches one UDF version to a service, replacing the current version when necessary. When version is omitted, the latest ready version is attached.</td>
@@ -247,20 +247,20 @@ AND limit = '{{ limit }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Attaches one UDF version to a service, replacing the current version when necessary. When version is omitted, the latest ready version is attached.
 
 ```sql
-UPDATE clickhouse.udfs.attachments
+REPLACE clickhouse.udfs.attachments
 SET 
 version = {{ version }}
 WHERE 

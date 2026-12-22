@@ -81,6 +81,7 @@ Changes from the phase-0 candidate list, decided by the inventory: `roles` and `
 | GET single | `SELECT` | `<resource>.get`, objectKey `$.result` |
 | POST create | `INSERT` | `<resource>.create` |
 | PATCH update | `UPDATE` | `<resource>.update` - array-operation semantics (ipAccessList add/remove) documented on the method |
+| PUT update | `REPLACE` | `<resource>.replace` (fleet rule 2026-12-22: a property-modifying PUT is `REPLACE`, never `UPDATE`) |
 | DELETE | `DELETE` | `<resource>.delete` |
 | PATCH `.../state` (start/stop command) | `EXEC` | `services.update_state` with `@command` |
 | Prometheus text endpoints | skipped | non-JSON, reason-coded |

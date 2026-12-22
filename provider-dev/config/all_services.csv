@@ -14,7 +14,7 @@ clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId},clickPipeGet,clic
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId},clickPipeUpdate,click_pipe_update,patch,,ClickPipes,click_pipes,clickpipes,update,update,,Update ClickPipe
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId},clickPipeDelete,click_pipe_delete,delete,,ClickPipes,click_pipes,clickpipes,delete,delete,,Delete ClickPipe
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId}/settings,clickPipeSettingsGet,click_pipe_settings_get,get,,ClickPipes,click_pipes,settings,get,select,$.result,Get ClickPipe settings
-clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId}/settings,clickPipeSettingsUpdate,click_pipe_settings_update,put,,ClickPipes,click_pipes,settings,update,update,,Update ClickPipe settings
+clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId}/settings,clickPipeSettingsUpdate,click_pipe_settings_update,put,,ClickPipes,click_pipes,settings,replace,replace,,Update ClickPipe settings
 clickpipes.yaml,/services/{serviceId}/clickpipes/schemaDiscovery,clickPipeSchemaDiscovery,click_pipe_schema_discovery,post,,ClickPipes,click_pipes,clickpipes,schema_discovery,exec,,Discover ClickPipe source schema
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId}/scaling,clickPipeScalingUpdate,click_pipe_scaling_update,patch,,ClickPipes,click_pipes,scalings,update,update,,Update ClickPipe scaling
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId}/state,clickPipeStateUpdate,click_pipe_state_update,patch,,ClickPipes,click_pipes,clickpipes,update_state,exec,,Update ClickPipe state
@@ -28,7 +28,7 @@ clickpipes.yaml,/services/{serviceId}/clickpipesReversePrivateEndpoints/{reverse
 clickstack.yaml,/services/{serviceId}/clickstack/dashboards,clickStackListDashboards,click_stack_list_dashboards,get,,ClickStack,click_stack,dashboards,list,select,$.result,ClickStack: List Dashboards
 clickstack.yaml,/services/{serviceId}/clickstack/dashboards,clickStackCreateDashboard,click_stack_create_dashboard,post,,ClickStack,click_stack,dashboards,create,insert,,ClickStack: Create Dashboard
 clickstack.yaml,/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId},clickStackGetDashboard,click_stack_get_dashboard,get,,ClickStack,click_stack,dashboards,get,select,$.result,ClickStack: Get Dashboard
-clickstack.yaml,/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId},clickStackUpdateDashboard,click_stack_update_dashboard,put,,ClickStack,click_stack,dashboards,update,update,,ClickStack: Update Dashboard
+clickstack.yaml,/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId},clickStackUpdateDashboard,click_stack_update_dashboard,put,,ClickStack,click_stack,dashboards,replace,replace,,ClickStack: Update Dashboard
 clickstack.yaml,/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId},clickStackDeleteDashboard,click_stack_delete_dashboard,delete,,ClickStack,click_stack,dashboards,delete,delete,,ClickStack: Delete Dashboard
 clickstack.yaml,/services/{serviceId}/clickstack/dashboards/validate,clickStackValidateDashboard,click_stack_validate_dashboard,post,,ClickStack,click_stack,dashboards,validate,exec,,ClickStack: Validate Dashboard
 clickstack.yaml,/services/{serviceId}/clickstack/alerts,clickStackListAlerts,click_stack_list_alerts,get,,ClickStack,click_stack,alerts,list,select,$.result,ClickStack: List Alerts
@@ -36,32 +36,32 @@ clickstack.yaml,/services/{serviceId}/clickstack/alerts,clickStackCreateAlert,cl
 clickstack.yaml,/services/{serviceId}/clickstack/sources,clickStackListSources,click_stack_list_sources,get,,ClickStack,click_stack,sources,list,select,$.result,ClickStack: List Sources
 clickstack.yaml,/services/{serviceId}/clickstack/sources,clickStackCreateSource,click_stack_create_source,post,,ClickStack,click_stack,sources,create,insert,,ClickStack: Create Source
 clickstack.yaml,/services/{serviceId}/clickstack/sources/{clickStackSourceId},clickStackGetSource,click_stack_get_source,get,,ClickStack,click_stack,sources,get,select,$.result,ClickStack: Get Source
-clickstack.yaml,/services/{serviceId}/clickstack/sources/{clickStackSourceId},clickStackUpdateSource,click_stack_update_source,put,,ClickStack,click_stack,sources,update,update,,ClickStack: Update Source
+clickstack.yaml,/services/{serviceId}/clickstack/sources/{clickStackSourceId},clickStackUpdateSource,click_stack_update_source,put,,ClickStack,click_stack,sources,replace,replace,,ClickStack: Update Source
 clickstack.yaml,/services/{serviceId}/clickstack/sources/{clickStackSourceId},clickStackDeleteSource,click_stack_delete_source,delete,,ClickStack,click_stack,sources,delete,delete,,ClickStack: Delete Source
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackGetAlert,click_stack_get_alert,get,,ClickStack,click_stack,alerts,get,select,$.result,ClickStack: Get Alert
-clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackUpdateAlert,click_stack_update_alert,put,,ClickStack,click_stack,alerts,update,update,,ClickStack: Update Alert
+clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackUpdateAlert,click_stack_update_alert,put,,ClickStack,click_stack,alerts,replace,replace,,ClickStack: Update Alert
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackDeleteAlert,click_stack_delete_alert,delete,,ClickStack,click_stack,alerts,delete,delete,,ClickStack: Delete Alert
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced,clickStackSilenceAlert,click_stack_silence_alert,post,,ClickStack,click_stack,alerts,silence,exec,,ClickStack: Silence Alert
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced,clickStackUnsilenceAlert,click_stack_unsilence_alert,delete,,ClickStack,click_stack,alerts,unsilence,exec,,ClickStack: Unsilence Alert
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks,clickStackListWebhooks,click_stack_list_webhooks,get,,ClickStack,click_stack,webhooks,list,select,$.result,ClickStack: List Webhooks
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks,clickStackCreateWebhook,click_stack_create_webhook,post,,ClickStack,click_stack,webhooks,create,insert,,ClickStack: Create Webhook
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks/validate,clickStackValidateWebhook,click_stack_validate_webhook,post,,ClickStack,click_stack,webhooks,validate,exec,,ClickStack: Validate Webhook
-clickstack.yaml,/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId},clickStackUpdateWebhook,click_stack_update_webhook,put,,ClickStack,click_stack,webhooks,update,update,,ClickStack: Update Webhook
+clickstack.yaml,/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId},clickStackUpdateWebhook,click_stack_update_webhook,put,,ClickStack,click_stack,webhooks,replace,replace,,ClickStack: Update Webhook
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId},clickStackDeleteWebhook,click_stack_delete_webhook,delete,,ClickStack,click_stack,webhooks,delete,delete,,ClickStack: Delete Webhook
 clickstack.yaml,/services/{serviceId}/clickstack/roles,clickStackListRoles,click_stack_list_roles,get,,ClickStack,click_stack,roles,list,select,$.result,ClickStack: List Roles
 clickstack.yaml,/services/{serviceId}/clickstack/roles,clickStackCreateRole,click_stack_create_role,post,,ClickStack,click_stack,roles,create,insert,,ClickStack: Create Role
 clickstack.yaml,/services/{serviceId}/clickstack/roles/{clickStackRoleId},clickStackGetRole,click_stack_get_role,get,,ClickStack,click_stack,roles,get,select,$.result,ClickStack: Get Role
-clickstack.yaml,/services/{serviceId}/clickstack/roles/{clickStackRoleId},clickStackUpdateRole,click_stack_update_role,put,,ClickStack,click_stack,roles,update,update,,ClickStack: Update Role
+clickstack.yaml,/services/{serviceId}/clickstack/roles/{clickStackRoleId},clickStackUpdateRole,click_stack_update_role,put,,ClickStack,click_stack,roles,replace,replace,,ClickStack: Update Role
 clickstack.yaml,/services/{serviceId}/clickstack/roles/{clickStackRoleId},clickStackDeleteRole,click_stack_delete_role,delete,,ClickStack,click_stack,roles,delete,delete,,ClickStack: Delete Role
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches,clickStackListSavedSearches,click_stack_list_saved_searches,get,,ClickStack,click_stack,saved_searches,list,select,$.result,ClickStack: List Saved Searches
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches,clickStackCreateSavedSearch,click_stack_create_saved_search,post,,ClickStack,click_stack,saved_searches,create,insert,,ClickStack: Create Saved Search
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackGetSavedSearch,click_stack_get_saved_search,get,,ClickStack,click_stack,saved_searches,get,select,$.result,ClickStack: Get Saved Search
-clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackUpdateSavedSearch,click_stack_update_saved_search,put,,ClickStack,click_stack,saved_searches,update,update,,ClickStack: Update Saved Search
+clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackUpdateSavedSearch,click_stack_update_saved_search,put,,ClickStack,click_stack,saved_searches,replace,replace,,ClickStack: Update Saved Search
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackDeleteSavedSearch,click_stack_delete_saved_search,delete,,ClickStack,click_stack,saved_searches,delete,delete,,ClickStack: Delete Saved Search
 clickstack.yaml,/services/{serviceId}/clickstack/apps,clickStackListApps,click_stack_list_apps,get,,ClickStack,click_stack,apps,list,select,$.result,ClickStack: List Apps
 clickstack.yaml,/services/{serviceId}/clickstack/apps,clickStackCreateApp,click_stack_create_app,post,,ClickStack,click_stack,apps,create,insert,,ClickStack: Create App
 clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackGetApp,click_stack_get_app,get,,ClickStack,click_stack,apps,get,select,$.result,ClickStack: Get App
-clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackUpdateApp,click_stack_update_app,put,,ClickStack,click_stack,apps,update,update,,ClickStack: Update App
+clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackUpdateApp,click_stack_update_app,put,,ClickStack,click_stack,apps,replace,replace,,ClickStack: Update App
 clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackDeleteApp,click_stack_delete_app,delete,,ClickStack,click_stack,apps,delete,delete,,ClickStack: Delete App
 clickstack.yaml,/services/{serviceId}/clickstack/apps/validate,clickStackValidateApp,click_stack_validate_app,post,,ClickStack,click_stack,apps,validate,exec,,ClickStack: Validate App
 keys.yaml,/keys,openapiKeyGetList,openapi_key_get_list,get,,API keys,api keys,keys,list,select,$.result,Get list of keys
@@ -174,12 +174,12 @@ services.yaml,/services/{serviceId}/scalingSchedule,scalingScheduleGet,scaling_s
 services.yaml,/services/{serviceId}/scalingSchedule,scalingScheduleUpsert,scaling_schedule_upsert,post,,Service,service,scaling_schedules,create,insert,,Create or replace service autoscaling schedule
 services.yaml,/services/{serviceId}/scalingSchedule,scalingScheduleDelete,scaling_schedule_delete,delete,,Service,service,scaling_schedules,delete,delete,,Delete service scheduled scaling
 services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowGet,upgrade_window_get,get,,Service,service,upgrade_windows,get,select,$.result,Get service upgrade window
-services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowUpdate,upgrade_window_update,put,,Service,service,upgrade_windows,update,update,,Set service upgrade window
+services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowUpdate,upgrade_window_update,put,,Service,service,upgrade_windows,replace,replace,,Set service upgrade window
 services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowDelete,upgrade_window_delete,delete,,Service,service,upgrade_windows,delete,delete,,Delete service upgrade window
 services.yaml,/services/{serviceId}/jwtProviders,jwtProviderGetList,jwt_provider_get_list,get,,Service,service,jwt_providers,list,select,$.result,List service JWT providers
 services.yaml,/services/{serviceId}/jwtProviders,jwtProviderCreate,jwt_provider_create,post,,Service,service,jwt_providers,create,insert,,Create service JWT provider
 services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderGet,jwt_provider_get,get,,Service,service,jwt_providers,get,select,$.result,Get service JWT provider
-services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderUpdate,jwt_provider_update,put,,Service,service,jwt_providers,update,update,,Update service JWT provider
+services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderUpdate,jwt_provider_update,put,,Service,service,jwt_providers,replace,replace,,Update service JWT provider
 services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderDelete,jwt_provider_delete,delete,,Service,service,jwt_providers,delete,delete,,Delete service JWT provider
 services.yaml,/services/{serviceId}/clickhouseSettings,serviceClickhouseSettingsListGet,service_clickhouse_settings_list_get,get,,Service,service,clickhouse_settings,list,select,$.result,List ClickHouse settings
 services.yaml,/services/{serviceId}/clickhouseSettings,serviceClickhouseSettingsUpdate,service_clickhouse_settings_update,patch,,Service,service,clickhouse_settings,update,update,,Update ClickHouse settings
@@ -196,7 +196,7 @@ services.yaml,/services/{serviceId}/query-api-endpoints,queryApiEndpointList,que
 services.yaml,/services/{serviceId}/query-api-endpoints,queryApiEndpointCreate,query_api_endpoint_create,post,,Query API endpoints,query api endpoints,query_api_endpoints,create,insert,,Create a Query API endpoint
 services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointDelete,query_api_endpoint_delete,delete,,Query API endpoints,query api endpoints,query_api_endpoints,delete,delete,,Delete a Query API endpoint
 services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointGet,query_api_endpoint_get,get,,Query API endpoints,query api endpoints,query_api_endpoints,get,select,$.result,Get a Query API endpoint
-services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointUpdate,query_api_endpoint_update,put,,Query API endpoints,query api endpoints,query_api_endpoints,update,update,,Update a Query API endpoint
+services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointUpdate,query_api_endpoint_update,put,,Query API endpoints,query api endpoints,query_api_endpoints,replace,replace,,Update a Query API endpoint
 services.yaml,/services/{serviceId}/queryAdvisor/recommendations,queryAdvisorListRecommendations,query_advisor_list_recommendations,get,,Query advisor,query advisor,query_advisor_recommendations,list,select,$.result,List query recommendations
 services.yaml,/services/{serviceId}/queryAdvisor/recommendations/{recommendationId},queryAdvisorGetRecommendation,query_advisor_get_recommendation,get,,Query advisor,query advisor,query_advisor_recommendations,get,select,$.result,Get a query recommendation
 services.yaml,/services/{serviceId}/queryAdvisor/recommendations/{recommendationId}/status,queryAdvisorRecommendationStatusUpdate,query_advisor_recommendation_status_update,patch,,Query advisor,query advisor,query_advisor_recommendations,update_status,exec,,Update a query recommendation status
@@ -204,7 +204,7 @@ services.yaml,/services/{serviceId}/saved-queries,savedQueryList,saved_query_lis
 services.yaml,/services/{serviceId}/saved-queries,savedQueryCreate,saved_query_create,post,,Saved queries,saved queries,saved_queries,create,insert,,Create a saved query
 services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryDelete,saved_query_delete,delete,,Saved queries,saved queries,saved_queries,delete,delete,,Delete a saved query
 services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryGet,saved_query_get,get,,Saved queries,saved queries,saved_queries,get,select,$.result,Get a saved query
-services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryUpdate,saved_query_update,put,,Saved queries,saved queries,saved_queries,update,update,,Update a saved query
+services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryUpdate,saved_query_update,put,,Saved queries,saved queries,saved_queries,replace,replace,,Update a saved query
 services.yaml,/services/{serviceId}/schemaAdvisor/plans,schemaAdvisorListPlans,schema_advisor_list_plans,get,,Schema advisor,schema advisor,schema_advisor_plans,list,select,$.result,List Schema Advisor plans
 services.yaml,/services/{serviceId}/schemaAdvisor/plans,schemaAdvisorGeneratePlan,schema_advisor_generate_plan,post,,Schema advisor,schema advisor,schema_advisor_plans,create,insert,,Generate a Schema Advisor plan
 services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId},schemaAdvisorGetPlan,schema_advisor_get_plan,get,,Schema advisor,schema advisor,schema_advisor_plans,get,select,$.result,Get a Schema Advisor plan
@@ -230,7 +230,7 @@ udfs.yaml,/udfs/{functionName},udfGet,udf_get,get,,UDF,udf,functions,get,select,
 udfs.yaml,/udfs/{functionName}/attachments,udfAttachmentList,udf_attachment_list,get,,UDF,udf,attachments,list,select,$.result,List UDF attachments
 udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfDetach,udf_detach,delete,,UDF,udf,attachments,delete,delete,,Detach UDF from service
 udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttachmentGet,udf_attachment_get,get,,UDF,udf,attachments,get,select,$.result,Get UDF attachment
-udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttach,udf_attach,put,,UDF,udf,attachments,update,update,,Attach UDF to service
+udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttach,udf_attach,put,,UDF,udf,attachments,replace,replace,,Attach UDF to service
 udfs.yaml,/udfs/{functionName}/versions,udfVersionList,udf_version_list,get,,UDF,udf,versions,list,select,$.result,List UDF versions
 udfs.yaml,/udfs/{functionName}/versions,udfVersionCreate,udf_version_create,post,,UDF,udf,versions,create,insert,,Create UDF version
 udfs.yaml,/udfs/{functionName}/versions/{version},udfVersionDelete,udf_version_delete,delete,,UDF,udf,versions,delete,delete,,Delete UDF version

@@ -616,8 +616,8 @@ The following methods are available for this resource:
     <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Creates a new source.  The request body is a source object without the `id` field. If an `id` is sent anyway it is silently ignored (stripped before validation — the request is never rejected because of it). Granularity fields (`materializedViews&#91;&#93;.minGranularity` and `metadataMaterializedViews.granularity`) accept the same short format the API returns (e.g. `5m`, `15s`, `1h`, `1d`).</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_stack_source_id"><code>click_stack_source_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-connection"><code>connection</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-default_table_select_expression"><code>default_table_select_expression</code></a>, <a href="#parameter-timestamp_value_expression"><code>timestamp_value_expression</code></a>, <a href="#parameter-duration_expression"><code>duration_expression</code></a>, <a href="#parameter-duration_precision"><code>duration_precision</code></a>, <a href="#parameter-trace_id_expression"><code>trace_id_expression</code></a>, <a href="#parameter-span_id_expression"><code>span_id_expression</code></a>, <a href="#parameter-parent_span_id_expression"><code>parent_span_id_expression</code></a>, <a href="#parameter-span_name_expression"><code>span_name_expression</code></a>, <a href="#parameter-span_kind_expression"><code>span_kind_expression</code></a>, <a href="#parameter-metric_tables"><code>metric_tables</code></a>, <a href="#parameter-resource_attributes_expression"><code>resource_attributes_expression</code></a>, <a href="#parameter-trace_source_id"><code>trace_source_id</code></a></td>
     <td></td>
     <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Updates an existing source. The full source object must be provided; this is a replace, not a patch.  The request body is a source object without the `id` field. If an `id` is sent anyway it is silently ignored (stripped before validation — never a 400); the path parameter alone identifies the source. Granularity fields (`materializedViews&#91;&#93;.minGranularity` and `metadataMaterializedViews.granularity`) accept the same short format the API returns (e.g. `5m`, `15s`, `1h`, `1d`).</td>
@@ -1180,20 +1180,20 @@ status
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: Updates an existing source. The full source object must be provided; this is a replace, not a patch.  The request body is a source object without the `id` field. If an `id` is sent anyway it is silently ignored (stripped before validation — never a 400); the path parameter alone identifies the source. Granularity fields (`materializedViews&#91;&#93;.minGranularity` and `metadataMaterializedViews.granularity`) accept the same short format the API returns (e.g. `5m`, `15s`, `1h`, `1d`).
 
 ```sql
-UPDATE clickhouse.clickstack.sources
+REPLACE clickhouse.clickstack.sources
 SET 
 id = '{{ id }}',
 name = '{{ name }}',

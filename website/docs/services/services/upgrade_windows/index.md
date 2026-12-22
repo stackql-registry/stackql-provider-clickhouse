@@ -92,8 +92,8 @@ The following methods are available for this resource:
     <td>Returns the configured upgrade window for a service.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:view` on the service.&lt;br /&gt;- 404: service does not exist, is not visible to the caller, or no upgrade window has been configured.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-weekday"><code>weekday</code></a>, <a href="#parameter-start_hour_utc"><code>start_hour_utc</code></a></td>
     <td></td>
     <td>Creates or fully replaces the upgrade window for a service. The upgrade window currently lasts 6 hours from `startHourUtc`. The upgrade window can only be set on primary services; secondary services inherit the primary service window.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid field values (`weekday` not in 0–6, `startHourUtc` not in &#123;0, 6, 12, 18&#125;), or the service is a secondary service.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the scheduled upgrades feature enabled.&lt;br /&gt;- 404: service does not exist or is not visible to the caller.</td>
@@ -160,20 +160,20 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Creates or fully replaces the upgrade window for a service. The upgrade window currently lasts 6 hours from `startHourUtc`. The upgrade window can only be set on primary services; secondary services inherit the primary service window.&lt;br /&gt;&lt;br /&gt;Errors:&lt;br /&gt;- 400: invalid field values (`weekday` not in 0–6, `startHourUtc` not in &#123;0, 6, 12, 18&#125;), or the service is a secondary service.&lt;br /&gt;- 401: missing, invalid, or disabled API key.&lt;br /&gt;- 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the scheduled upgrades feature enabled.&lt;br /&gt;- 404: service does not exist or is not visible to the caller.
 
 ```sql
-UPDATE clickhouse.services.upgrade_windows
+REPLACE clickhouse.services.upgrade_windows
 SET 
 weekday = {{ weekday }},
 start_hour_utc = {{ start_hour_utc }}

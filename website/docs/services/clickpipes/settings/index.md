@@ -147,8 +147,8 @@ The following methods are available for this resource:
     <td>Returns the advanced settings for the specified ClickPipe.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_pipe_id"><code>click_pipe_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
     <td>Update the advanced settings for the specified ClickPipe. Send key-value pairs where values can be strings, numbers, or booleans. Omitted keys keep their current value. `null` is not accepted; to reset a setting, send its default value.</td>
@@ -225,20 +225,20 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the advanced settings for the specified ClickPipe. Send key-value pairs where values can be strings, numbers, or booleans. Omitted keys keep their current value. `null` is not accepted; to reset a setting, send its default value.
 
 ```sql
-UPDATE clickhouse.clickpipes.settings
+REPLACE clickhouse.clickpipes.settings
 SET 
 streaming_max_insert_wait_ms = {{ streaming_max_insert_wait_ms }},
 object_storage_concurrency = {{ object_storage_concurrency }},
