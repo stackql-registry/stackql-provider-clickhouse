@@ -174,7 +174,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-byoc_infrastructure_id"><code>byoc_infrastructure_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the full configuration of a BYOC infrastructure, including private link and load balancer state, network layout, and BYO-VPC settings read from the data plane.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the full configuration of a BYOC infrastructure, including private link and load balancer state, network layout, and BYO-VPC settings read from the data plane.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -202,7 +202,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-regionId"><code>regionId</code></a>, <a href="#parameter-accountId"><code>accountId</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.</td>
 </tr>
 </tbody>
 </table>
@@ -243,7 +243,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the full configuration of a BYOC infrastructure, including private link and load balancer state, network layout, and BYO-VPC settings read from the data plane.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the full configuration of a BYOC infrastructure, including private link and load balancer state, network layout, and BYO-VPC settings read from the data plane.
 
 ```sql
 SELECT
@@ -496,7 +496,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="validate">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.
 
 ```sql
 EXEC clickhouse.organizations.byoc_infrastructures.validate 

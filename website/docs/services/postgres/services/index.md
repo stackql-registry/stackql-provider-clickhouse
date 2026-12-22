@@ -278,7 +278,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-provider"><code>provider</code></a>, <a href="#parameter-region"><code>region</code></a>, <a href="#parameter-size"><code>size</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Creates a new Postgres service in the organization and returns it. The service is started asynchronously.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Creates a new Postgres service in the organization and returns it. The service is started asynchronously.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -313,7 +313,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-postgresId"><code>postgresId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>Initiate a process for a Postgres service:&lt;br /&gt;* restart: Initiates a service restart&lt;br /&gt;* promote: Promotes a read replica to primary&lt;br /&gt;* switchover: Switch a primary over to a standby. If there is no standby, replace the primary with a newly provisioned server and switch over to it.&lt;br /&gt;</td>
+    <td>Initiate a process for a Postgres service:<br />* restart: Initiates a service restart<br />* promote: Promotes a read replica to primary<br />* switchover: Switch a primary over to a standby. If there is no standby, replace the primary with a newly provisioned server and switch over to it.<br /></td>
 </tr>
 <tr>
     <td><a href="#read_replica"><CopyableCode code="read_replica" /></a></td>
@@ -437,7 +437,7 @@ WHERE organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_OR
 >
 <TabItem value="create">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Creates a new Postgres service in the organization and returns it. The service is started asynchronously.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Creates a new Postgres service in the organization and returns it. The service is started asynchronously.
 
 ```sql
 INSERT INTO clickhouse.postgres.services (
@@ -714,7 +714,7 @@ EXEC clickhouse.postgres.services.update_password
 </TabItem>
 <TabItem value="update_state">
 
-Initiate a process for a Postgres service:&lt;br /&gt;* restart: Initiates a service restart&lt;br /&gt;* promote: Promotes a read replica to primary&lt;br /&gt;* switchover: Switch a primary over to a standby. If there is no standby, replace the primary with a newly provisioned server and switch over to it.&lt;br /&gt;
+Initiate a process for a Postgres service:<br />* restart: Initiates a service restart<br />* promote: Promotes a read replica to primary<br />* switchover: Switch a primary over to a standby. If there is no standby, replace the primary with a newly provisioned server and switch over to it.<br />
 
 ```sql
 EXEC clickhouse.postgres.services.update_state 

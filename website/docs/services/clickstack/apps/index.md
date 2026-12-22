@@ -179,42 +179,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_stack_app_id"><code>click_stack_app_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-tags"><code>tags</code></a></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Pass `tags` to list only apps with every one of those tags. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Pass `tags` to list only apps with every one of those tags. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-code"><code>code</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false.</td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_stack_app_id"><code>click_stack_app_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-is_shared"><code>is_shared</code></a>, <a href="#parameter-code"><code>code</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Replaces an app's name, sharing, tags, code, and purpose. `isShared` is required; an omitted purpose or tags reset to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Replaces an app's name, sharing, tags, code, and purpose. `isShared` is required; an omitted purpose or tags reset to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_stack_app_id"><code>click_stack_app_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Deletes an app with its version history and builder chat. A running build is cancelled first.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Deletes an app with its version history and builder chat. A running build is cancelled first.</td>
 </tr>
 <tr>
     <td><a href="#validate"><CopyableCode code="validate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-code"><code>code</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform.</td>
+    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform.</td>
 </tr>
 </tbody>
 </table>
@@ -281,7 +281,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App.
 
 ```sql
 SELECT
@@ -305,7 +305,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Pass `tags` to list only apps with every one of those tags. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Pass `tags` to list only apps with every one of those tags. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all.
 
 ```sql
 SELECT
@@ -339,7 +339,7 @@ AND tags = '{{ tags }}'
 >
 <TabItem value="create">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false.
 
 ```sql
 INSERT INTO clickhouse.clickstack.apps (
@@ -414,7 +414,7 @@ status
 >
 <TabItem value="replace">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Replaces an app's name, sharing, tags, code, and purpose. `isShared` is required; an omitted purpose or tags reset to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Replaces an app's name, sharing, tags, code, and purpose. `isShared` is required; an omitted purpose or tags reset to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards.
 
 ```sql
 REPLACE clickhouse.clickstack.apps
@@ -450,7 +450,7 @@ status;
 >
 <TabItem value="delete">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Deletes an app with its version history and builder chat. A running build is cancelled first.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Deletes an app with its version history and builder chat. A running build is cancelled first.
 
 ```sql
 DELETE FROM clickhouse.clickstack.apps
@@ -475,7 +475,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="validate">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; ClickStack: **Beta.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform.
 
 ```sql
 EXEC clickhouse.clickstack.apps.validate 

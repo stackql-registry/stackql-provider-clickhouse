@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the public regions and the private regions open to the organization, ordered by provider and ID, and whether each one takes new services from the organization. A BYOC service or a service restored from a backup can still be created in a region that has limited capacity. Results are capped at `limit` (default and maximum 100) per page. Pass the returned `nextCursor` as `cursor` to fetch the next page, repeating until it is null.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the public regions and the private regions open to the organization, ordered by provider and ID, and whether each one takes new services from the organization. A BYOC service or a service restored from a backup can still be created in a region that has limited capacity. Results are capped at `limit` (default and maximum 100) per page. Pass the returned `nextCursor` as `cursor` to fetch the next page, repeating until it is null.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the public regions and the private regions open to the organization, ordered by provider and ID, and whether each one takes new services from the organization. A BYOC service or a service restored from a backup can still be created in a region that has limited capacity. Results are capped at `limit` (default and maximum 100) per page. Pass the returned `nextCursor` as `cursor` to fetch the next page, repeating until it is null.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the public regions and the private regions open to the organization, ordered by provider and ID, and whether each one takes new services from the organization. A BYOC service or a service restored from a backup can still be created in a region that has limited capacity. Results are capped at `limit` (default and maximum 100) per page. Pass the returned `nextCursor` as `cursor` to fetch the next page, repeating until it is null.
 
 ```sql
 SELECT

@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_pipe_id"><code>click_pipe_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>Change scaling settings for the specified ClickPipe. This endpoint supports Kafka, Kinesis, and object storage pipes (S3, GCS, Azure Blob).&lt;br /&gt;&lt;br /&gt;**Note:** For database ClickPipes (PostgreSQL, MySQL, MongoDB, BigQuery), use the &#91;Update CDC ClickPipes scaling&#93;(#tag/ClickPipes/operation/clickPipeCdcScalingUpdate) endpoint instead.</td>
+    <td>Change scaling settings for the specified ClickPipe. This endpoint supports Kafka, Kinesis, and object storage pipes (S3, GCS, Azure Blob).<br /><br />**Note:** For database ClickPipes (PostgreSQL, MySQL, MongoDB, BigQuery), use the &#91;Update CDC ClickPipes scaling&#93;(#tag/ClickPipes/operation/clickPipeCdcScalingUpdate) endpoint instead.</td>
 </tr>
 </tbody>
 </table>
@@ -101,7 +101,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="update">
 
-Change scaling settings for the specified ClickPipe. This endpoint supports Kafka, Kinesis, and object storage pipes (S3, GCS, Azure Blob).&lt;br /&gt;&lt;br /&gt;**Note:** For database ClickPipes (PostgreSQL, MySQL, MongoDB, BigQuery), use the &#91;Update CDC ClickPipes scaling&#93;(#tag/ClickPipes/operation/clickPipeCdcScalingUpdate) endpoint instead.
+Change scaling settings for the specified ClickPipe. This endpoint supports Kafka, Kinesis, and object storage pipes (S3, GCS, Azure Blob).<br /><br />**Note:** For database ClickPipes (PostgreSQL, MySQL, MongoDB, BigQuery), use the &#91;Update CDC ClickPipes scaling&#93;(#tag/ClickPipes/operation/clickPipeCdcScalingUpdate) endpoint instead.
 
 ```sql
 UPDATE clickhouse.clickpipes.scalings

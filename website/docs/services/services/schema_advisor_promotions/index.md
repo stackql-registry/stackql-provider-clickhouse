@@ -136,21 +136,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the plan's promotion run.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the plan's promotion run.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-plan_id"><code>plan_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts copying the source table into a new table with the planned schema. A benchmark is not required. Poll `GET …/promotion` until the run is `completed`, then apply finalization to exchange the tables. Only cutover plans are promoted; apply in-place plans with finalization directly.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts copying the source table into a new table with the planned schema. A benchmark is not required. Poll `GET …/promotion` until the run is `completed`, then apply finalization to exchange the tables. Only cutover plans are promoted; apply in-place plans with finalization directly.</td>
 </tr>
 <tr>
     <td><a href="#update_status"><CopyableCode code="update_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-serviceId"><code>serviceId</code></a>, <a href="#parameter-planId"><code>planId</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-command"><code>command</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Cancels a running promotion. The run turns `cancelled` asynchronously, so the response can still show it running. A run that already failed or was cancelled is returned unchanged. The new table is kept; start the promotion again, or dismiss the plan in the console to drop it.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Cancels a running promotion. The run turns `cancelled` asynchronously, so the response can still show it running. A run that already failed or was cancelled is returned unchanged. The new table is kept; start the promotion again, or dismiss the plan in the console to drop it.</td>
 </tr>
 </tbody>
 </table>
@@ -206,7 +206,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the plan's promotion run.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the plan's promotion run.
 
 ```sql
 SELECT
@@ -243,7 +243,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="create">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Starts copying the source table into a new table with the planned schema. A benchmark is not required. Poll `GET …/promotion` until the run is `completed`, then apply finalization to exchange the tables. Only cutover plans are promoted; apply in-place plans with finalization directly.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts copying the source table into a new table with the planned schema. A benchmark is not required. Poll `GET …/promotion` until the run is `completed`, then apply finalization to exchange the tables. Only cutover plans are promoted; apply in-place plans with finalization directly.
 
 ```sql
 INSERT INTO clickhouse.services.schema_advisor_promotions (
@@ -306,7 +306,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_status">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Cancels a running promotion. The run turns `cancelled` asynchronously, so the response can still show it running. A run that already failed or was cancelled is returned unchanged. The new table is kept; start the promotion again, or dismiss the plan in the console to drop it.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Cancels a running promotion. The run turns `cancelled` asynchronously, so the response can still show it running. A run that already failed or was cancelled is returned unchanged. The new table is kept; start the promotion again, or dismiss the plan in the console to drop it.
 
 ```sql
 EXEC clickhouse.services.schema_advisor_promotions.update_status 

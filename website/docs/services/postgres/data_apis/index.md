@@ -114,28 +114,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the Data API of a Postgres service, or 404 if it is off. The Data API is available only for organizations with the feature enabled.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the Data API of a Postgres service, or 404 if it is off. The Data API is available only for organizations with the feature enabled.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-database"><code>database</code></a>, <a href="#parameter-keys_url"><code>keys_url</code></a>, <a href="#parameter-issuer"><code>issuer</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Turns on the Data API for one database of a Postgres service, signed in through the given login provider. It returns at once with state `provisioning`. It creates the `authenticator`, `authenticated`, `anonymous` and `anon` roles if they don't exist, and the `auth` schema helpers in the database; they stay after the Data API is turned off. Returns 409, with the reason in its message, if something in the database stops it from turning on. Refused for read replicas and while it is on for another database. The Data API is available only for organizations with the feature enabled.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Turns on the Data API for one database of a Postgres service, signed in through the given login provider. It returns at once with state `provisioning`. It creates the `authenticator`, `authenticated`, `anonymous` and `anon` roles if they don't exist, and the `auth` schema helpers in the database; they stay after the Data API is turned off. Returns 409, with the reason in its message, if something in the database stops it from turning on. Refused for read replicas and while it is on for another database. The Data API is available only for organizations with the feature enabled.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Changes the login provider of a Postgres service's Data API. At least one field is required; fields not sent keep their value. It returns at once, and `state` is `provisioning` until the new provider takes effect. The Data API is available only for organizations with the feature enabled.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Changes the login provider of a Postgres service's Data API. At least one field is required; fields not sent keep their value. It returns at once, and `state` is `provisioning` until the new provider takes effect. The Data API is available only for organizations with the feature enabled.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Turns off the Data API of a Postgres service. Apps calling its URL stop working. The roles, `auth` schema helpers and grants stay in the database. The Data API is available only for organizations with the feature enabled.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Turns off the Data API of a Postgres service. Apps calling its URL stop working. The roles, `auth` schema helpers and grants stay in the database. The Data API is available only for organizations with the feature enabled.</td>
 </tr>
 </tbody>
 </table>
@@ -176,7 +176,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns the Data API of a Postgres service, or 404 if it is off. The Data API is available only for organizations with the feature enabled.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the Data API of a Postgres service, or 404 if it is off. The Data API is available only for organizations with the feature enabled.
 
 ```sql
 SELECT
@@ -208,7 +208,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="create">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Turns on the Data API for one database of a Postgres service, signed in through the given login provider. It returns at once with state `provisioning`. It creates the `authenticator`, `authenticated`, `anonymous` and `anon` roles if they don't exist, and the `auth` schema helpers in the database; they stay after the Data API is turned off. Returns 409, with the reason in its message, if something in the database stops it from turning on. Refused for read replicas and while it is on for another database. The Data API is available only for organizations with the feature enabled.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Turns on the Data API for one database of a Postgres service, signed in through the given login provider. It returns at once with state `provisioning`. It creates the `authenticator`, `authenticated`, `anonymous` and `anon` roles if they don't exist, and the `auth` schema helpers in the database; they stay after the Data API is turned off. Returns 409, with the reason in its message, if something in the database stops it from turning on. Refused for read replicas and while it is on for another database. The Data API is available only for organizations with the feature enabled.
 
 ```sql
 INSERT INTO clickhouse.postgres.data_apis (
@@ -282,7 +282,7 @@ status
 >
 <TabItem value="update">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Changes the login provider of a Postgres service's Data API. At least one field is required; fields not sent keep their value. It returns at once, and `state` is `provisioning` until the new provider takes effect. The Data API is available only for organizations with the feature enabled.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Changes the login provider of a Postgres service's Data API. At least one field is required; fields not sent keep their value. It returns at once, and `state` is `provisioning` until the new provider takes effect. The Data API is available only for organizations with the feature enabled.
 
 ```sql
 UPDATE clickhouse.postgres.data_apis
@@ -313,7 +313,7 @@ status;
 >
 <TabItem value="delete">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Turns off the Data API of a Postgres service. Apps calling its URL stop working. The roles, `auth` schema helpers and grants stay in the database. The Data API is available only for organizations with the feature enabled.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Turns off the Data API of a Postgres service. Apps calling its URL stop working. The roles, `auth` schema helpers and grants stay in the database. The Data API is available only for organizations with the feature enabled.
 
 ```sql
 DELETE FROM clickhouse.postgres.data_apis
