@@ -18,16 +18,17 @@ members service documentation.
 
 :::info[Service Summary]
 
-total resources: __2__  
+total resources: __3__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
-<a href="/services/members/invitations/">invitations</a>
+<a href="/services/members/invitations/">invitations</a><br />
+<a href="/services/members/members/">members</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/members/members/">members</a>
+<a href="/services/members/notification_settings/">notification_settings</a>
 </div>
 </div>

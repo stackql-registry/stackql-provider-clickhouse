@@ -18,7 +18,7 @@ clickpipes service documentation.
 
 :::info[Service Summary]
 
-total resources: __5__  
+total resources: __6__  
 
 :::
 
@@ -31,6 +31,7 @@ total resources: __5__
 </div>
 <div class="providerDocColumn">
 <a href="/services/clickpipes/scalings/">scalings</a><br />
+<a href="/services/clickpipes/service_contexts/">service_contexts</a><br />
 <a href="/services/clickpipes/settings/">settings</a>
 </div>
 </div>

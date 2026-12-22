@@ -84,21 +84,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the configuration data for a Postgres service and its PgBouncer service.</td>
+    <td>Returns the configuration data for a Postgres service and its PgBouncer service.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-pg_config"><code>pg_config</code></a>, <a href="#parameter-pg_bouncer_config"><code>pg_bouncer_config</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Replace the existing Postgres service and pgBouncer configuration.</td>
+    <td>Replace the existing Postgres service and pgBouncer configuration.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-postgres_id"><code>postgres_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-pg_config"><code>pg_config</code></a>, <a href="#parameter-pg_bouncer_config"><code>pg_bouncer_config</code></a></td>
     <td></td>
-    <td>**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Update the existing Postgres service and pgBouncer configuration.</td>
+    <td>Update the existing Postgres service and pgBouncer configuration.</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Returns the configuration data for a Postgres service and its PgBouncer service.
+Returns the configuration data for a Postgres service and its PgBouncer service.
 
 ```sql
 SELECT
@@ -165,7 +165,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="create">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Replace the existing Postgres service and pgBouncer configuration.
+Replace the existing Postgres service and pgBouncer configuration.
 
 ```sql
 INSERT INTO clickhouse.postgres.configs (
@@ -204,6 +204,7 @@ status
         max_connections: "{{ max_connections }}"
         default_transaction_isolation: "{{ default_transaction_isolation }}"
         ssl_min_protocol_version: "{{ ssl_min_protocol_version }}"
+        default_toast_compression: "{{ default_toast_compression }}"
         maintenance_work_mem: "{{ maintenance_work_mem }}"
         work_mem: "{{ work_mem }}"
         effective_cache_size: "{{ effective_cache_size }}"
@@ -213,6 +214,19 @@ status
         max_parallel_workers: "{{ max_parallel_workers }}"
         max_parallel_workers_per_gather: "{{ max_parallel_workers_per_gather }}"
         max_parallel_maintenance_workers: "{{ max_parallel_maintenance_workers }}"
+        shared_memory_percent: "{{ shared_memory_percent }}"
+        temp_buffers: "{{ temp_buffers }}"
+        hash_mem_multiplier: "{{ hash_mem_multiplier }}"
+        enable_parallel_hash: "{{ enable_parallel_hash }}"
+        maintenance_io_concurrency: "{{ maintenance_io_concurrency }}"
+        io_method: "{{ io_method }}"
+        io_workers: "{{ io_workers }}"
+        io_min_workers: "{{ io_min_workers }}"
+        io_max_workers: "{{ io_max_workers }}"
+        bgwriter_delay: "{{ bgwriter_delay }}"
+        bgwriter_flush_after: "{{ bgwriter_flush_after }}"
+        bgwriter_lru_maxpages: "{{ bgwriter_lru_maxpages }}"
+        bgwriter_lru_multiplier: "{{ bgwriter_lru_multiplier }}"
         statement_timeout: "{{ statement_timeout }}"
         lock_timeout: "{{ lock_timeout }}"
         idle_session_timeout: "{{ idle_session_timeout }}"
@@ -222,16 +236,35 @@ status
         wal_keep_size: "{{ wal_keep_size }}"
         min_wal_size: "{{ min_wal_size }}"
         max_wal_size: "{{ max_wal_size }}"
+        checkpoint_timeout: "{{ checkpoint_timeout }}"
         max_slot_wal_keep_size: "{{ max_slot_wal_keep_size }}"
         wal_compression: "{{ wal_compression }}"
+        wal_buffers: "{{ wal_buffers }}"
+        max_replication_slots: "{{ max_replication_slots }}"
+        max_wal_senders: "{{ max_wal_senders }}"
+        max_logical_replication_workers: "{{ max_logical_replication_workers }}"
+        max_repack_replication_slots: "{{ max_repack_replication_slots }}"
+        max_sync_workers_per_subscription: "{{ max_sync_workers_per_subscription }}"
+        logical_decoding_work_mem: "{{ logical_decoding_work_mem }}"
         autovacuum_max_workers: "{{ autovacuum_max_workers }}"
+        autovacuum_max_parallel_workers: "{{ autovacuum_max_parallel_workers }}"
         autovacuum_naptime: "{{ autovacuum_naptime }}"
         autovacuum_work_mem: "{{ autovacuum_work_mem }}"
         autovacuum_vacuum_scale_factor: "{{ autovacuum_vacuum_scale_factor }}"
         autovacuum_analyze_scale_factor: "{{ autovacuum_analyze_scale_factor }}"
         autovacuum_vacuum_insert_scale_factor: "{{ autovacuum_vacuum_insert_scale_factor }}"
+        autovacuum_vacuum_threshold: "{{ autovacuum_vacuum_threshold }}"
+        autovacuum_analyze_threshold: "{{ autovacuum_analyze_threshold }}"
+        autovacuum_vacuum_insert_threshold: "{{ autovacuum_vacuum_insert_threshold }}"
+        autovacuum_freeze_max_age: "{{ autovacuum_freeze_max_age }}"
         autovacuum_vacuum_cost_limit: "{{ autovacuum_vacuum_cost_limit }}"
         autovacuum_vacuum_cost_delay: "{{ autovacuum_vacuum_cost_delay }}"
+        vacuum_cost_delay: "{{ vacuum_cost_delay }}"
+        log_min_duration_statement: "{{ log_min_duration_statement }}"
+        log_temp_files: "{{ log_temp_files }}"
+        log_lock_waits: "{{ log_lock_waits }}"
+        log_parameter_max_length: "{{ log_parameter_max_length }}"
+        track_activity_query_size: "{{ track_activity_query_size }}"
     - name: pg_bouncer_config
       value: "{{ pg_bouncer_config }}"
       description: |
@@ -252,7 +285,7 @@ status
 >
 <TabItem value="update">
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. &lt;br /&gt;&lt;br /&gt; Update the existing Postgres service and pgBouncer configuration.
+Update the existing Postgres service and pgBouncer configuration.
 
 ```sql
 UPDATE clickhouse.postgres.configs

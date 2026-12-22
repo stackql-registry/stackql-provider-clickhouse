@@ -72,7 +72,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="clickhouse_parallel_distributed_insert_select" /></td>
     <td><code>integer</code></td>
-    <td>Parallel distributed insert select. Parallel distributed insert select setting</td>
+    <td>Parallel distributed insert select. Only applies when object_storage_use_cluster_function is enabled. When disabled, this setting is ignored and the effective value is 0.</td>
 </tr>
 <tr>
     <td><CopyableCode code="clickhouse_parallel_view_processing" /></td>
@@ -93,6 +93,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="object_storage_max_file_count" /></td>
     <td><code>integer</code></td>
     <td>Max file count. Maximum number of files to process in a single insert batch</td>
+</tr>
+<tr>
+    <td><CopyableCode code="object_storage_max_file_size" /></td>
+    <td><code>integer</code></td>
+    <td>Max file size. Files larger than this are skipped and not retried. Can only lower the limit. Private preview. Contact support to enable it for your organization.</td>
 </tr>
 <tr>
     <td><CopyableCode code="object_storage_max_insert_bytes" /></td>
@@ -146,7 +151,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-click_pipe_id"><code>click_pipe_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>Update the advanced settings for the specified ClickPipe. Send key-value pairs where values can be strings, numbers, or booleans.</td>
+    <td>Update the advanced settings for the specified ClickPipe. Send key-value pairs where values can be strings, numbers, or booleans. Omitted keys keep their current value. `null` is not accepted; to reset a setting, send its default value.</td>
 </tr>
 </tbody>
 </table>
@@ -205,6 +210,7 @@ clickhouse_parallel_view_processing,
 kafka_read_committed,
 object_storage_concurrency,
 object_storage_max_file_count,
+object_storage_max_file_size,
 object_storage_max_insert_bytes,
 object_storage_polling_interval_ms,
 object_storage_use_cluster_function,
@@ -229,7 +235,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="update">
 
-Update the advanced settings for the specified ClickPipe. Send key-value pairs where values can be strings, numbers, or booleans.
+Update the advanced settings for the specified ClickPipe. Send key-value pairs where values can be strings, numbers, or booleans. Omitted keys keep their current value. `null` is not accepted; to reset a setting, send its default value.
 
 ```sql
 UPDATE clickhouse.clickpipes.settings
@@ -239,6 +245,7 @@ object_storage_concurrency = {{ object_storage_concurrency }},
 object_storage_polling_interval_ms = {{ object_storage_polling_interval_ms }},
 object_storage_max_insert_bytes = {{ object_storage_max_insert_bytes }},
 object_storage_max_file_count = {{ object_storage_max_file_count }},
+object_storage_max_file_size = {{ object_storage_max_file_size }},
 clickhouse_max_threads = {{ clickhouse_max_threads }},
 clickhouse_max_insert_threads = {{ clickhouse_max_insert_threads }},
 clickhouse_min_insert_block_size_bytes = {{ clickhouse_min_insert_block_size_bytes }},

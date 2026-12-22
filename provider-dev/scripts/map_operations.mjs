@@ -66,7 +66,31 @@ const RESOURCE_RULES = [
   { service: 'organizations', re: /\/prometheus\/discovery$/, resource: 'prometheus_scrape_targets' },
   // clickhouse.udfs.udfs reads poorly; the entity is a user-defined function
   { service: 'udfs', re: /\/udfs(\/\{\})?$/, resource: 'functions' },
-  { service: 'udfs', re: /\/udfUploads\/url$/, resource: 'upload_urls' }
+  { service: 'udfs', re: /\/udfUploads\/url$/, resource: 'upload_urls' },
+  // caller identity (user or API key, told apart by actorType); "whoamis"
+  // reads poorly and the read is a singleton
+  { service: 'organizations', re: /^\/v1\/whoami$/, resource: 'whoami' },
+  // BYOC infrastructure sub-resources: the mechanical names drop the
+  // byocInfrastructure scope (privateEndpointConfig then clashes with the
+  // organization-level private_endpoint_configs) and "progresses" /
+  // "accesses" read poorly
+  { service: 'organizations', re: /\/byocInfrastructure\/\{\}\/privateEndpointConfig$/, resource: 'byoc_private_endpoint_configs' },
+  { service: 'organizations', re: /\/byocInfrastructure\/\{\}\/customerAuthorizedAccess$/, resource: 'byoc_customer_authorized_access' },
+  { service: 'organizations', re: /\/byocInfrastructure\/\{\}\/enrollmentToken$/, resource: 'byoc_enrollment_tokens' },
+  { service: 'organizations', re: /\/byocInfrastructure\/\{\}\/progress$/, resource: 'byoc_progress' },
+  { service: 'organizations', re: /\/byocInfrastructure\/\{\}\/tags$/, resource: 'byoc_tags' },
+  // ClickStack alert silencing is a pair of commands on the alert
+  { service: 'clickstack', re: /\/clickstack\/alerts\/\{\}\/silenced$/, resource: 'alerts' },
+  // "contexts" alone reads poorly; the read is the ClickPipes context of a service
+  { service: 'clickpipes', re: /\/clickpipes\/context$/, resource: 'service_contexts' },
+  // schema advisor plan children: the mechanical names repeat the plans
+  // segment (schema_advisor_plans_benchmarks); the status transitions map to
+  // update_status on the same resource (ACTION_SEGMENTS)
+  { service: 'services', re: /\/schemaAdvisor\/plans\/\{\}\/benchmarks(\/\{\})?(\/status)?$/, resource: 'schema_advisor_benchmarks' },
+  { service: 'services', re: /\/schemaAdvisor\/plans\/\{\}\/finalization(\/status)?$/, resource: 'schema_advisor_finalizations' },
+  { service: 'services', re: /\/schemaAdvisor\/plans\/\{\}\/promotion(\/status)?$/, resource: 'schema_advisor_promotions' },
+  // generating a plan from a table recommendation creates a schema advisor plan
+  { service: 'services', re: /\/schemaAdvisor\/recommendations\/\{\}\/plans$/, resource: 'schema_advisor_plans' }
 ];
 
 // Method-name / verb / objectKey overrides for cases the generic rules
@@ -75,7 +99,8 @@ const METHOD_RULES = [
   // usage cost rows live under $.result.costs; $.result itself is a single
   // object carrying grandTotalCHC plus the costs array. Projecting the array
   // makes the FinOps queries row-oriented.
-  { verb: 'get', re: /\/usageCost$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.costs' },
+  // The observability and inference cost reads share the shape.
+  { verb: 'get', re: /\/(usageCost|observabilityUsageCost|inferenceUsageCost)$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.costs' },
   // "List ClickHouse settings" returns the settings map as a result object,
   // not a result array; it is still the collection read, and calling it get
   // would collide with the single-setting read on {settingName}
@@ -83,12 +108,17 @@ const METHOD_RULES = [
   // active prepaid balances: $.result is {totalRemainingPrepaidCredits,
   // prepaidBalances[]} - project the balances (same reasoning as usage cost)
   { verb: 'get', re: /\/activeBalances$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.prepaidBalances' },
-  // UDF lists are cursor-paginated: $.result is {items[], pagination{nextCursor}};
-  // project the items - the udfs service carries the pagination config
-  // (post_process.mjs) so stackql follows nextCursor
-  { verb: 'get', re: /\/udfs$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.items' },
-  { verb: 'get', re: /\/udfs\/\{\}\/versions$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.items' },
-  { verb: 'get', re: /\/udfs\/\{\}\/attachments$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.items' }
+  // credit balances: $.result is {totalRemainingCredits, balances[]}
+  { verb: 'get', re: /\/creditBalances$/, method: 'list', sqlVerb: 'select', objectKey: '$.result.balances' },
+  // (The UDF lists used to need $.result.items projections; since the
+  // 2026-12 refresh they return a plain $.result array like every other
+  // cursor-paginated list, so the generic rule maps them.)
+  // ClickStack alert silencing: POST .../silenced silences, DELETE unsilences
+  { verb: 'post', re: /\/clickstack\/alerts\/\{\}\/silenced$/, method: 'silence', sqlVerb: 'exec', objectKey: '' },
+  { verb: 'delete', re: /\/clickstack\/alerts\/\{\}\/silenced$/, method: 'unsilence', sqlVerb: 'exec', objectKey: '' },
+  // plan from a table recommendation: an insert into schema_advisor_plans
+  // with its own required-parameter signature (recommendationId)
+  { verb: 'post', re: /\/schemaAdvisor\/recommendations\/\{\}\/plans$/, method: 'create_from_recommendation', sqlVerb: 'insert', objectKey: '' }
 ];
 
 function normalizePath(pathKey) {

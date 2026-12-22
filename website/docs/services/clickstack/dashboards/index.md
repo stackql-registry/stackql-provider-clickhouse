@@ -68,7 +68,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="filters" /></td>
     <td><code>array</code></td>
-    <td>Dashboard filter keys added to the dashboard and applied to all tiles</td>
+    <td>Dropdown filters added to the dashboard. Each one broadcasts its selected value as a condition, acts as a variable which can be referenced in tile queries, or both.</td>
 </tr>
 <tr>
     <td><CopyableCode code="saved_filter_values" /></td>
@@ -127,7 +127,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="filters" /></td>
     <td><code>array</code></td>
-    <td>Dashboard filter keys added to the dashboard and applied to all tiles</td>
+    <td>Dropdown filters added to the dashboard. Each one broadcasts its selected value as a condition, acts as a variable which can be referenced in tile queries, or both.</td>
 </tr>
 <tr>
     <td><CopyableCode code="saved_filter_values" /></td>
@@ -406,6 +406,7 @@ status
             alignDateRangeToGranularity: {{ alignDateRangeToGranularity }}
             fillNulls: {{ fillNulls }}
             fitYAxisToData: {{ fitYAxisToData }}
+            lineInterpolation: "{{ lineInterpolation }}"
             numberFormat:
               output: "{{ output }}"
               mantissa: {{ mantissa }}
@@ -417,9 +418,31 @@ status
               numericUnit: "{{ numericUnit }}"
               unit: "{{ unit }}"
             compareToPreviousPeriod: {{ compareToPreviousPeriod }}
+            seriesLimit: {{ seriesLimit }}
+            formulas:
+              - expression: "{{ expression }}"
+                alias: "{{ alias }}"
+                numberFormat:
+                  output: "{{ output }}"
+                  mantissa: {{ mantissa }}
+                  thousandSeparated: {{ thousandSeparated }}
+                  average: {{ average }}
+                  decimalBytes: {{ decimalBytes }}
+                  factor: {{ factor }}
+                  currencySymbol: "{{ currencySymbol }}"
+                  numericUnit: "{{ numericUnit }}"
+                  unit: "{{ unit }}"
+            showOperandSeries: {{ showOperandSeries }}
+            enableExemplars: {{ enableExemplars }}
+            exemplarTraceSourceId: "{{ exemplarTraceSourceId }}"
             configType: "{{ configType }}"
             connectionId: "{{ connectionId }}"
             sqlTemplate: "{{ sqlTemplate }}"
+            granularity: "{{ granularity }}"
+            expressions:
+              - expression: "{{ expression }}"
+                alias: "{{ alias }}"
+            legendTemplate: "{{ legendTemplate }}"
             having: "{{ having }}"
             orderBy: "{{ orderBy }}"
             groupByColumnsOnLeft: {{ groupByColumnsOnLeft }}
@@ -435,6 +458,7 @@ status
                 - kind: "{{ kind }}"
                   expression: "{{ expression }}"
                   template: "{{ template }}"
+              includeCurrentFilters: {{ includeCurrentFilters }}
               urlTemplate: "{{ urlTemplate }}"
             color: "{{ color }}"
             colorRules:
@@ -446,11 +470,14 @@ status
               type: "{{ type }}"
               color: "{{ color }}"
             limit: {{ limit }}
+            heatmapMode: "{{ heatmapMode }}"
             where: "{{ where }}"
             whereLanguage: "{{ whereLanguage }}"
+            heatmapScaleType: "{{ heatmapScaleType }}"
             markdown: "{{ markdown }}"
           containerId: "{{ containerId }}"
           tabId: "{{ tabId }}"
+          description: "{{ description }}"
           id: "{{ id }}"
           asRatio: {{ asRatio }}
           series: "{{ series }}"
@@ -461,7 +488,7 @@ status
         Tags for organizing and filtering dashboards.
     - name: filters
       description: |
-        Dashboard filter keys to add to the dashboard and apply across all tiles
+        Dropdown filters added to the dashboard. Each one broadcasts its selected value as a condition, acts as a variable which can be referenced in tile queries, or both.
       value:
         - type: "{{ type }}"
           name: "{{ name }}"
@@ -471,6 +498,21 @@ status
           where: "{{ where }}"
           whereLanguage: "{{ whereLanguage }}"
           appliesToSourceIds: "{{ appliesToSourceIds }}"
+          isBroadcastEnabled: {{ isBroadcastEnabled }}
+          isVariableEnabled: {{ isVariableEnabled }}
+          variableName: "{{ variableName }}"
+          minSelections: {{ minSelections }}
+          isGlobalRequirement: {{ isGlobalRequirement }}
+          maxSelections: {{ maxSelections }}
+          options: "{{ options }}"
+          allowAll: {{ allowAll }}
+          label: "{{ label }}"
+          match: "{{ match }}"
+          allowedSourceKinds: "{{ allowedSourceKinds }}"
+          connectionId: "{{ connectionId }}"
+          sqlTemplate: "{{ sqlTemplate }}"
+          sourceType: "{{ sourceType }}"
+          sources: "{{ sources }}"
     - name: saved_query
       value: "{{ saved_query }}"
       description: |
@@ -486,6 +528,10 @@ status
       value:
         - type: "{{ type }}"
           condition: "{{ condition }}"
+          name: "{{ name }}"
+          values: "{{ values }}"
+          all: {{ all }}
+          conditions: "{{ conditions }}"
     - name: containers
       description: |
         Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId.

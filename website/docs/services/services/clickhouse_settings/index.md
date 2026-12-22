@@ -58,7 +58,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="value" /></td>
     <td><code>string</code></td>
-    <td>Current value of the setting. Returned as a string for all setting types. (example: 24.8)</td>
+    <td>Setting value in its native JSON type. Use the settings schema endpoint for per-setting constraints. (example: 26.2)</td>
 </tr>
 </tbody>
 </table>
@@ -116,16 +116,16 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-settings"><code>settings</code></a></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Updates one or more ClickHouse settings for the service. To reset a setting to its platform default, use the &#91;DELETE single setting&#93;(#tag/Service/operation/serviceClickhouseSettingDelete) endpoint. Use the &#91;schema endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Sets and resets ClickHouse settings for the service. `settings` sets values; `resetSettings` reverts the named settings to their platform default. A request must include at least one of them, and a setting cannot appear in both. All changes in one request are applied to the service in a single write, so settings that trigger a ClickHouse server rollout restart cause at most one restart for that write. A name in `resetSettings` that is not configurable returns 400 Bad Request. The response echoes `settings` (omitted when the request only resets) and returns one warning per set setting and per reset setting that was configured. Use the &#91;schema endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-setting_name"><code>setting_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. Settings under `spec.extraConfig.server.*` (e.g. `keep_alive_timeout`, `shared_merge_tree_disable_merges_and_mutations_assignment`) trigger a ClickHouse server rollout restart; other settings propagate to all replicas after a short delay. Deleting a setting that was never configured is a no-op (200 OK).</td>
+    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the &#91;schema endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/&#123;organizationId&#125;/services/&#123;serviceId&#125;/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured returns 200 OK with no warnings; the settings are still written, so it can finish an earlier failed update. To reset several settings with at most one ClickHouse server rollout restart, list them in `resetSettings` of the &#91;update endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsUpdate).</td>
 </tr>
 </tbody>
 </table>
@@ -211,16 +211,16 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 >
 <TabItem value="update">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Updates one or more ClickHouse settings for the service. To reset a setting to its platform default, use the &#91;DELETE single setting&#93;(#tag/Service/operation/serviceClickhouseSettingDelete) endpoint. Use the &#91;schema endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Sets and resets ClickHouse settings for the service. `settings` sets values; `resetSettings` reverts the named settings to their platform default. A request must include at least one of them, and a setting cannot appear in both. All changes in one request are applied to the service in a single write, so settings that trigger a ClickHouse server rollout restart cause at most one restart for that write. A name in `resetSettings` that is not configurable returns 400 Bad Request. The response echoes `settings` (omitted when the request only resets) and returns one warning per set setting and per reset setting that was configured. Use the &#91;schema endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.
 
 ```sql
 UPDATE clickhouse.services.clickhouse_settings
 SET 
-settings = '{{ settings }}'
+settings = '{{ settings }}',
+reset_settings = '{{ reset_settings }}'
 WHERE 
 service_id = '{{ service_id }}' --required
 AND organization_id = '{{ organization_id }}' --required unless CLICKHOUSE_ORG_ID is set
-AND settings = '{{ settings }}' --required
 RETURNING
 request_id,
 result,
@@ -240,7 +240,7 @@ status;
 >
 <TabItem value="delete">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. Settings under `spec.extraConfig.server.*` (e.g. `keep_alive_timeout`, `shared_merge_tree_disable_merges_and_mutations_assignment`) trigger a ClickHouse server rollout restart; other settings propagate to all replicas after a short delay. Deleting a setting that was never configured is a no-op (200 OK).
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the &#91;schema endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/&#123;organizationId&#125;/services/&#123;serviceId&#125;/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured returns 200 OK with no warnings; the settings are still written, so it can finish an earlier failed update. To reset several settings with at most one ClickHouse server rollout restart, list them in `resetSettings` of the &#91;update endpoint&#93;(#tag/Service/operation/serviceClickhouseSettingsUpdate).
 
 ```sql
 DELETE FROM clickhouse.services.clickhouse_settings

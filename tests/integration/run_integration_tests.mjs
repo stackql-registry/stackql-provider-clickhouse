@@ -195,6 +195,14 @@ try {
   const ucCalls = calls(mark, 'GET', orgPath('/usageCost'));
   check('from_date/to_date pushed as query params', ucCalls.length === 1 && ucCalls[0].query.from_date === '2026-08-01' && ucCalls[0].query.to_date === '2026-08-07', JSON.stringify(ucCalls.map((c) => c.query)));
 
+  // --- cursor pagination: cursor (query) / top-level $.nextCursor, followed
+  // until nextCursor is null (post_process.mjs, 2026-12 refresh)
+  mark = log.length;
+  r = await runSql(`SELECT id, name, can_create_service FROM clickhouse.organizations.regions`);
+  check('regions list follows $.nextCursor (2 pages -> 2 rows)', r.rows && r.rows.length === 2 && r.rows.some((x) => x.id === 'eu-west-1'), r.err || JSON.stringify(r.rows));
+  const rgCalls = calls(mark, 'GET', orgPath('/regions'));
+  check('second page requested with cursor=regions-page-2, then stops', rgCalls.length === 2 && !rgCalls[0].query.cursor && rgCalls[1].query.cursor === 'regions-page-2', JSON.stringify(rgCalls.map((c) => c.query)));
+
   // --- other reads
   r = await runSql(`SELECT user_id, role FROM clickhouse.members.members`);
   check('members list', r.rows && r.rows.length === 1 && r.rows[0].role === 'admin', r.err || JSON.stringify(r.rows));

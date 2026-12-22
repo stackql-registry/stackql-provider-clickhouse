@@ -79,7 +79,12 @@ Successful response.
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Creation timestamp. (wire: createdAt)</td>
+    <td>Creation timestamp. (example: 2026-12-07T21:16:00Z) (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deterministic" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether ClickHouse may reuse cached query results for this UDF.</td>
 </tr>
 <tr>
     <td><CopyableCode code="error" /></td>
@@ -144,7 +149,7 @@ Successful response.
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Last-update timestamp. (wire: updatedAt)</td>
+    <td>Last-update timestamp. (example: 2026-12-07T21:16:00Z) (wire: updatedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="version" /></td>
@@ -176,21 +181,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td><a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-limit"><code>limit</code></a></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns all versions of a UDF.</td>
+    <td>Returns all versions of a UDF.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-upload_id"><code>upload_id</code></a>, <a href="#parameter-runtime"><code>runtime</code></a>, <a href="#parameter-arguments"><code>arguments</code></a>, <a href="#parameter-return_type"><code>return_type</code></a>, <a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Consumes a source archive, assigns a version, and starts the UDF build. Optional configuration fields omitted from the request use the defaults documented in the request schema; values are not inherited from the previous version. Retry by requesting a new upload URL and re-uploading.</td>
+    <td>Consumes a source archive, assigns a version, and starts the UDF build. Optional configuration fields omitted from the request use the defaults documented in the request schema; values are not inherited from the previous version. Retry by requesting a new upload URL and re-uploading.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-function_name"><code>function_name</code></a>, <a href="#parameter-version"><code>version</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
     <td></td>
-    <td>**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Deletes a UDF version. The UDF must not be attached to any services.</td>
+    <td>Deletes a UDF version. The UDF must not be attached to any services.</td>
 </tr>
 </tbody>
 </table>
@@ -226,7 +231,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-cursor">
     <td><CopyableCode code="cursor" /></td>
     <td><code>string</code></td>
-    <td>Cursor returned in `pagination.nextCursor` from the previous page.</td>
+    <td>Cursor returned as `nextCursor` on the previous page.</td>
 </tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
@@ -246,7 +251,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Returns all versions of a UDF.
+Returns all versions of a UDF.
 
 ```sql
 SELECT
@@ -256,6 +261,7 @@ arguments,
 command_read_timeout,
 command_write_timeout,
 created_at,
+deterministic,
 error,
 format,
 max_command_execution_time,
@@ -292,7 +298,7 @@ AND limit = '{{ limit }}'
 >
 <TabItem value="create">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Consumes a source archive, assigns a version, and starts the UDF build. Optional configuration fields omitted from the request use the defaults documented in the request schema; values are not inherited from the previous version. Retry by requesting a new upload URL and re-uploading.
+Consumes a source archive, assigns a version, and starts the UDF build. Optional configuration fields omitted from the request use the defaults documented in the request schema; values are not inherited from the previous version. Retry by requesting a new upload URL and re-uploading.
 
 ```sql
 INSERT INTO clickhouse.udfs.versions (
@@ -305,9 +311,9 @@ command_read_timeout,
 command_write_timeout,
 memory_limit_mib,
 send_chunk_header,
+deterministic,
 format,
 sandbox_type,
-sandbox_version,
 type,
 pool_size,
 max_command_execution_time,
@@ -324,9 +330,9 @@ SELECT
 {{ command_write_timeout }},
 '{{ memory_limit_mib }}',
 {{ send_chunk_header }},
+{{ deterministic }},
 '{{ format }}',
 '{{ sandbox_type }}',
-'{{ sandbox_version }}',
 '{{ type }}' /* required */,
 '{{ pool_size }}',
 '{{ max_command_execution_time }}',
@@ -356,46 +362,73 @@ status
         Identifier of the uploaded source archive.
     - name: runtime
       value: "{{ runtime }}"
+      description: |
+        Runtime used to execute the UDF command.
       valid_values: ['python3.11', 'native']
     - name: arguments
+      description: |
+        Arguments passed to the UDF command.
       value:
         - name: "{{ name }}"
           type: "{{ type }}"
     - name: return_type
       value: "{{ return_type }}"
+      description: |
+        ClickHouse data type of the returned value.
     - name: return_name
       value: "{{ return_name }}"
+      description: |
+        Name of the returned value, or null when unnamed.
       default: null
     - name: command_read_timeout
       value: {{ command_read_timeout }}
+      description: |
+        Command stdout read timeout in milliseconds.
       default: 10000
     - name: command_write_timeout
       value: {{ command_write_timeout }}
+      description: |
+        Command stdin write timeout in milliseconds.
       default: 10000
     - name: memory_limit_mib
       value: "{{ memory_limit_mib }}"
+      description: |
+        Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.
       default: null
     - name: send_chunk_header
       value: {{ send_chunk_header }}
+      description: |
+        Whether ClickHouse sends a row-count chunk header.
+      default: false
+    - name: deterministic
+      value: {{ deterministic }}
+      description: |
+        Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.
       default: false
     - name: format
       value: "{{ format }}"
+      description: |
+        Input and output format used by the UDF command.
       default: TabSeparated
     - name: sandbox_type
       value: "{{ sandbox_type }}"
+      description: |
+        Sandbox isolation level.
       valid_values: ['basic', 'netenable']
       default: basic
-    - name: sandbox_version
-      value: "{{ sandbox_version }}"
-      valid_values: ['v1', 'v2', 'v3']
-      default: v2
     - name: type
       value: "{{ type }}"
+      description: |
+        Executable UDF type.
     - name: pool_size
       value: "{{ pool_size }}"
+      description: |
+        Always null — an executable UDF has no command pool.
       default: null
     - name: max_command_execution_time
       value: "{{ max_command_execution_time }}"
+      description: |
+        Maximum command execution time in seconds.
       default: 10
 `}</CodeBlock>
 
@@ -413,7 +446,7 @@ status
 >
 <TabItem value="delete">
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. &lt;br /&gt;&lt;br /&gt; Deletes a UDF version. The UDF must not be attached to any services.
+Deletes a UDF version. The UDF must not be attached to any services.
 
 ```sql
 DELETE FROM clickhouse.udfs.versions

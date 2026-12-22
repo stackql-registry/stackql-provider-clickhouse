@@ -18,7 +18,7 @@ clickstack service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __7__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __6__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/clickstack/alerts/">alerts</a><br />
+<a href="/services/clickstack/apps/">apps</a><br />
 <a href="/services/clickstack/dashboards/">dashboards</a><br />
 <a href="/services/clickstack/roles/">roles</a>
 </div>

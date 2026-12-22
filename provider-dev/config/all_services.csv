@@ -9,6 +9,7 @@ backups.yaml,/services/{serviceId}/backupBucket,backupBucketUpdate,backup_bucket
 backups.yaml,/services/{serviceId}/backupBucket,backupBucketDelete,backup_bucket_delete,delete,,Backup,backup,backup_buckets,delete,delete,,Delete service backup bucket
 clickpipes.yaml,/services/{serviceId}/clickpipes,clickPipeGetList,click_pipe_get_list,get,,ClickPipes,click_pipes,clickpipes,list,select,$.result,List ClickPipes
 clickpipes.yaml,/services/{serviceId}/clickpipes,clickPipeCreate,click_pipe_create,post,,ClickPipes,click_pipes,clickpipes,create,insert,,Create ClickPipe
+clickpipes.yaml,/services/{serviceId}/clickpipes/context,clickPipesServiceContextGet,click_pipes_service_context_get,get,,ClickPipes,click_pipes,service_contexts,get,select,$.result,Get ClickPipes service context
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId},clickPipeGet,click_pipe_get,get,,ClickPipes,click_pipes,clickpipes,get,select,$.result,Get ClickPipe
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId},clickPipeUpdate,click_pipe_update,patch,,ClickPipes,click_pipes,clickpipes,update,update,,Update ClickPipe
 clickpipes.yaml,/services/{serviceId}/clickpipes/{clickPipeId},clickPipeDelete,click_pipe_delete,delete,,ClickPipes,click_pipes,clickpipes,delete,delete,,Delete ClickPipe
@@ -40,8 +41,11 @@ clickstack.yaml,/services/{serviceId}/clickstack/sources/{clickStackSourceId},cl
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackGetAlert,click_stack_get_alert,get,,ClickStack,click_stack,alerts,get,select,$.result,ClickStack: Get Alert
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackUpdateAlert,click_stack_update_alert,put,,ClickStack,click_stack,alerts,update,update,,ClickStack: Update Alert
 clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId},clickStackDeleteAlert,click_stack_delete_alert,delete,,ClickStack,click_stack,alerts,delete,delete,,ClickStack: Delete Alert
+clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced,clickStackSilenceAlert,click_stack_silence_alert,post,,ClickStack,click_stack,alerts,silence,exec,,ClickStack: Silence Alert
+clickstack.yaml,/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced,clickStackUnsilenceAlert,click_stack_unsilence_alert,delete,,ClickStack,click_stack,alerts,unsilence,exec,,ClickStack: Unsilence Alert
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks,clickStackListWebhooks,click_stack_list_webhooks,get,,ClickStack,click_stack,webhooks,list,select,$.result,ClickStack: List Webhooks
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks,clickStackCreateWebhook,click_stack_create_webhook,post,,ClickStack,click_stack,webhooks,create,insert,,ClickStack: Create Webhook
+clickstack.yaml,/services/{serviceId}/clickstack/webhooks/validate,clickStackValidateWebhook,click_stack_validate_webhook,post,,ClickStack,click_stack,webhooks,validate,exec,,ClickStack: Validate Webhook
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId},clickStackUpdateWebhook,click_stack_update_webhook,put,,ClickStack,click_stack,webhooks,update,update,,ClickStack: Update Webhook
 clickstack.yaml,/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId},clickStackDeleteWebhook,click_stack_delete_webhook,delete,,ClickStack,click_stack,webhooks,delete,delete,,ClickStack: Delete Webhook
 clickstack.yaml,/services/{serviceId}/clickstack/roles,clickStackListRoles,click_stack_list_roles,get,,ClickStack,click_stack,roles,list,select,$.result,ClickStack: List Roles
@@ -54,11 +58,17 @@ clickstack.yaml,/services/{serviceId}/clickstack/saved-searches,clickStackCreate
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackGetSavedSearch,click_stack_get_saved_search,get,,ClickStack,click_stack,saved_searches,get,select,$.result,ClickStack: Get Saved Search
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackUpdateSavedSearch,click_stack_update_saved_search,put,,ClickStack,click_stack,saved_searches,update,update,,ClickStack: Update Saved Search
 clickstack.yaml,/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId},clickStackDeleteSavedSearch,click_stack_delete_saved_search,delete,,ClickStack,click_stack,saved_searches,delete,delete,,ClickStack: Delete Saved Search
-keys.yaml,/keys,openapiKeyGetList,openapi_key_get_list,get,,OpenAPI,open_api,keys,list,select,$.result,Get list of all keys
-keys.yaml,/keys,openapiKeyCreate,openapi_key_create,post,,OpenAPI,open_api,keys,create,insert,,Create key
-keys.yaml,/keys/{keyId},openapiKeyGet,openapi_key_get,get,,OpenAPI,open_api,keys,get,select,$.result,Get key details
-keys.yaml,/keys/{keyId},openapiKeyUpdate,openapi_key_update,patch,,OpenAPI,open_api,keys,update,update,,Update key
-keys.yaml,/keys/{keyId},openapiKeyDelete,openapi_key_delete,delete,,OpenAPI,open_api,keys,delete,delete,,Delete key
+clickstack.yaml,/services/{serviceId}/clickstack/apps,clickStackListApps,click_stack_list_apps,get,,ClickStack,click_stack,apps,list,select,$.result,ClickStack: List Apps
+clickstack.yaml,/services/{serviceId}/clickstack/apps,clickStackCreateApp,click_stack_create_app,post,,ClickStack,click_stack,apps,create,insert,,ClickStack: Create App
+clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackGetApp,click_stack_get_app,get,,ClickStack,click_stack,apps,get,select,$.result,ClickStack: Get App
+clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackUpdateApp,click_stack_update_app,put,,ClickStack,click_stack,apps,update,update,,ClickStack: Update App
+clickstack.yaml,/services/{serviceId}/clickstack/apps/{clickStackAppId},clickStackDeleteApp,click_stack_delete_app,delete,,ClickStack,click_stack,apps,delete,delete,,ClickStack: Delete App
+clickstack.yaml,/services/{serviceId}/clickstack/apps/validate,clickStackValidateApp,click_stack_validate_app,post,,ClickStack,click_stack,apps,validate,exec,,ClickStack: Validate App
+keys.yaml,/keys,openapiKeyGetList,openapi_key_get_list,get,,API keys,api keys,keys,list,select,$.result,Get list of keys
+keys.yaml,/keys,openapiKeyCreate,openapi_key_create,post,,API keys,api keys,keys,create,insert,,Create key
+keys.yaml,/keys/{keyId},openapiKeyGet,openapi_key_get,get,,API keys,api keys,keys,get,select,$.result,Get key details
+keys.yaml,/keys/{keyId},openapiKeyUpdate,openapi_key_update,patch,,API keys,api keys,keys,update,update,,Update key
+keys.yaml,/keys/{keyId},openapiKeyDelete,openapi_key_delete,delete,,API keys,api keys,keys,delete,delete,,Delete key
 members.yaml,/members,memberGetList,member_get_list,get,,User management,user management,members,list,select,$.result,List organization members
 members.yaml,/members/{userId},memberGet,member_get,get,,User management,user management,members,get,select,$.result,Get member details
 members.yaml,/members/{userId},memberUpdate,member_update,patch,,User management,user management,members,update,update,,Update organization member
@@ -67,21 +77,44 @@ members.yaml,/invitations,invitationGetList,invitation_get_list,get,,User manage
 members.yaml,/invitations,invitationCreate,invitation_create,post,,User management,user management,invitations,create,insert,,Create an invitation
 members.yaml,/invitations/{invitationId},invitationGet,invitation_get,get,,User management,user management,invitations,get,select,$.result,Get invitation details
 members.yaml,/invitations/{invitationId},invitationDelete,invitation_delete,delete,,User management,user management,invitations,delete,delete,,Delete organization invitation
+members.yaml,/members/{userId}/notificationSettings,memberNotificationSettingsGetList,member_notification_settings_get_list,get,,Notifications,notifications,notification_settings,list,select,$.result,List a member's notification settings
+members.yaml,/members/{userId}/notificationSettings,memberNotificationSettingsUpdate,member_notification_settings_update,patch,,Notifications,notifications,notification_settings,update,update,,Update a member's notification settings
+organizations.yaml,/v1/whoami,whoamiGet,whoami_get,get,,User management,user management,whoami,get,select,$.result,Resolve the caller identity
 organizations.yaml,/v1/organizations,organizationGetList,organization_get_list,get,,Organization,organization,organizations,list,select,$.result,Get list of available organizations
 organizations.yaml,/v1/organizations/{organizationId},organizationGet,organization_get,get,,Organization,organization,organizations,get,select,$.result,Get organization details
 organizations.yaml,/v1/organizations/{organizationId},organizationUpdate,organization_update,patch,,Organization,organization,organizations,update,update,,Update organization details
 organizations.yaml,/prometheus,organizationPrometheusGet,organization_prometheus_get,get,,Prometheus,prometheus,skip_this_resource,,,,Get organization metrics
-organizations.yaml,/prometheus/discovery,organizationPrometheusDiscoveryGet,organization_prometheus_discovery_get,get,PrometheusDiscoveryTargetGroup,Prometheus,prometheus,prometheus_scrape_targets,list,select,,Discover Prometheus scrape targets for an organization
+organizations.yaml,/prometheus/discovery,organizationPrometheusDiscoveryGet,organization_prometheus_discovery_get,get,PrometheusDiscoveryTargetGroup,Prometheus,prometheus,prometheus_scrape_targets,list,select,,Get Prometheus service discovery targets
 organizations.yaml,/quotas,organizationQuotasGetList,organization_quotas_get_list,get,,Organization,organization,quotas,list,select,$.result,Get organization quotas
 organizations.yaml,/quotas/{quotaCode},organizationQuotaGet,organization_quota_get,get,,Organization,organization,quotas,get,select,$.result,Get organization quota details
+organizations.yaml,/serviceProfiles,serviceProfilesList,service_profiles_list,get,,Service,service,service_profiles,list,select,$.result,List available service profiles
+organizations.yaml,/previews,organizationPublicPreviewsGetList,organization_public_previews_get_list,get,,Organization,organization,previews,list,select,$.result,Get list of organization preview features
+organizations.yaml,/previews/{previewId},organizationPublicPreviewPatch,organization_public_preview_patch,patch,,Organization,organization,previews,update,update,,Update organization preview feature
+organizations.yaml,/regions,organizationRegionsGetList,organization_regions_get_list,get,,Organization,organization,regions,list,select,$.result,List regions
+organizations.yaml,/warehouses,warehouseGetList,warehouse_get_list,get,,Warehouse,warehouse,warehouses,list,select,$.result,List of organization warehouses
+organizations.yaml,/warehouses/{warehouseId},warehouseGet,warehouse_get,get,,Warehouse,warehouse,warehouses,get,select,$.result,Get warehouse details
+organizations.yaml,/warehouses/{warehouseId},warehouseUpdate,warehouse_update,patch,,Warehouse,warehouse,warehouses,update,update,,Update warehouse details
 organizations.yaml,/activities,activityGetList,activity_get_list,get,,Organization,organization,activities,list,select,$.result,List of organization activities
 organizations.yaml,/activities/{activityId},activityGet,activity_get,get,,Organization,organization,activities,get,select,$.result,Organization activity
+organizations.yaml,/notifications,notificationGetList,notification_get_list,get,,Notifications,notifications,notifications,list,select,$.result,List of organization notifications
+organizations.yaml,/notificationTypes,notificationTypesGetList,notification_types_get_list,get,,Notifications,notifications,notification_types,list,select,$.result,List notification types
 organizations.yaml,/usageCost,usageCostGet,usage_cost_get,get,,Billing,billing,usage_costs,list,select,$.result.costs,Get organization usage costs
+organizations.yaml,/observabilityUsageCost,observabilityUsageCostGet,observability_usage_cost_get,get,,Billing,billing,observability_usage_costs,list,select,$.result.costs,Get organization ClickHouse Observability usage costs
+organizations.yaml,/inferenceUsageCost,inferenceUsageCostGet,inference_usage_cost_get,get,,Billing,billing,inference_usage_costs,list,select,$.result.costs,Get organization AI inference usage costs
 organizations.yaml,/activeBalances,activeBalancesGet,active_balances_get,get,,Billing,billing,active_balances,list,select,$.result.prepaidBalances,Get organization active prepaid balances
+organizations.yaml,/creditBalances,creditBalancesGet,credit_balances_get,get,,Billing,billing,credit_balances,list,select,$.result.balances,Get organization active credit balances
 organizations.yaml,/privateEndpointConfig,organizationPrivateEndpointConfigGetList,organization_private_endpoint_config_get_list,get,,Organization,organization,private_endpoint_configs,get,select,$.result,Get private endpoint configuration for region within cloud provider for an organization
 organizations.yaml,/byocInfrastructure,organizationByocInfrastructureCreate,organization_byoc_infrastructure_create,post,,Organization,organization,byoc_infrastructures,create,insert,,Create BYOC Infrastructure
+organizations.yaml,/byocInfrastructure/validate,organizationByocInfrastructureValidate,organization_byoc_infrastructure_validate,post,,Organization,organization,byoc_infrastructures,validate,exec,,Validate BYOC infrastructure prerequisites
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId}/enrollmentToken,organizationByocInfrastructureEnrollmentTokenCreate,organization_byoc_infrastructure_enrollment_token_create,post,,Organization,organization,byoc_enrollment_tokens,create,insert,,Create BYOC infrastructure enrollment token
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId},organizationByocInfrastructureGet,organization_byoc_infrastructure_get,get,,Organization,organization,byoc_infrastructures,get,select,$.result,Get BYOC infrastructure details
 organizations.yaml,/byocInfrastructure/{byocInfrastructureId},organizationByocInfrastructureDelete,organization_byoc_infrastructure_delete,delete,,Organization,organization,byoc_infrastructures,delete,delete,,Remove a BYOC infrastructure
 organizations.yaml,/byocInfrastructure/{byocInfrastructureId},organizationByocInfrastructureUpdate,organization_byoc_infrastructure_update,patch,,Organization,organization,byoc_infrastructures,update,update,,Update BYOC Infrastructure
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId}/progress,organizationByocInfrastructureProgressGet,organization_byoc_infrastructure_progress_get,get,,Organization,organization,byoc_progress,get,select,$.result,Get BYOC infrastructure provisioning progress
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId}/tags,organizationByocInfrastructureTagsGet,organization_byoc_infrastructure_tags_get,get,,Organization,organization,byoc_tags,get,select,$.result,Get BYOC infrastructure tags
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId}/privateEndpointConfig,organizationByocInfrastructurePrivateEndpointConfigGet,organization_byoc_infrastructure_private_endpoint_config_get,get,,Organization,organization,byoc_private_endpoint_configs,get,select,$.result,Get BYOC infrastructure private endpoint configuration
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId}/customerAuthorizedAccess,organizationByocInfrastructureCustomerAuthorizedAccessGet,organization_byoc_infrastructure_customer_authorized_access_get,get,,Organization,organization,byoc_customer_authorized_access,get,select,$.result,Get BYOC infrastructure customer-authorized access
+organizations.yaml,/byocInfrastructure/{byocInfrastructureId}/customerAuthorizedAccess,organizationByocInfrastructureCustomerAuthorizedAccessUpdate,organization_byoc_infrastructure_customer_authorized_access_update,patch,,Organization,organization,byoc_customer_authorized_access,update,update,,Update BYOC infrastructure customer-authorized access
 postgres.yaml,/postgres,postgresServiceCreate,postgres_service_create,post,,Postgres,postgres,services,create,insert,,Create new Postgres service
 postgres.yaml,/postgres,postgresServiceGetList,postgres_service_get_list,get,,Postgres,postgres,services,list,select,$.result,List of organization Postgres services
 postgres.yaml,/postgres/prometheus,postgresOrgPrometheusGet,postgres_org_prometheus_get,get,,Prometheus,prometheus,skip_this_resource,,,,Get organization PostgreSQL metrics
@@ -98,8 +131,23 @@ postgres.yaml,/postgres/{postgresId}/config,postgresInstanceConfigPost,postgres_
 postgres.yaml,/postgres/{postgresId}/config,postgresInstanceConfigPatch,postgres_instance_config_patch,patch,,Postgres,postgres,configs,update,update,,Update Postgres service configuration
 postgres.yaml,/postgres/{postgresId}/prometheus,postgresInstancePrometheusGet,postgres_instance_prometheus_get,get,,Prometheus,prometheus,skip_this_resource,,,,Get PostgreSQL service metrics
 postgres.yaml,/postgres/{postgresId}/metrics,postgresInstanceMetricsGet,postgres_instance_metrics_get,get,,Postgres,postgres,metrics,get,select,$.result,Get Postgres time-series metrics
+postgres.yaml,/postgres/{postgresId}/privateEndpoint,postgresPrivateEndpointGet,postgres_private_endpoint_get,get,,Postgres,postgres,private_endpoints,get,select,$.result,Get the PostgreSQL private endpoint
+postgres.yaml,/postgres/{postgresId}/privateEndpoint,postgresPrivateEndpointPost,postgres_private_endpoint_post,post,,Postgres,postgres,private_endpoints,create,insert,,Create the PostgreSQL private endpoint
+postgres.yaml,/postgres/{postgresId}/privateEndpoint,postgresPrivateEndpointPatch,postgres_private_endpoint_patch,patch,,Postgres,postgres,private_endpoints,update,update,,Update the PostgreSQL private endpoint
+postgres.yaml,/postgres/{postgresId}/privateEndpoint,postgresPrivateEndpointDelete,postgres_private_endpoint_delete,delete,,Postgres,postgres,private_endpoints,delete,delete,,Delete the PostgreSQL private endpoint
+postgres.yaml,/postgres/{postgresId}/dataApi,postgresDataApiGet,postgres_data_api_get,get,,Postgres,postgres,data_apis,get,select,$.result,Get the PostgreSQL Data API
+postgres.yaml,/postgres/{postgresId}/dataApi,postgresDataApiPost,postgres_data_api_post,post,,Postgres,postgres,data_apis,create,insert,,Turn on the PostgreSQL Data API
+postgres.yaml,/postgres/{postgresId}/dataApi,postgresDataApiPatch,postgres_data_api_patch,patch,,Postgres,postgres,data_apis,update,update,,Update the PostgreSQL Data API
+postgres.yaml,/postgres/{postgresId}/dataApi,postgresDataApiDelete,postgres_data_api_delete,delete,,Postgres,postgres,data_apis,delete,delete,,Turn off the PostgreSQL Data API
+postgres.yaml,/postgres/{postgresId}/jwtProviders,postgresJwtProviderGetList,postgres_jwt_provider_get_list,get,,Postgres,postgres,jwt_providers,list,select,$.result,List PostgreSQL JWT providers
+postgres.yaml,/postgres/{postgresId}/jwtProviders,postgresJwtProviderPost,postgres_jwt_provider_post,post,,Postgres,postgres,jwt_providers,create,insert,,Create a PostgreSQL JWT provider
+postgres.yaml,/postgres/{postgresId}/jwtProviders/{jwtProviderId},postgresJwtProviderGet,postgres_jwt_provider_get,get,,Postgres,postgres,jwt_providers,get,select,$.result,Get a PostgreSQL JWT provider
+postgres.yaml,/postgres/{postgresId}/jwtProviders/{jwtProviderId},postgresJwtProviderPatch,postgres_jwt_provider_patch,patch,,Postgres,postgres,jwt_providers,update,update,,Update a PostgreSQL JWT provider
+postgres.yaml,/postgres/{postgresId}/jwtProviders/{jwtProviderId},postgresJwtProviderDelete,postgres_jwt_provider_delete,delete,,Postgres,postgres,jwt_providers,delete,delete,,Delete a PostgreSQL JWT provider
+postgres.yaml,/postgres/{postgresId}/backups,postgresServiceBackupGetList,postgres_service_backup_get_list,get,,Postgres,postgres,backups,list,select,$.result,List of Postgres service backups
 postgres.yaml,/postgres/{postgresId}/slowQueryPatterns,slowQueryPatternsGetList,slow_query_patterns_get_list,get,,Postgres,postgres,slow_query_patterns,list,select,$.result,List Postgres slow query patterns
 postgres.yaml,/postgres/{postgresId}/slowQueryPatterns/{queryId},slowQueryPatternGet,slow_query_pattern_get,get,,Postgres,postgres,slow_query_patterns,get,select,$.result,Get a Postgres slow query pattern with recent executions
+postgres.yaml,/postgres/{postgresId}/blockingQueries,postgresBlockingQueriesGetList,postgres_blocking_queries_get_list,get,,Postgres,postgres,blocking_queries,list,select,$.result,List Postgres blocking queries
 postgres.yaml,/postgres/{postgresId}/logs,postgresLogsGetList,postgres_logs_get_list,get,,Postgres,postgres,logs,list,select,$.result,List Postgres server logs
 roles.yaml,/roles,organizationRolesGetList,organization_roles_get_list,get,,Role Management,role management,roles,list,select,$.result,List all available roles for an organization
 roles.yaml,/roles,organizationRolePost,organization_role_post,post,,Role Management,role management,roles,create,insert,,Create a new role
@@ -112,6 +160,7 @@ services.yaml,/services/{serviceId},instanceGet,instance_get,get,,Service,servic
 services.yaml,/services/{serviceId},instanceUpdate,instance_update,patch,,Service,service,services,update,update,,Update service basic details
 services.yaml,/services/{serviceId},instanceDelete,instance_delete,delete,,Service,service,services,delete,delete,,Delete service
 services.yaml,/services/{serviceId}/privateEndpointConfig,instancePrivateEndpointConfigGet,instance_private_endpoint_config_get,get,,Service,service,private_endpoint_configs,get,select,$.result,Get private endpoint configuration
+services.yaml,/services/{serviceId}/byocConnectionEndpoints,instanceByocConnectionEndpointsGet,instance_byoc_connection_endpoints_get,get,,Service,service,byoc_connection_endpoints,get,select,$.result,Get BYOC connection endpoints
 services.yaml,/services/{serviceId}/serviceQueryEndpoint,instanceQueryEndpointGet,instance_query_endpoint_get,get,,Service,service,service_query_endpoints,get,select,$.result,Get the service query endpoint for a given instance
 services.yaml,/services/{serviceId}/serviceQueryEndpoint,instanceQueryEndpointDelete,instance_query_endpoint_delete,delete,,Service,service,service_query_endpoints,delete,delete,,Delete the service query endpoint for a given instance
 services.yaml,/services/{serviceId}/serviceQueryEndpoint,instanceQueryEndpointUpsert,instance_query_endpoint_upsert,post,,Service,service,service_query_endpoints,create,insert,,Upsert the service query endpoint for a given instance
@@ -127,20 +176,61 @@ services.yaml,/services/{serviceId}/scalingSchedule,scalingScheduleDelete,scalin
 services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowGet,upgrade_window_get,get,,Service,service,upgrade_windows,get,select,$.result,Get service upgrade window
 services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowUpdate,upgrade_window_update,put,,Service,service,upgrade_windows,update,update,,Set service upgrade window
 services.yaml,/services/{serviceId}/upgradeWindow,upgradeWindowDelete,upgrade_window_delete,delete,,Service,service,upgrade_windows,delete,delete,,Delete service upgrade window
+services.yaml,/services/{serviceId}/jwtProviders,jwtProviderGetList,jwt_provider_get_list,get,,Service,service,jwt_providers,list,select,$.result,List service JWT providers
+services.yaml,/services/{serviceId}/jwtProviders,jwtProviderCreate,jwt_provider_create,post,,Service,service,jwt_providers,create,insert,,Create service JWT provider
+services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderGet,jwt_provider_get,get,,Service,service,jwt_providers,get,select,$.result,Get service JWT provider
+services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderUpdate,jwt_provider_update,put,,Service,service,jwt_providers,update,update,,Update service JWT provider
+services.yaml,/services/{serviceId}/jwtProviders/{jwtProviderName},jwtProviderDelete,jwt_provider_delete,delete,,Service,service,jwt_providers,delete,delete,,Delete service JWT provider
 services.yaml,/services/{serviceId}/clickhouseSettings,serviceClickhouseSettingsListGet,service_clickhouse_settings_list_get,get,,Service,service,clickhouse_settings,list,select,$.result,List ClickHouse settings
 services.yaml,/services/{serviceId}/clickhouseSettings,serviceClickhouseSettingsUpdate,service_clickhouse_settings_update,patch,,Service,service,clickhouse_settings,update,update,,Update ClickHouse settings
 services.yaml,/services/{serviceId}/clickhouseSettings/schema,serviceClickhouseSettingsSchemaGet,service_clickhouse_settings_schema_get,get,,Service,service,clickhouse_settings_schemas,get,select,$.result,Get ClickHouse settings schema
 services.yaml,/services/{serviceId}/clickhouseSettings/{settingName},serviceClickhouseSettingGet,service_clickhouse_setting_get,get,,Service,service,clickhouse_settings,get,select,$.result,Get ClickHouse setting
 services.yaml,/services/{serviceId}/clickhouseSettings/{settingName},serviceClickhouseSettingDelete,service_clickhouse_setting_delete,delete,,Service,service,clickhouse_settings,delete,delete,,Reset ClickHouse setting to default
-udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttach,udf_attach,put,,UDF,udf,attachments,update,update,,Attach UDF to service
-udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttachmentGet,udf_attachment_get,get,,UDF,udf,attachments,get,select,$.result,Get UDF attachment
-udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfDetach,udf_detach,delete,,UDF,udf,attachments,delete,delete,,Detach UDF from service
-udfs.yaml,/udfs/{functionName}/attachments,udfAttachmentList,udf_attachment_list,get,,UDF,udf,attachments,list,select,$.result.items,List UDF attachments
+services.yaml,/services/{serviceId}/snapshots,snapshotGetList,snapshot_get_list,get,,Snapshot,snapshot,snapshots,list,select,$.result,List of service snapshots
+services.yaml,/services/{serviceId}/snapshots/{snapshotId},snapshotGet,snapshot_get,get,,Snapshot,snapshot,snapshots,get,select,$.result,Get snapshot details
+services.yaml,/services/{serviceId}/snapshotConfiguration,snapshotConfigurationGet,snapshot_configuration_get,get,,Snapshot,snapshot,snapshot_configurations,get,select,$.result,Get service snapshot configuration
+services.yaml,/services/{serviceId}/snapshotConfiguration,snapshotConfigurationUpdate,snapshot_configuration_update,patch,,Snapshot,snapshot,snapshot_configurations,update,update,,Update service snapshot configuration
+services.yaml,/services/{serviceId}/replicaAwareRouting,replicaAwareRoutingGet,replica_aware_routing_get,get,,Service,service,replica_aware_routings,get,select,$.result,Get replica aware routing
+services.yaml,/services/{serviceId}/replicaAwareRouting,replicaAwareRoutingUpdate,replica_aware_routing_update,patch,,Service,service,replica_aware_routings,update,update,,Update replica aware routing
+services.yaml,/services/{serviceId}/query-api-endpoints,queryApiEndpointList,query_api_endpoint_list,get,,Query API endpoints,query api endpoints,query_api_endpoints,list,select,$.result,List Query API endpoints
+services.yaml,/services/{serviceId}/query-api-endpoints,queryApiEndpointCreate,query_api_endpoint_create,post,,Query API endpoints,query api endpoints,query_api_endpoints,create,insert,,Create a Query API endpoint
+services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointDelete,query_api_endpoint_delete,delete,,Query API endpoints,query api endpoints,query_api_endpoints,delete,delete,,Delete a Query API endpoint
+services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointGet,query_api_endpoint_get,get,,Query API endpoints,query api endpoints,query_api_endpoints,get,select,$.result,Get a Query API endpoint
+services.yaml,/services/{serviceId}/query-api-endpoints/{endpointId},queryApiEndpointUpdate,query_api_endpoint_update,put,,Query API endpoints,query api endpoints,query_api_endpoints,update,update,,Update a Query API endpoint
+services.yaml,/services/{serviceId}/queryAdvisor/recommendations,queryAdvisorListRecommendations,query_advisor_list_recommendations,get,,Query advisor,query advisor,query_advisor_recommendations,list,select,$.result,List query recommendations
+services.yaml,/services/{serviceId}/queryAdvisor/recommendations/{recommendationId},queryAdvisorGetRecommendation,query_advisor_get_recommendation,get,,Query advisor,query advisor,query_advisor_recommendations,get,select,$.result,Get a query recommendation
+services.yaml,/services/{serviceId}/queryAdvisor/recommendations/{recommendationId}/status,queryAdvisorRecommendationStatusUpdate,query_advisor_recommendation_status_update,patch,,Query advisor,query advisor,query_advisor_recommendations,update_status,exec,,Update a query recommendation status
+services.yaml,/services/{serviceId}/saved-queries,savedQueryList,saved_query_list,get,,Saved queries,saved queries,saved_queries,list,select,$.result,List saved queries
+services.yaml,/services/{serviceId}/saved-queries,savedQueryCreate,saved_query_create,post,,Saved queries,saved queries,saved_queries,create,insert,,Create a saved query
+services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryDelete,saved_query_delete,delete,,Saved queries,saved queries,saved_queries,delete,delete,,Delete a saved query
+services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryGet,saved_query_get,get,,Saved queries,saved queries,saved_queries,get,select,$.result,Get a saved query
+services.yaml,/services/{serviceId}/saved-queries/{queryId},savedQueryUpdate,saved_query_update,put,,Saved queries,saved queries,saved_queries,update,update,,Update a saved query
+services.yaml,/services/{serviceId}/schemaAdvisor/plans,schemaAdvisorListPlans,schema_advisor_list_plans,get,,Schema advisor,schema advisor,schema_advisor_plans,list,select,$.result,List Schema Advisor plans
+services.yaml,/services/{serviceId}/schemaAdvisor/plans,schemaAdvisorGeneratePlan,schema_advisor_generate_plan,post,,Schema advisor,schema advisor,schema_advisor_plans,create,insert,,Generate a Schema Advisor plan
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId},schemaAdvisorGetPlan,schema_advisor_get_plan,get,,Schema advisor,schema advisor,schema_advisor_plans,get,select,$.result,Get a Schema Advisor plan
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks,schemaAdvisorListBenchmarks,schema_advisor_list_benchmarks,get,,Schema advisor,schema advisor,schema_advisor_benchmarks,list,select,$.result,List Schema Advisor benchmarks
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks,schemaAdvisorStartBenchmark,schema_advisor_start_benchmark,post,,Schema advisor,schema advisor,schema_advisor_benchmarks,create,insert,,Benchmark a Schema Advisor plan
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks/{benchmarkId},schemaAdvisorGetBenchmark,schema_advisor_get_benchmark,get,,Schema advisor,schema advisor,schema_advisor_benchmarks,get,select,$.result,Get a Schema Advisor benchmark
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks/{benchmarkId}/status,schemaAdvisorUpdateBenchmarkStatus,schema_advisor_update_benchmark_status,patch,,Schema advisor,schema advisor,schema_advisor_benchmarks,update_status,exec,,Update Schema Advisor benchmark status
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/finalization,schemaAdvisorGetFinalization,schema_advisor_get_finalization,get,,Schema advisor,schema advisor,schema_advisor_finalizations,get,select,$.result,Get Schema Advisor finalization
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/finalization/status,schemaAdvisorFinalizationStatusUpdate,schema_advisor_finalization_status_update,patch,,Schema advisor,schema advisor,schema_advisor_finalizations,update_status,exec,,Update Schema Advisor finalization status
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/promotion,schemaAdvisorGetPromotion,schema_advisor_get_promotion,get,,Schema advisor,schema advisor,schema_advisor_promotions,get,select,$.result,Get a Schema Advisor promotion
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/promotion,schemaAdvisorStartPromotion,schema_advisor_start_promotion,post,,Schema advisor,schema advisor,schema_advisor_promotions,create,insert,,Promote a Schema Advisor plan
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/promotion/status,schemaAdvisorPromotionStatusUpdate,schema_advisor_promotion_status_update,patch,,Schema advisor,schema advisor,schema_advisor_promotions,update_status,exec,,Update Schema Advisor promotion status
+services.yaml,/services/{serviceId}/schemaAdvisor/plans/{planId}/status,schemaAdvisorPlanStatusUpdate,schema_advisor_plan_status_update,patch,,Schema advisor,schema advisor,schema_advisor_plans,update_status,exec,,Update a Schema Advisor plan status
+services.yaml,/services/{serviceId}/schemaAdvisor/recommendations,schemaAdvisorListTableRecommendations,schema_advisor_list_table_recommendations,get,,Schema advisor,schema advisor,schema_advisor_recommendations,list,select,$.result,List table recommendations
+services.yaml,/services/{serviceId}/schemaAdvisor/recommendations/{recommendationId},schemaAdvisorGetTableRecommendation,schema_advisor_get_table_recommendation,get,,Schema advisor,schema advisor,schema_advisor_recommendations,get,select,$.result,Get a table recommendation
+services.yaml,/services/{serviceId}/schemaAdvisor/recommendations/{recommendationId}/plans,schemaAdvisorGeneratePlanFromRecommendation,schema_advisor_generate_plan_from_recommendation,post,,Schema advisor,schema advisor,schema_advisor_plans,create_from_recommendation,insert,,Generate a plan from a recommendation
+services.yaml,/services/{serviceId}/schemaAdvisor/recommendations/{recommendationId}/status,schemaAdvisorRecommendationStatusUpdate,schema_advisor_recommendation_status_update,patch,,Schema advisor,schema advisor,schema_advisor_recommendations,update_status,exec,,Update a table recommendation status
+udfs.yaml,/udfUploads/url,udfUploadSessionCreate,udf_upload_session_create,post,,UDF,udf,upload_urls,create,insert,,Create UDF upload URL
+udfs.yaml,/udfs,udfList,udf_list,get,,UDF,udf,functions,list,select,$.result,List UDFs
 udfs.yaml,/udfs,udfCreate,udf_create,post,,UDF,udf,functions,create,insert,,Create UDF
-udfs.yaml,/udfs,udfList,udf_list,get,,UDF,udf,functions,list,select,$.result.items,List UDFs
 udfs.yaml,/udfs/{functionName},udfDelete,udf_delete,delete,,UDF,udf,functions,delete,delete,,Delete UDF
 udfs.yaml,/udfs/{functionName},udfGet,udf_get,get,,UDF,udf,functions,get,select,$.result,Get UDF
-udfs.yaml,/udfUploads/url,udfUploadSessionCreate,udf_upload_session_create,post,,UDF,udf,upload_urls,create,insert,,Create UDF upload URL
+udfs.yaml,/udfs/{functionName}/attachments,udfAttachmentList,udf_attachment_list,get,,UDF,udf,attachments,list,select,$.result,List UDF attachments
+udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfDetach,udf_detach,delete,,UDF,udf,attachments,delete,delete,,Detach UDF from service
+udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttachmentGet,udf_attachment_get,get,,UDF,udf,attachments,get,select,$.result,Get UDF attachment
+udfs.yaml,/udfs/{functionName}/attachments/{serviceId},udfAttach,udf_attach,put,,UDF,udf,attachments,update,update,,Attach UDF to service
+udfs.yaml,/udfs/{functionName}/versions,udfVersionList,udf_version_list,get,,UDF,udf,versions,list,select,$.result,List UDF versions
 udfs.yaml,/udfs/{functionName}/versions,udfVersionCreate,udf_version_create,post,,UDF,udf,versions,create,insert,,Create UDF version
-udfs.yaml,/udfs/{functionName}/versions,udfVersionList,udf_version_list,get,,UDF,udf,versions,list,select,$.result.items,List UDF versions
 udfs.yaml,/udfs/{functionName}/versions/{version},udfVersionDelete,udf_version_delete,delete,,UDF,udf,versions,delete,delete,,Delete UDF version

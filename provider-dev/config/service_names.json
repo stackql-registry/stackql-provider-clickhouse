@@ -38,6 +38,10 @@
       "service": "udfs"
     },
     {
+      "pathRegex": "^/v1/whoami$",
+      "service": "organizations"
+    },
+    {
       "pathRegex": "^/v1/organizations",
       "service": "organizations"
     }

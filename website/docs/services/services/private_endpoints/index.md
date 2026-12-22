@@ -53,7 +53,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a></td>
+    <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-organization_id"><code>organization_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Create a new private endpoint. The private endpoint will be associated with this service and organization</td>
 </tr>
@@ -107,7 +107,7 @@ service_id,
 organization_id
 )
 SELECT 
-'{{ id }}',
+'{{ id }}' /* required */,
 '{{ description }}',
 '{{ service_id }}',
 '{{ organization_id }}'

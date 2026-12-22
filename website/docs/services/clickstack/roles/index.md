@@ -333,6 +333,7 @@ status
       value:
         - action: "{{ action }}"
           subject: "{{ subject }}"
+          fields: "{{ fields }}"
           inverted: {{ inverted }}
           integration: "{{ integration }}"
           conditions: "{{ conditions }}"

@@ -107,7 +107,6 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
 UPDATE clickhouse.clickpipes.scalings
 SET 
 replicas = {{ replicas }},
-concurrency = {{ concurrency }},
 replica_cpu_millicores = {{ replica_cpu_millicores }},
 replica_memory_gb = {{ replica_memory_gb }}
 WHERE 

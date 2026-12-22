@@ -78,7 +78,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp when the role was created. ISO-8601. (wire: createdAt)</td>
+    <td>Timestamp when the role was created. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="policies" /></td>
@@ -93,7 +93,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp when the role was last updated. ISO-8601. (wire: updatedAt)</td>
+    <td>Timestamp when the role was last updated. ISO-8601. (example: 2026-03-26T21:04:52Z) (wire: updatedAt)</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp when the role was created. ISO-8601. (wire: createdAt)</td>
+    <td>Timestamp when the role was created. ISO-8601. (example: 2026-03-26T20:51:16Z) (wire: createdAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="policies" /></td>
@@ -152,7 +152,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Timestamp when the role was last updated. ISO-8601. (wire: updatedAt)</td>
+    <td>Timestamp when the role was last updated. ISO-8601. (example: 2026-03-26T21:04:52Z) (wire: updatedAt)</td>
 </tr>
 </tbody>
 </table>
@@ -185,8 +185,8 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-organization_id"><code>organization_id</code></a></td>
-    <td></td>
-    <td>Returns all available roles (system + custom) for an organization.</td>
+    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
+    <td>Returns available roles (system + custom) for an organization, ordered by unique role ID ascending. Results are capped at `limit` (default and maximum 250) per page. Pass `nextCursor` as the `cursor` query parameter to fetch the next page until it is null.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -235,6 +235,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (uuid)</code></td>
     <td>ID of the requested role. (wire: roleId)</td>
 </tr>
+<tr id="parameter-cursor">
+    <td><CopyableCode code="cursor" /></td>
+    <td><code>string</code></td>
+    <td>Opaque cursor from a previous response's `nextCursor`, marking where to resume the list.</td>
+</tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>Maximum number of results to return.</td>
+</tr>
 </tbody>
 </table>
 
@@ -270,7 +280,7 @@ AND organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_
 </TabItem>
 <TabItem value="list">
 
-Returns all available roles (system + custom) for an organization.
+Returns available roles (system + custom) for an organization, ordered by unique role ID ascending. Results are capped at `limit` (default and maximum 250) per page. Pass `nextCursor` as the `cursor` query parameter to fetch the next page until it is null.
 
 ```sql
 SELECT
@@ -285,6 +295,8 @@ type,
 updated_at
 FROM clickhouse.roles.roles
 WHERE organization_id = '{{ organization_id }}' -- required unless CLICKHOUSE_ORG_ID is set
+AND limit = '{{ limit }}'
+AND cursor = '{{ cursor }}'
 ;
 ```
 </TabItem>
